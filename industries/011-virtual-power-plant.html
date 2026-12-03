@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>虚拟电厂产业图谱 · 产业图谱 011</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Archivo:wght@600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --green: #3dcd58;
+        --green-deep: #0f7a2c;
+        --green-ink: #0b6b27;
+        --green-soft: #e7f9ec;
+        --bg: #f2f3f1;
+        --card: #ffffff;
+        --ink: #1c1f1c;
+        --muted: #5c665e;
+        --faint: #8a938b;
+        --line: #dde2dc;
+        --dark: #171a17;
+        --dark-2: #22261f;
+        --bar-grey: #9aa39b;
+        --bar-mid: #c9cfc8;
+        --risk: #c2410c;
+        --risk-soft: #fdf1e7;
+        --shadow: 0 1px 2px rgba(20, 30, 20, .05), 0 4px 14px rgba(20, 30, 20, .05);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --green-ink: #4fe073;
+          --green-soft: #14301c;
+          --bg: #101210;
+          --card: #1a1d1a;
+          --ink: #ecefec;
+          --muted: #a7b0a7;
+          --faint: #7d877d;
+          --line: #2c322c;
+          --bar-grey: #6d766d;
+          --bar-mid: #454c45;
+          --risk: #fb923c;
+          --risk-soft: #33200f;
+          --shadow: 0 1px 2px rgba(0,0,0,.4), 0 4px 14px rgba(0,0,0,.3);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+        font-size: 15px;
+        line-height: 1.65;
+      }
+      .num { font-family: "Archivo", "Noto Sans SC", sans-serif; font-variant-numeric: tabular-nums; letter-spacing: .01em; }
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- Header ---------- */
+      header {
+        background: var(--dark);
+        color: #f2f4f2;
+        border-bottom: 4px solid var(--green);
+      }
+      .header-in { padding: 30px 0 26px; }
+      .kicker {
+        font-family: "Archivo", sans-serif;
+        font-size: 12px; font-weight: 700;
+        letter-spacing: .28em;
+        color: var(--green);
+        margin: 0 0 12px;
+      }
+      h1 { font-size: clamp(28px, 5vw, 42px); font-weight: 900; line-height: 1.2; margin: 0 0 10px; letter-spacing: .01em; }
+      .header-sub { margin: 0; color: #b9c2b9; font-size: 14px; max-width: 720px; }
+      .header-meta { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+      .chip {
+        font-size: 12px; color: #d7ddd7;
+        border: 1px solid #3a403a; border-radius: 999px;
+        padding: 4px 12px; white-space: nowrap;
+      }
+      .chip b { color: var(--green); font-weight: 700; }
+
+      /* ---------- KPI strip ---------- */
+      .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 22px 0 6px; }
+      .kpi {
+        background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--green);
+        border-radius: 6px; padding: 16px 18px 14px; box-shadow: var(--shadow);
+      }
+      .kpi .v { font-size: clamp(24px, 3vw, 32px); font-weight: 800; line-height: 1.15; }
+      .kpi .v small { font-size: 14px; font-weight: 700; color: var(--muted); }
+      .kpi .v .up { color: var(--green-ink); font-size: 16px; font-weight: 800; }
+      .kpi .l { margin-top: 6px; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+
+      /* ---------- Sections ---------- */
+      section { margin: 34px 0 0; }
+      .sec-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px; }
+      .sec-no {
+        font-family: "Archivo", sans-serif; font-weight: 800; font-size: 13px;
+        background: var(--green); color: #0c2412;
+        padding: 3px 9px; border-radius: 4px; letter-spacing: .08em;
+      }
+      h2 { font-size: 21px; font-weight: 900; margin: 0; }
+      .sec-note { font-size: 12.5px; color: var(--faint); margin-left: auto; text-align: right; }
+      .card {
+        background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+        box-shadow: var(--shadow); padding: 20px 22px;
+      }
+      .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+      .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+      .def { font-size: 16px; line-height: 1.8; margin: 0 0 16px; }
+      .def b { color: var(--green-ink); }
+      .term h3 { margin: 0 0 6px; font-size: 15px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+      .term h3 .tag { font-family: "Archivo", sans-serif; font-size: 11px; font-weight: 700; color: var(--green-ink); background: var(--green-soft); border-radius: 4px; padding: 2px 7px; letter-spacing: .06em; }
+      .term p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.7; }
+      .term .big { font-size: 22px; font-weight: 800; color: var(--ink); }
+
+      /* ---------- Chain diagram ---------- */
+      .chain { display: grid; grid-template-columns: 1.25fr 34px 1fr 34px 1fr; align-items: stretch; }
+      .stage { display: flex; flex-direction: column; gap: 10px; }
+      .stage-title {
+        font-weight: 900; font-size: 14px; letter-spacing: .12em;
+        display: flex; align-items: center; gap: 8px; margin-bottom: 2px;
+      }
+      .stage-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+      .node {
+        border: 1px solid var(--line); border-radius: 6px; padding: 10px 13px;
+        background: var(--card); flex: 1;
+      }
+      .node h4 { margin: 0 0 3px; font-size: 14px; font-weight: 800; }
+      .node p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+      .node.se { border-color: var(--green); background: var(--green-soft); border-width: 1.5px; }
+      .node.se h4 { color: var(--green-ink); }
+      .se-badge {
+        display: inline-block; font-size: 11px; font-weight: 700; color: #0c2412;
+        background: var(--green); border-radius: 4px; padding: 1px 7px; margin-left: 6px; vertical-align: 2px;
+      }
+      .arrow { display: flex; align-items: center; justify-content: center; color: var(--green); }
+      .arrow svg { width: 26px; height: 26px; }
+      .share { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 10px; align-items: center; margin-top: 6px; font-size: 12.5px; }
+      .share .bar { height: 8px; border-radius: 4px; background: var(--green); min-width: 4px; }
+      .share .bar.g2 { background: #57a773; } .share .bar.g3 { background: #8fb996; } .share .bar.g4 { background: #c3d6c6; }
+      .share .sv { font-weight: 800; }
+
+      /* ---------- Charts ---------- */
+      .chart-title { font-size: 14px; font-weight: 800; margin: 0 0 4px; }
+      .chart-title .src { font-weight: 500; font-size: 12px; color: var(--faint); }
+      .chart-sub { font-size: 12.5px; color: var(--muted); margin: 0 0 12px; }
+      figure { margin: 0; }
+      svg text { font-family: "Noto Sans SC", "PingFang SC", sans-serif; }
+      .hbar-row { display: grid; grid-template-columns: 118px 1fr 74px; gap: 10px; align-items: center; padding: 5px 0; font-size: 13px; }
+      .hbar-row .name { font-weight: 500; }
+      .hbar-track { height: 20px; background: var(--bg); border-radius: 4px; position: relative; overflow: hidden; }
+      .hbar-fill { position: absolute; inset: 0 auto 0 0; border-radius: 4px; }
+      .hbar-fill.range::after {
+        content: ""; position: absolute; top: 0; bottom: 0; right: 0;
+        width: var(--rw, 10%); background: repeating-linear-gradient(45deg, rgba(255,255,255,.45) 0 5px, transparent 5px 10px);
+      }
+      .hbar-row .val { font-weight: 800; text-align: right; }
+      .hbar-row.hl .name { color: var(--green-ink); font-weight: 800; }
+      .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted); margin-top: 10px; }
+      .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+
+      .verdict {
+        margin-top: 14px; background: var(--dark); color: #eef2ee; border-radius: 8px;
+        padding: 22px 24px; border-left: 5px solid var(--green);
+      }
+      .verdict .vrow { display: flex; flex-wrap: wrap; gap: 18px 44px; margin-bottom: 14px; }
+      .verdict .stat .v { font-size: 26px; font-weight: 800; color: #fff; }
+      .verdict .stat .v em { font-style: normal; color: var(--green); font-size: 15px; font-weight: 700; }
+      .verdict .stat .l { font-size: 12.5px; color: #aeb8ae; }
+      .verdict .punch { font-size: clamp(19px, 3vw, 25px); font-weight: 900; margin: 0; line-height: 1.45; }
+      .verdict .punch span { color: var(--green); }
+      .meaning { margin-top: 14px; font-size: 14px; line-height: 1.8; background: var(--green-soft); border-radius: 8px; padding: 16px 20px; }
+      .meaning b { color: var(--green-ink); }
+
+      /* ---------- Competition ---------- */
+      .comp { display: flex; flex-direction: column; }
+      .comp-row {
+        display: grid; grid-template-columns: 150px 1fr; gap: 6px 18px;
+        padding: 13px 16px; border-bottom: 1px solid var(--line); align-items: baseline;
+      }
+      .comp-row:last-child { border-bottom: none; }
+      .comp-row .co { font-weight: 900; font-size: 15.5px; }
+      .comp-row .co small { display: block; font-weight: 500; font-size: 12px; color: var(--muted); margin-top: 2px; }
+      .comp-row p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.65; }
+      .comp-row p b { color: var(--ink); font-weight: 700; }
+      .comp-row.first { background: var(--green-soft); border-radius: 6px; border-bottom-color: transparent; }
+      .comp-row.first .co { color: var(--green-ink); }
+
+      /* ---------- Drivers & risks ---------- */
+      .dr h3 { margin: 0 0 10px; font-size: 15px; font-weight: 900; display: flex; align-items: center; gap: 8px; }
+      .dr ul { list-style: none; margin: 0; padding: 0; }
+      .dr li { padding: 10px 0 10px 22px; position: relative; font-size: 13.5px; line-height: 1.7; color: var(--muted); border-top: 1px dashed var(--line); }
+      .dr li:first-of-type { border-top: none; padding-top: 2px; }
+      .dr li b { color: var(--ink); }
+      .dr li::before { content: ""; position: absolute; left: 2px; top: 17px; width: 8px; height: 8px; border-radius: 2px; background: var(--green); }
+      .dr li:first-of-type::before { top: 9px; }
+      .dr.risk li::before { background: var(--risk); border-radius: 50%; }
+      .dr.risk { background: var(--card); }
+      .src-inline { color: var(--faint); font-size: 12px; }
+
+      /* ---------- Schneider position ---------- */
+      .position { border: 1.5px solid var(--green); border-radius: 8px; background: var(--card); box-shadow: var(--shadow); padding: 22px 24px; }
+      .pos-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; }
+      .pos-item h3 { margin: 0 0 5px; font-size: 13px; font-weight: 900; color: var(--green-ink); letter-spacing: .06em; }
+      .pos-item p { margin: 0; font-size: 14px; line-height: 1.75; }
+      .pos-item .anchors { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+      .anchor { background: var(--green-soft); border-radius: 6px; padding: 8px 12px; font-size: 12.5px; line-height: 1.5; }
+      .anchor b { font-size: 15px; }
+
+      /* ---------- Footer ---------- */
+      footer { margin-top: 44px; background: var(--dark); color: #c6cec6; }
+      .footer-in { padding: 28px 0 34px; }
+      footer h2 { color: #fff; font-size: 15px; margin-bottom: 12px; }
+      footer ol { margin: 0; padding-left: 20px; font-size: 12px; line-height: 1.75; color: #9aa79a; }
+      footer ol li { margin-bottom: 7px; }
+      footer ol b { color: #d5dcd5; font-weight: 700; }
+      .foot-note { margin-top: 18px; padding-top: 14px; border-top: 1px solid #333833; font-size: 12px; color: #7e8a7e; }
+
+      /* ---------- Responsive ---------- */
+      @media (max-width: 900px) {
+        .kpis { grid-template-columns: 1fr 1fr; }
+        .grid-3 { grid-template-columns: 1fr; }
+        .grid-2, .pos-grid { grid-template-columns: 1fr; }
+        .chain { grid-template-columns: 1fr; }
+        .arrow { transform: rotate(90deg); padding: 2px 0; }
+        .comp-row { grid-template-columns: 1fr; gap: 2px; }
+        .sec-note { display: none; }
+        .hbar-row { grid-template-columns: 96px 1fr 64px; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap header-in">
+        <p class="kicker">NOMI · FINANCE DAILY — 产业图谱 · 011</p>
+        <h1>虚拟电厂产业图谱</h1>
+        <p class="header-sub">一页看清虚拟电厂的聚合逻辑、成本结构与商业模式：不建电厂，只把分散的负荷、光伏、储能与充电桩“组网”成可调度的电厂。</p>
+        <div class="header-meta">
+          <span class="chip">栏目 <b>产业图谱</b></span>
+          <span class="chip">期号 <b>第 011 期</b></span>
+          <span class="chip">日期 <b>2026-12-04</b></span>
+          <span class="chip">视角 <b>成本结构 × 产业链</b></span>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <!-- KPI strip -->
+      <div class="kpis">
+        <div class="kpi">
+          <div class="v num">2,042.8<small> 万千瓦</small> <span class="up">+62.7%</span></div>
+          <div class="l">全国虚拟电厂最大调节能力 · 2026年6月底</div>
+        </div>
+        <div class="kpi">
+          <div class="v num">592<small> 个</small> <span class="up">+78.9%</span></div>
+          <div class="l">全国已建成投运虚拟电厂项目 · 2026年6月底</div>
+        </div>
+        <div class="kpi">
+          <div class="v num">5,000<small> 万千瓦+</small></div>
+          <div class="l">2030 年全国调节能力目标（“十五五”规划）</div>
+        </div>
+        <div class="kpi">
+          <div class="v num">200–400<small> 元/kW</small></div>
+          <div class="l">虚拟电厂单位投资（国联证券 2024-07）</div>
+        </div>
+      </div>
+
+      <!-- 一、名词解释 -->
+      <section>
+        <div class="sec-head"><span class="sec-no">01</span><h2>名词解释</h2><span class="sec-note">先把概念说清，再看链与钱</span></div>
+        <div class="card">
+          <p class="def"><b>虚拟电厂（VPP）</b>：基于电力系统架构，运用现代信息通信、系统集成控制等技术，聚合分布式电源、可调节负荷、储能等各类分散资源，作为新型经营主体协同参与电力系统优化和电力市场交易的电力运行组织模式。（发改能源〔2025〕357号原文定义）与传统电厂的区别：<b>没有机组、不发电</b>，靠聚合与调度“凭空”造出可调节能力。</p>
+          <div class="grid-3">
+            <div class="term">
+              <h3>需求响应 <span class="tag">收益主路径</span></h3>
+              <p>通过经济激励引导用户自愿调整用电行为，削峰填谷；当前最成熟的收益路径，以邀约型为主。上海 2025 年开展 <span class="big num">81 次</span>，响应电量 594.8 万千瓦时。</p>
+            </div>
+            <div class="term">
+              <h3>辅助服务 <span class="tag">调峰 / 调频 / 备用</span></h3>
+              <p>为电网提供调峰、调频、备用等调节服务；虚拟电厂作为“负电厂”，用负荷下调替代机组出力，按服务付费。</p>
+            </div>
+            <div class="term">
+              <h3>现货市场 <span class="tag">报量报价</span></h3>
+              <p>电能量现货交易；虚拟电厂以独立主体身份参与，低谷用电、高峰售电赚取价差。山西、上海、山东、湖北、甘肃可“报量报价”，河北、江苏、湖南“报量不报价”。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 二、产业链图 -->
+      <section>
+        <div class="sec-head"><span class="sec-no">02</span><h2>产业链图</h2><span class="sec-note">绿色节点 = 施耐德所在环节</span></div>
+        <div class="card">
+          <div class="chain">
+            <div class="stage">
+              <div class="stage-title">上游 · 分散资源</div>
+              <div class="node"><h4>可调节负荷</h4><p>工业 / 商业 / 居民负荷；占聚合资源 80.2%</p></div>
+              <div class="node"><h4>分布式电源</h4><p>屋顶光伏 / 分散式风电；占聚合资源 4.4%</p></div>
+              <div class="node"><h4>储能</h4><p>用户侧储能；占聚合资源 3.6%</p></div>
+              <div class="node"><h4>电动汽车充换电</h4><p>充电桩 / 换电站；占聚合资源 11.8%</p></div>
+            </div>
+            <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12h15m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="stage">
+              <div class="stage-title">中游 · 聚合与平台</div>
+              <div class="node"><h4>负荷聚合商</h4><p>国能日新 · 朗新集团 · 恒实科技</p></div>
+              <div class="node"><h4>虚拟电厂运营平台</h4><p>国电南瑞 · 国网信通 · 许继电气 · 东方电子</p></div>
+              <div class="node"><h4>电网调度与交易</h4><p>国家电网 · 南方电网</p></div>
+              <div class="node se"><h4>软件与控制 ★<span class="se-badge">施耐德位置</span></h4><p>EcoStruxure DERMS · ADMS</p></div>
+            </div>
+            <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12h15m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="stage">
+              <div class="stage-title">下游 · 需求与市场</div>
+              <div class="node"><h4>电网调节需求</h4><p>调峰 / 调频 / 备用</p></div>
+              <div class="node"><h4>电力市场</h4><p>中长期 / 现货 / 辅助服务</p></div>
+              <div class="node"><h4>大用户与售电公司</h4><p>可直接参与电力批发市场交易的工商业大用户</p></div>
+              <div class="node">
+                <h4>聚合资源结构（2026年6月底）</h4>
+                <div class="share">
+                  <span>可调节负荷</span><span class="bar" style="width:100%"></span><span class="sv num">80.2%</span>
+                  <span>充换电设施</span><span class="bar g2" style="width:15%"></span><span class="sv num">11.8%</span>
+                  <span>分布式电源</span><span class="bar g3" style="width:5%"></span><span class="sv num">4.4%</span>
+                  <span>储能</span><span class="bar g4" style="width:4%"></span><span class="sv num">3.6%</span>
+                </div>
+                <p style="margin-top:8px">国家能源局《中国虚拟电厂发展报告（2026）》</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 三、成本结构 -->
+      <section>
+        <div class="sec-head"><span class="sec-no">03</span><h2>成本结构</h2><span class="sec-note">钱的大头在哪里，决定了定价权在哪里</span></div>
+
+        <div class="grid-2">
+          <div class="card">
+            <p class="chart-title">图 A · 200万kW 虚拟电厂投资构成 <span class="src">国联证券 2024-07</span></p>
+            <p class="chart-sub">总投资 5.36 亿元；储能 2.46 亿元为推算（5.36−2.9）；折合 268 元/kW，落在 200–400 元/kW 区间内。</p>
+            <figure>
+              <svg viewBox="0 0 520 118" width="100%" role="img" aria-label="200万kW虚拟电厂投资构成：储能约46%，平台与设备约54%">
+                <rect x="0" y="18" width="239" height="44" rx="4" fill="#3d3f3d"/>
+                <rect x="239" y="18" width="281" height="44" rx="4" fill="#3dcd58"/>
+                <text x="14" y="46" font-size="14" font-weight="700" fill="#ffffff">储能 · 46%</text>
+                <text x="253" y="46" font-size="14" font-weight="700" fill="#0c2412">平台与设备 · 54%</text>
+                <text x="0" y="86" font-size="12" fill="var(--muted)">储能：2.46 亿元（推算）—— 含储能项目近半投资在储能本身</text>
+                <text x="0" y="106" font-size="12" fill="var(--muted)">平台与设备：2.9 亿元 —— 推广费、智能设备、管理运维平台</text>
+              </svg>
+            </figure>
+            <div class="legend">
+              <span><i style="background:#3d3f3d"></i>储能</span>
+              <span><i style="background:#3dcd58"></i>平台与设备</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <p class="chart-title">图 B · 投资回收期对比 <span class="src">国联证券 2024-07</span></p>
+            <p class="chart-sub">200万kW 项目：含储能总投资 5.36 亿元，不含储能 2.9 亿元；纯聚合项目回本快 1.5 年。</p>
+            <div class="hbar-row"><span class="name">含储能</span><span class="hbar-track"><span class="hbar-fill" style="width:100%;background:var(--bar-grey)"></span></span><span class="val num">5.08 年</span></div>
+            <div class="hbar-row hl"><span class="name">不含储能</span><span class="hbar-track"><span class="hbar-fill" style="width:71%;background:#3dcd58"></span></span><span class="val num">3.6 年</span></div>
+            <div class="legend"><span><i style="background:#3dcd58"></i>不含储能的纯聚合项目回收期更短</span></div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:14px">
+          <p class="chart-title">图 C · 每万千瓦初期投入区间 <span class="src">负荷聚合项目可研口径，经 cniplan 整理，二手</span></p>
+          <p class="chart-sub">轻资产投入：硬件与软件合计约 50–90 万元/万千瓦；运维人力另计（1人/5万千瓦，年均约 15 万元/人）。</p>
+          <div class="hbar-row hl"><span class="name">硬件设备</span><span class="hbar-track"><span class="hbar-fill range" style="width:100%;background:#3dcd58;--rw:20%"></span></span><span class="val num">30–50 万元</span></div>
+          <div class="hbar-row"><span class="name">软件系统</span><span class="hbar-track"><span class="hbar-fill range" style="width:80%;background:var(--bar-grey);--rw:25%"></span></span><span class="val num">20–40 万元</span></div>
+          <p class="chart-sub" style="margin-top:8px">硬件：智能电表、边缘计算终端、通信模块；软件：调度平台开发与部署（含 AI 预测算法模块）。条形实色至区间下沿，斜纹延伸至区间上沿。</p>
+        </div>
+
+        <div class="verdict">
+          <div class="vrow">
+            <div class="stat"><div class="v num">200–400 <em>元/kW</em></div><div class="l">虚拟电厂单位投资</div></div>
+            <div class="stat"><div class="v num">3.6 <em>年</em></div><div class="l">不含储能投资回收期</div></div>
+            <div class="stat"><div class="v num">5.36 <em>亿元</em></div><div class="l">200万kW 含储能总投资</div></div>
+          </div>
+          <p class="punch">不建厂，只组网：<span>200–400 元/kW 造一座“电厂”，不含储能 3.6 年回本。</span></p>
+        </div>
+
+        <p class="meaning"><b>成本结构含义：</b>虚拟电厂是轻资产生意——单位投资 200–400 元/kW，成本集中在聚合环节而非土建；硬件设备（智能电表、边缘终端、通信模块）约 30–50 万元/万千瓦，软件系统（调度平台、AI 预测）约 20–40 万元/万千瓦（负荷聚合项目可研口径，经 cniplan 整理，二手）；含储能的项目近半投资在储能本身，不含储能的纯聚合项目回收期仅 3.6 年。收益端目前仍以需求响应为主，2025 年上海、深圳实测响应单价约 2.4–3.0 元/千瓦时（推算：激励金额 ÷ 响应电量），调峰、调频与现货套利是增量方向。</p>
+      </section>
+
+      <!-- 四、竞争格局 -->
+      <section>
+        <div class="sec-head"><span class="sec-no">04</span><h2>竞争格局</h2><span class="sec-note">中游平台与软件玩家 · 一行定位 + 一个事实</span></div>
+        <div class="card" style="padding:8px 6px">
+          <div class="comp">
+            <div class="comp-row first">
+              <div class="co">施耐德电气<small>中游 · 软件与控制</small></div>
+              <p><b>EcoStruxure DERMS</b>：电网级分布式能源管理，聚合光伏、储能、充电桩与负荷；<b>2022 年 Guidehouse DERMS 榜单第一</b>；2023 年与 PG&amp;E 在 Azure 上部署 DERMS。</p>
+            </div>
+            <div class="comp-row">
+              <div class="co">国电南瑞<small>平台与系统</small></div>
+              <p><b>国网虚拟电厂顶层平台供应商</b>；特高压与调度龙头，虚拟电厂技术与产品系列完备 <span class="src-inline">（德州科技局产业梳理）</span>。</p>
+            </div>
+            <div class="comp-row">
+              <div class="co">国网信通<small>平台与运营</small></div>
+              <p>已落地虚拟电厂示范项目，计划在<b>北京、上海、江苏、湖北</b>等区域构建更大体量系统 <span class="src-inline">（德州科技局产业梳理）</span>。</p>
+            </div>
+            <div class="comp-row">
+              <div class="co">南网科技<small>平台</small></div>
+              <p>承接<b>广东电网调控中心虚拟电厂主站</b>研发项目，已完成市场化聚合资源接入及控制验证 <span class="src-inline">（德州科技局产业梳理）</span>。</p>
+            </div>
+            <div class="comp-row">
+              <div class="co">国能日新<small>聚合商 / 功率预测</small></div>
+              <p>功率预测龙头；虚拟电厂软件平台市占率第一，<b>已聚合负荷 5GW</b> <span class="src-inline">（经雪球整理，二手）</span>。</p>
+            </div>
+            <div class="comp-row">
+              <div class="co">恒实科技<small>电力信息化</small></div>
+              <p>虚拟电厂系统建设与优化能力，<b>负荷聚合商</b> <span class="src-inline">（德州科技局产业梳理）</span>。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 五、驱动与风险 -->
+      <section>
+        <div class="sec-head"><span class="sec-no">05</span><h2>驱动与风险</h2></div>
+        <div class="grid-2">
+          <div class="card dr">
+            <h3><span style="color:var(--green-ink)">▲</span> 三大驱动</h3>
+            <ul>
+              <li><b>政策目标提前兑现。</b>357号文定 2027 年调节能力 2000 万千瓦以上，2026 年 6 月底已达 2042.8 万千瓦，提前约一年半；2030 年超 5000 万千瓦写入“十五五”规划。</li>
+              <li><b>分布式资源爆发。</b>分布式光伏、新型储能、充电桩快速增长，可调资源池扩大；各省需求响应能力要求达最大用电负荷 3%–5% <span class="src-inline">（《电力需求侧管理办法（2023 年版）》）</span>。</li>
+              <li><b>电力市场化打开收益空间。</b>虚拟电厂以独立主体身份参与中长期、现货、辅助服务市场；广东现货价差高于 0.76 元/kWh 的天数占比 66.1%，山东高于 0.7 元/kWh 占比 26.9% <span class="src-inline">（国联证券）</span>。</li>
+            </ul>
+          </div>
+          <div class="card dr risk">
+            <h3><span style="color:var(--risk)">●</span> 三大风险</h3>
+            <ul>
+              <li><b>收益仍靠需求响应补贴。</b>上海、深圳 2025 年响应收益来自邀约补贴与激励，市场化电量交易占比尚小；现货参与方式各省不一，“报量报价”与“报量不报价”并存。</li>
+              <li><b>资源结构单一。</b>可调节负荷占 80.2%，储能仅占 3.6%——调节能力高度依赖“让负荷让路”，持续性与精度受限。</li>
+              <li><b>规则与标准仍在完善。</b>23 省已出台发展方案，但可调能力核验、接入调用管控、交易结算等细则仍在下沉；通信协议与数据标准尚未统一。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 六、施耐德位置 -->
+      <section>
+        <div class="sec-head"><span class="sec-no">06</span><h2>施耐德位置</h2><span class="sec-note">收尾结论</span></div>
+        <div class="position">
+          <div class="pos-grid">
+            <div class="pos-item">
+              <h3>位置</h3>
+              <p>中游“软件与控制”——EcoStruxure DERMS（分布式能源管理系统）+ ADMS，面向配电网运营商（DSO），聚合、预测并调度分布式资源；不直接做聚合商、不拥有资源，卖软件与系统。</p>
+            </div>
+            <div class="pos-item">
+              <h3>赚哪部分钱</h3>
+              <p>平台软件与服务费；虚拟电厂单位投资 200–400 元/kW 中，软件与平台是轻资产环节；Guidehouse 2022 年 DERMS 榜单第一。</p>
+            </div>
+            <div class="pos-item">
+              <h3>传导链条</h3>
+              <p>上游分布式光伏、储能、充电桩装机增长 → 聚合需求与 DERMS 订单；下游电网灵活性需求与电力市场化进度决定平台调用频次；政策（357号文、“十五五”规划）是需求放大器。</p>
+            </div>
+            <div class="pos-item">
+              <h3>数字锚点</h3>
+              <div class="anchors">
+                <span class="anchor"><b class="num">2,042.8</b> 万千瓦<br />全国调节能力（2026年6月底）</span>
+                <span class="anchor"><b class="num">5,000万千瓦+</b><br />2030 年目标（“十五五”规划）</span>
+                <span class="anchor"><b class="num">#1</b><br />Guidehouse DERMS 2022 榜单</span>
+                <span class="anchor"><b class="num">2023-07</b><br />与 PG&amp;E 在 Azure 部署 DERMS</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap footer-in">
+        <h2>数据来源</h2>
+        <ol>
+          <li><b>国家发展改革委、国家能源局</b>《关于加快推进虚拟电厂发展的指导意见》（发改能源〔2025〕357号，2025-03-25）：定义原文；2027 年调节能力 2000 万千瓦以上、2030 年 5000 万千瓦以上；以独立主体身份参与中长期、现货、辅助服务市场。</li>
+          <li><b>国家能源局</b>《中国虚拟电厂发展报告（2026）》（2026-11-19，经新浪财经、运营动脉报道）：截至 2026 年 6 月底已建成投运 592 个（+78.9%）、最大调节能力 2042.8 万千瓦（+62.7%），较 2025 年底 +122 个 / +357.2 万千瓦（+21.2%）；华东 286 个（48.3%）、南方 105 个、华北 89 个；调节能力华东 669 万千瓦（32.7%）、华北 513.4 万千瓦、南方 496.4 万千瓦；资源结构可调节负荷 80.2%、充换电 11.8%、分布式电源 4.4%、储能 3.6%；23 省出台发展方案；第一批 13 个试点 2026 年 2 月公布；上海 2025 年需求响应 81 次 / 594.8 万千瓦时 / 1810 万元、深圳 69 次 / 294 万千瓦时 / 716 万元（自 2023 年累计 170 次 / 859.3 万千瓦时 / 2537 万元、减碳约 7179 吨）；上海 2026-07-16 高温保供调用 58 家运营商、实测最大响应 164.77 万千瓦（占全市总负荷 4%）；深圳 2025 年 6 月 18 次精准响应、累计 168.7 万千瓦时、单次最大 29.7 万千瓦；华能吉林中长期 0.31141 元/kWh 购入 5.5 万千瓦时；亳州益源竞得云霄直流输电权、3.9 万千瓦时绿电安徽直送广东；现货参与：山西 / 上海 / 山东 / 湖北 / 甘肃“报量报价”，河北 / 江苏 / 湖南“报量不报价”。</li>
+          <li><b>国家发展改革委、国家能源局</b>《新型电力系统建设“十五五”规划》（2026-06，经《报告》解读）：虚拟电厂首次纳入国家电力发展规划，定位用电侧协同互动重要载体，2030 年最大调节能力超过 5000 万千瓦。</li>
+          <li><b>国联证券</b>《电力设备行业专题研究：收益机制有望拓展，虚拟电厂加速成长》（2024-07-05）：单位投资 200–400 元/kW；200万kW 项目含储能投资 5.36 亿元（回收期 5.08 年）、不含储能 2.9 亿元（回收期 3.6 年）；建设市场空间悲观 2024 年 28 亿 / 2025 年 44 亿 / 2030 年 75 亿、乐观 44 亿 / 73 亿 / 151 亿；各省需求响应能力达最大用电负荷 3%–5%（《电力需求侧管理办法（2023 年版）》）；广东现货价差高于 0.76 元/kWh 天数占比 66.1%、山东高于 0.7 元/kWh 占比 26.9%。</li>
+          <li><b>中撰咨询</b>《虚拟电厂负荷聚合项目可研投资回报测算》（2026-08-22，经 cniplan 整理，二手）：硬件设备约 30–50 万元/万千瓦、软件系统约 20–40 万元/万千瓦、运维人力 1人/5万千瓦（年均约 15 万元/人）；“虚拟电厂不是‘建厂’，而是‘组网’”（引自中国电科院《2023年虚拟电厂发展白皮书》）。</li>
+          <li><b>德州市科学技术局</b>《虚拟电厂产业链全景梳理》（2026-09-15）：产业链结构（上游基础资源 / 中游系统平台 / 下游电力需求方）；三类企业：电网下属信息化企业（国网信通、国电南瑞、国电南自、远光软件）、电力信息化企业（恒实科技、金智科技、科陆电子、恒华科技）、新能源企业（特锐德、国能日新）；南网科技承接广东电网虚拟电厂主站研发；试点节点：2017 上海黄浦 130 幢楼宇 / 60MW、2019 国网冀北 11 类资源 / 总容量 35.8 万千瓦 / 最大调节能力 20.4 万千瓦、2022 深圳管理中心 14 家聚合商 / 接入容量 87 万千瓦。</li>
+          <li><b>Schneider Electric 官方</b>（se.com）：EcoStruxure DERMS——电网级分布式能源管理，监测 / 预测 / 控制，聚合各类分布式资源，2022 年 Guidehouse DERMS 榜单第一；2023-07-25 与 PG&amp;E 在 Microsoft Azure 上部署 DERMS。</li>
+          <li><b>雪球</b>《AI时代：电力全产业链》（2026，经雪球整理，二手）：国能日新虚拟电厂软件平台市占率第一，已聚合负荷 5GW。</li>
+          <li><b>平高集团综合能源研究所</b>演讲（经碳通通解读库整理）：德国 Next Kraftwerke 三条盈利途径（平稳出力避偏差考核、辅助服务、15 分钟价差套利）。</li>
+        </ol>
+        <p class="foot-note">产业图谱 · 第 011 期 · 2026-12-04。数字均为已发布来源的原文口径，预测值标注为预计；推算值已在图中注明。</p>
+      </div>
+    </footer>
+  </body>
+</html>
