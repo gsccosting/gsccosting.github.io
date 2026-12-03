@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>光伏产业图谱 · 产业图谱 006</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Archivo:wght@600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --green: #3dcd58;
+        --green-deep: #0f7a2c;
+        --green-ink: #0b6b27;
+        --green-soft: #e7f9ec;
+        --bg: #f2f3f1;
+        --card: #ffffff;
+        --ink: #1c1f1c;
+        --muted: #5c665e;
+        --faint: #8a938b;
+        --line: #dde2dc;
+        --dark: #171a17;
+        --dark-2: #22261f;
+        --bar-grey: #9aa39b;
+        --bar-mid: #c9cfc8;
+        --risk: #c2410c;
+        --risk-soft: #fdf1e7;
+        --shadow: 0 1px 2px rgba(20, 30, 20, .05), 0 4px 14px rgba(20, 30, 20, .05);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --green-ink: #4fe073;
+          --green-soft: #14301c;
+          --bg: #101210;
+          --card: #1a1d1a;
+          --ink: #ecefec;
+          --muted: #a7b0a7;
+          --faint: #7d877d;
+          --line: #2c322c;
+          --bar-grey: #6d766d;
+          --bar-mid: #454c45;
+          --risk: #fb923c;
+          --risk-soft: #33200f;
+          --shadow: 0 1px 2px rgba(0,0,0,.4), 0 4px 14px rgba(0,0,0,.3);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+        font-size: 15px;
+        line-height: 1.65;
+      }
+      .num { font-family: "Archivo", "Noto Sans SC", sans-serif; font-variant-numeric: tabular-nums; letter-spacing: .01em; }
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+      header {
+        background: var(--dark);
+        color: #f2f4f2;
+        border-bottom: 4px solid var(--green);
+      }
+      .header-in { padding: 30px 0 26px; }
+      .kicker {
+        font-family: "Archivo", sans-serif;
+        font-size: 12px; font-weight: 700;
+        letter-spacing: .28em;
+        color: var(--green);
+        margin: 0 0 12px;
+      }
+      h1 { font-size: clamp(28px, 5vw, 42px); font-weight: 900; line-height: 1.2; margin: 0 0 10px; letter-spacing: .01em; }
+      .header-sub { margin: 0; color: #b9c2b9; font-size: 14px; max-width: 720px; }
+      .header-meta { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+      .chip {
+        font-size: 12px; color: #d7ddd7;
+        border: 1px solid #3a403a; border-radius: 999px;
+        padding: 4px 12px; white-space: nowrap;
+      }
+      .chip b { color: var(--green); font-weight: 700; }
+      .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 22px 0 6px; }
+      .kpi {
+        background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--green);
+        border-radius: 6px; padding: 16px 18px 14px; box-shadow: var(--shadow);
+      }
+      .kpi .v { font-size: clamp(24px, 3vw, 32px); font-weight: 800; line-height: 1.15; }
+      .kpi .v small { font-size: 14px; font-weight: 700; color: var(--muted); }
+      .kpi .v .up { color: var(--green-ink); font-size: 16px; font-weight: 800; }
+      .kpi .l { margin-top: 6px; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+      section { margin: 34px 0 0; }
+      .sec-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px; }
+      .sec-no {
+        font-family: "Archivo", sans-serif; font-weight: 800; font-size: 13px;
+        background: var(--green); color: #0c2412;
+        padding: 3px 9px; border-radius: 4px; letter-spacing: .08em;
+      }
+      h2 { font-size: 21px; font-weight: 900; margin: 0; }
+      .sec-note { font-size: 12.5px; color: var(--faint); margin-left: auto; text-align: right; }
+      .card {
+        background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+        box-shadow: var(--shadow); padding: 20px 22px;
+      }
+      .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+      .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      .def { font-size: 16px; line-height: 1.8; margin: 0 0 16px; }
+      .def b { color: var(--green-ink); }
+      .term h3 { margin: 0 0 6px; font-size: 15px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+      .term h3 .tag { font-family: "Archivo", sans-serif; font-size: 11px; font-weight: 700; color: var(--green-ink); background: var(--green-soft); border-radius: 4px; padding: 2px 7px; letter-spacing: .06em; }
+      .term p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.7; }
+      .term .big { font-size: 22px; font-weight: 800; color: var(--ink); }
+      .chain { display: grid; grid-template-columns: 1.25fr 34px 1fr 34px 1fr; align-items: stretch; }
+      .stage { display: flex; flex-direction: column; gap: 10px; }
+      .stage-title {
+        font-weight: 900; font-size: 14px; letter-spacing: .12em;
+        display: flex; align-items: center; gap: 8px; margin-bottom: 2px;
+      }
+      .stage-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+      .node {
+        border: 1px solid var(--line); border-radius: 6px; padding: 10px 13px;
+        background: var(--card); flex: 1;
+      }
+      .node h4 { margin: 0 0 3px; font-size: 14px; font-weight: 800; }
+      .node p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+      .node.se { border-color: var(--green); background: var(--green-soft); border-width: 1.5px; }
+      .node.se h4 { color: var(--green-ink); }
+      .se-badge {
+        display: inline-block; font-size: 11px; font-weight: 700; color: #0c2412;
+        background: var(--green); border-radius: 4px; padding: 1px 7px; margin-left: 6px; vertical-align: 2px;
+      }
+      .arrow { display: flex; align-items: center; justify-content: center; color: var(--green); }
+      .arrow svg { width: 26px; height: 26px; }
+      .share { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 10px; align-items: center; margin-top: 6px; font-size: 12.5px; }
+      .share .bar { height: 8px; border-radius: 4px; background: var(--green); min-width: 4px; }
+      .share .bar.g2 { background: #57a773; } .share .bar.g3 { background: #8fb996; } .share .bar.g4 { background: #c3d6c6; }
+      .share .sv { font-weight: 800; }
+      .chart-title { font-size: 14px; font-weight: 800; margin: 0 0 4px; }
+      .chart-title .src { font-weight: 500; font-size: 12px; color: var(--faint); }
+      .chart-sub { font-size: 12.5px; color: var(--muted); margin: 0 0 12px; }
+      figure { margin: 0; }
+      svg text { font-family: "Noto Sans SC", "PingFang SC", sans-serif; }
+      .hbar-row { display: grid; grid-template-columns: 118px 1fr 74px; gap: 10px; align-items: center; padding: 5px 0; font-size: 13px; }
+      .hbar-row .name { font-weight: 500; }
+      .hbar-track { height: 20px; background: var(--bg); border-radius: 4px; position: relative; overflow: hidden; }
+      .hbar-fill { position: absolute; inset: 0 auto 0 0; border-radius: 4px; }
+      .hbar-fill.range::after {
+        content: ""; position: absolute; top: 0; bottom: 0; right: 0;
+        width: var(--rw, 10%); background: repeating-linear-gradient(45deg, rgba(255,255,255,.45) 0 5px, transparent 5px 10px);
+      }
+      .hbar-row .val { font-weight: 800; text-align: right; }
+      .hbar-row.hl .name { color: var(--green-ink); font-weight: 800; }
+      .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted); margin-top: 10px; }
+      .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+      .verdict {
+        margin-top: 14px; background: var(--dark); color: #eef2ee; border-radius: 8px;
+        padding: 22px 24px; border-left: 5px solid var(--green);
+      }
+      .verdict .vrow { display: flex; flex-wrap: wrap; gap: 18px 44px; margin-bottom: 14px; }
+      .verdict .stat .v { font-size: 26px; font-weight: 800; color: #fff; }
+      .verdict .stat .v em { font-style: normal; color: var(--green); font-size: 15px; font-weight: 700; }
+      .verdict .stat .l { font-size: 12.5px; color: #aeb8ae; }
+      .verdict .punch { font-size: clamp(19px, 3vw, 25px); font-weight: 900; margin: 0; line-height: 1.45; }
+      .verdict .punch span { color: var(--green); }
+      .meaning { margin-top: 14px; font-size: 14px; line-height: 1.8; background: var(--green-soft); border-radius: 8px; padding: 16px 20px; }
+      .meaning b { color: var(--green-ink); }
+      .comp { display: flex; flex-direction: column; }
+      .comp-row {
+        display: grid; grid-template-columns: 150px 1fr; gap: 6px 18px;
+        padding: 13px 16px; border-bottom: 1px solid var(--line); align-items: baseline;
+      }
+      .comp-row:last-child { border-bottom: none; }
+      .comp-row .co { font-weight: 900; font-size: 15.5px; }
+      .comp-row .co small { display: block; font-weight: 500; font-size: 12px; color: var(--muted); margin-top: 2px; }
+      .comp-row p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.65; }
+      .comp-row p b { color: var(--ink); font-weight: 700; }
+      .comp-row.first { background: var(--green-soft); border-radius: 6px; border-bottom-color: transparent; }
+      .comp-row.first .co { color: var(--green-ink); }
+      .dr h3 { margin: 0 0 10px; font-size: 15px; font-weight: 900; display: flex; align-items: center; gap: 8px; }
+      .dr ul { list-style: none; margin: 0; padding: 0; }
+      .dr li { padding: 10px 0 10px 22px; position: relative; font-size: 13.5px; line-height: 1.7; color: var(--muted); border-top: 1px dashed var(--line); }
+      .dr li:first-of-type { border-top: none; padding-top: 2px; }
+      .dr li b { color: var(--ink); }
+      .dr li::before { content: ""; position: absolute; left: 2px; top: 17px; width: 8px; height: 8px; border-radius: 2px; background: var(--green); }
+      .dr li:first-of-type::before { top: 9px; }
+      .dr.risk li::before { background: var(--risk); border-radius: 50%; }
+      .dr.risk { background: var(--card); }
+      .src-inline { color: var(--faint); font-size: 12px; }
+      .position { border: 1.5px solid var(--green); border-radius: 8px; background: var(--card); box-shadow: var(--shadow); padding: 22px 24px; }
+      .pos-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; }
+      .pos-item h3 { margin: 0 0 5px; font-size: 13px; font-weight: 900; color: var(--green-ink); letter-spacing: .06em; }
+      .pos-item p { margin: 0; font-size: 14px; line-height: 1.75; }
+      .pos-item .anchors { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+      .anchor { background: var(--green-soft); border-radius: 6px; padding: 8px 12px; font-size: 12.5px; line-height: 1.5; }
+      .anchor b { font-size: 15px; }
+      footer { margin-top: 44px; background: var(--dark); color: #c6cec6; }
+      .footer-in { padding: 28px 0 34px; }
+      footer h2 { color: #fff; font-size: 15px; margin-bottom: 12px; }
+      footer ol { margin: 0; padding-left: 20px; font-size: 12px; line-height: 1.75; color: #9aa79a; }
+      footer ol li { margin-bottom: 7px; }
+      footer ol b { color: #d5dcd5; font-weight: 700; }
+      .foot-note { margin-top: 18px; padding-top: 14px; border-top: 1px solid #333833; font-size: 12px; color: #7e8a7e; }
+      @media (max-width: 900px) {
+        .kpis { grid-template-columns: 1fr 1fr; }
+        .grid-3 { grid-template-columns: 1fr; }
+        .grid-2, .pos-grid { grid-template-columns: 1fr; }
+        .chain { grid-template-columns: 1fr; }
+        .arrow { transform: rotate(90deg); padding: 2px 0; }
+        .comp-row { grid-template-columns: 1fr; gap: 2px; }
+        .sec-note { display: none; }
+        .hbar-row { grid-template-columns: 96px 1fr 64px; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap header-in">
+        <p class="kicker">NOMI · FINANCE DAILY — 产业图谱 · 006</p>
+        <h1>光伏产业图谱</h1>
+        <p class="header-sub">从硅料、硅片、电池、组件到电站，一页看清光伏的钱花在哪里、谁在赚钱，以及施耐德站在链上的哪个位置。</p>
+        <div class="header-meta">
+          <span class="chip">栏目 <b>产业图谱</b></span>
+          <span class="chip">期号 <b>第 006 期</b></span>
+          <span class="chip">日期 <b>2026-12-03</b></span>
+          <span class="chip">视角 <b>成本结构 × 产业链</b></span>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <!-- KPI strip -->
+      <div class="kpis">
+        <div class="kpi">
+          <div class="v num">690<small> GW</small></div>
+          <div class="l">全球光伏新增装机 · 2025 年（IEA-PVPS），累计 2.96 TW</div>
+        </div>
+        <div class="kpi">
+          <div class="v num">277<small> GW</small> <span class="up">+28%</span></div>
+          <div class="l">中国光伏新增装机 · 2024 年（国家能源局），累计 886.66 GW</div>
+        </div>
+        <div class="kpi">
+          <div class="v num">$44<small> /MWh</small></div>
+          <div class="l">全球光伏平准化度电成本 LCOE · 2025 年（IRENA），较 2010 年 −89%</div>
+        </div>
+        <div class="kpi">
+          <div class="v num">86.4<small> %</small></div>
+          <div class="l">中国组件产量占全球比重 · 2024 年（CPIA）；硅片、电池片均超 92%</div>
+        </div>
+      </div>
+
+      <!-- 一、名词解释 -->
+      <section>
+        <div class="sec-head"><span class="sec-no">01</span><h2>名词解释</h2><span class="sec-note">先把概念说清，再看链与钱</span></div>
+        <div class="card">
+          <p class="def"><b>光伏（PV, Photovoltaic）</b>：利用半导体材料的光伏效应把阳光直接变成直流电，再经逆变器转为交流电并网或自用。整条链分四步——<b>硅料 → 硅片 → 电池片 → 组件</b>，再加<b>逆变器、支架与电气系统</b>组成电站。中国在四个制造环节的产量占比均超过八成，是全球光伏的制造中心。</p>
+          <div class="grid-3">
+            <div class="term">
+              <h3>LCOE <span class="tag">度电成本</span></h3>
+              <p><span class="big num">LCOE = 全生命周期成本 ÷ 总发电量</span><br />平准化度电成本，电站从建设到退役的全部成本摊到每一度电。全球光伏 LCOE 2025 年为 <span class="big num">$44/MWh</span>，十五年下降 89%（IRENA）。</p>
+            </div>
+            <div class="term">
+              <h3>TOPCon / BC / HJT <span class="tag">电池技术路线</span></h3>
+              <p>N 型电池三条路线：TOPCon 为当前绝对主流，2024 年组件出货占比近 <span class="big num">70%</span>（InfoLink）；BC 主攻分布式高端市场，HJT 仍在验证期。</p>
+            </div>
+            <div class="term">
+              <h3>集中式 / 分布式 <span class="tag">电站形态</span></h3>
+              <p>集中式为大型地面电站，分布式为户用与工商业屋顶。2024 年中国新增装机中集中式 <span class="big num">57%</span>、分布式 <span class="big num">43%</span>（IEA-PVPS 中国国别报告）。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 二、产业链图 -->
+      <section>
+        <div class="sec-head"><span class="sec-no">02</span><h2>产业链图</h2><span class="sec-note">绿色节点 = 施耐德所在环节</span></div>
+        <div class="card">
+          <div class="chain">
+            <div class="stage">
+              <div class="stage-title">上游 · 材料与制造</div>
+              <div class="node"><h4>多晶硅（硅料）</h4><p>通威 · 协鑫科技 · 大全能源 · 新特能源</p></div>
+              <div class="node"><h4>硅片</h4><p>隆基绿能 · TCL 中环</p></div>
+              <div class="node"><h4>辅材</h4><p>光伏玻璃：福莱特 · 信义光能；胶膜：福斯特；银浆</p></div>
+            </div>
+            <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12h15m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="stage">
+              <div class="stage-title">中游 · 器件与系统</div>
+              <div class="node"><h4>电池片</h4><p>通威 · 钧达股份 · 爱旭股份</p></div>
+              <div class="node"><h4>组件</h4><p>晶科能源 · 隆基绿能 · 晶澳科技 · 天合光能</p></div>
+              <div class="node"><h4>逆变器</h4><p>华为数字能源 · 阳光电源 · 锦浪科技 · 固德威</p></div>
+              <div class="node se"><h4>电气配套 ★<span class="se-badge">施耐德位置</span></h4><p>施耐德：中低压配电 · 变压器 · 升压站集成 · 微网</p></div>
+              <div class="node"><h4>支架</h4><p>中信博 · 天合跟踪 · 国强兴晟</p></div>
+            </div>
+            <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12h15m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="stage">
+              <div class="stage-title">下游 · 电站与需求</div>
+              <div class="node">
+                <h4>2024 年中国新增装机结构</h4>
+                <div class="share">
+                  <span>集中式</span><span class="bar" style="width:100%"></span><span class="sv num">57%</span>
+                  <span>分布式</span><span class="bar g2" style="width:75%"></span><span class="sv num">43%</span>
+                </div>
+                <p style="margin-top:8px">IEA-PVPS 中国国别报告 2024：集中式 159.39 GW，分布式 118.18 GW</p>
+              </div>
+              <div class="node"><h4>电站开发与运营</h4><p>国家电投 · 华能 · 三峡 · 华电 · 大唐等发电集团，及工商业 / 户用业主</p></div>
+              <div class="node"><h4>用电侧</h4><p>电网消纳 · 绿电交易 · 光储一体 · 工商业自发自用</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 三、成本结构 -->
+      <section>
+        <div class="sec-head"><span class="sec-no">03</span><h2>成本结构</h2><span class="sec-note">钱的大头在哪里，决定了定价权在哪里</span></div>
+
+        <div class="grid-2">
+          <div class="card">
+            <p class="chart-title">图 A · 地面集中式电站单位投资拆分 <span class="src">光伏工具箱市场参考（2025–2026），二手</span></p>
+            <p class="chart-sub">以集中式大 EPC 约 2.5 元/W 为基准；条形按区间中点绘制，斜纹为区间上沿。组件占比已从十年前的约一半跌至约三成。</p>
+            <div class="hbar-row hl"><span class="name">光伏组件</span><span class="hbar-track"><span class="hbar-fill range" style="width:100%;background:#3dcd58;--rw:13%"></span></span><span class="val num">28–35%</span></div>
+            <div class="hbar-row"><span class="name">土建与基础</span><span class="hbar-track"><span class="hbar-fill range" style="width:39%;background:var(--bar-grey);--rw:17%"></span></span><span class="val num">8–16%</span></div>
+            <div class="hbar-row hl"><span class="name">电缆与电气</span><span class="hbar-track"><span class="hbar-fill range" style="width:32%;background:#7fdc8f;--rw:8%"></span></span><span class="val num">8–12%</span></div>
+            <div class="hbar-row"><span class="name">管理费与规费税费</span><span class="hbar-track"><span class="hbar-fill range" style="width:30%;background:var(--bar-grey);--rw:12%"></span></span><span class="val num">6–13%</span></div>
+            <div class="hbar-row"><span class="name">支架系统</span><span class="hbar-track"><span class="hbar-fill range" style="width:29%;background:var(--bar-grey);--rw:13%"></span></span><span class="val num">6–12%</span></div>
+            <div class="hbar-row"><span class="name">安装施工劳务</span><span class="hbar-track"><span class="hbar-fill range" style="width:27%;background:var(--bar-grey);--rw:11%"></span></span><span class="val num">6–11%</span></div>
+            <div class="hbar-row"><span class="name">逆变器</span><span class="hbar-track"><span class="hbar-fill range" style="width:13%;background:var(--bar-grey);--rw:4%"></span></span><span class="val num">3–5%</span></div>
+            <div class="legend"><span><i style="background:#3dcd58"></i>组件 + 电缆电气 = 电站投资的约四成</span><span>区间中点合计约 85%，余量为勘察设计与其他费用</span></div>
+          </div>
+
+          <div class="card">
+            <p class="chart-title">图 B · 2025 年光伏 LCOE 各市场对比 <span class="src">IRENA《可再生能源发电成本 2025》</span></p>
+            <p class="chart-sub">美元/MWh，2025 年美元口径。中国与印度是全球成本最低的两大市场，美国与德国接近中国的两倍。</p>
+            <div class="hbar-row hl"><span class="name">印度</span><span class="hbar-track"><span class="hbar-fill" style="width:54%;background:#3dcd58"></span></span><span class="val num">$35</span></div>
+            <div class="hbar-row hl"><span class="name">中国</span><span class="hbar-track"><span class="hbar-fill" style="width:55%;background:#3dcd58"></span></span><span class="val num">$36</span></div>
+            <div class="hbar-row"><span class="name">巴西</span><span class="hbar-track"><span class="hbar-fill" style="width:57%;background:var(--bar-grey)"></span></span><span class="val num">$37</span></div>
+            <div class="hbar-row"><span class="name">全球平均</span><span class="hbar-track"><span class="hbar-fill" style="width:68%;background:var(--bar-grey)"></span></span><span class="val num">$44</span></div>
+            <div class="hbar-row"><span class="name">美国</span><span class="hbar-track"><span class="hbar-fill" style="width:95%;background:var(--bar-grey)"></span></span><span class="val num">$62</span></div>
+            <div class="hbar-row"><span class="name">德国</span><span class="hbar-track"><span class="hbar-fill" style="width:100%;background:var(--bar-grey)"></span></span><span class="val num">$65</span></div>
+            <div class="legend"><span><i style="background:#3dcd58"></i>中印成本洼地</span><span>全球平均与 2024 年持平（$44/MWh），十五年降幅 −89%</span></div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:14px">
+          <p class="chart-title">图 C · 度电成本十五年：从昂贵到最便宜的电源之一 <span class="src">IRENA《可再生能源发电成本 2025》</span></p>
+          <p class="chart-sub">全球公用事业级光伏 LCOE：2010 年约 $400/MWh（由 2025 年 $44 与 −89% 降幅推算），2025 年 $44/MWh；总装机成本同期 −88% 至 $667/kW。</p>
+          <div class="grid-2">
+            <div>
+              <div class="hbar-row"><span class="name">2010 年 LCOE</span><span class="hbar-track"><span class="hbar-fill" style="width:100%;background:var(--bar-grey)"></span></span><span class="val num">约 $400/MWh</span></div>
+              <div class="hbar-row hl"><span class="name">2025 年 LCOE</span><span class="hbar-track"><span class="hbar-fill" style="width:11%;background:#3dcd58"></span></span><span class="val num">$44/MWh</span></div>
+              <p class="chart-sub" style="margin-top:8px">2025 年全球 LCOE 与 2024 年持平，成本下降进入平台期；融资成本上升抵消了设备降价。</p>
+            </div>
+            <div>
+              <div class="hbar-row"><span class="name">光伏 + 储能（坚实度电成本）</span><span class="hbar-track"><span class="hbar-fill range" style="width:100%;background:#3d3f3d;--rw:34%"></span></span><span class="val num">$54–82/MWh</span></div>
+              <div class="hbar-row"><span class="name">2020 年光伏 + 储能</span><span class="hbar-track"><span class="hbar-fill" style="width:100%;background:var(--bar-grey)"></span></span><span class="val num">超 $100/MWh</span></div>
+              <p class="chart-sub" style="margin-top:8px">高资源地区光储坚实度电成本 2025 年 $54–82/MWh，IRENA 预计 2035 年降至 $50/MWh 以下。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="verdict">
+          <div class="vrow">
+            <div class="stat"><div class="v num">约 0.7 元/W <em>组件价</em></div><div class="l">TOPCon 主流组件 2025–2026 年市场参考价</div></div>
+            <div class="stat"><div class="v num">约 2.5 元/W <em>电站造价</em></div><div class="l">地面集中式大 EPC 中标均价（市场参考）</div></div>
+            <div class="stat"><div class="v num">$667/kW</div><div class="l">全球公用事业级光伏总装机成本 2025（IRENA）</div></div>
+          </div>
+          <p class="punch">组件跌到三成，<span>电站的钱不在组件上——在电气、土建和并网里。</span></p>
+        </div>
+
+        <p class="meaning"><b>成本结构含义：</b>组件价格崩盘改写了电站的成本版图——组件只占投资约三成，电气、土建、支架、施工与管理合计占大头。制造端赚规模与效率的钱，电站端赚系统集成与并网的钱；施耐德所在的电气配套环节，正是组件降价后占比反而上升的那一块。</p>
+      </section>
+
+      <!-- 四、竞争格局 -->
+      <section>
+        <div class="sec-head"><span class="sec-no">04</span><h2>竞争格局</h2><span class="sec-note">主要玩家 · 一行定位 + 一个事实</span></div>
+        <div class="card" style="padding:8px 6px">
+          <div class="comp">
+            <div class="comp-row first">
+              <div class="co">施耐德电气<small>中游 · 电气配套 + 微网</small></div>
+              <p><b>中低压配电、变压器、升压站集成、EcoStruxure 微网与储能集成</b>；2019 年退出公用事业级逆变器（Conext 停售），不再与华为、阳光正面竞争逆变器，聚焦户用与工商业场景。</p>
+            </div>
+            <div class="comp-row">
+              <div class="co">晶科能源<small>组件 · 全球第一</small></div>
+              <p>2024 年组件出货 <b>92.87 GW</b>，全球第一；TOPCon 技术路线的最大赢家。</p>
+            </div>
+            <div class="comp-row">
+              <div class="co">隆基绿能<small>硅片 + 组件</small></div>
+              <p>2024 年组件出货 <b>73.48 GW</b> 全球第二，硅片产量 106.26 GW；押注 BC 电池路线，BC 组件出货约 10 GW（2024 年上半年）。</p>
+            </div>
+            <div class="comp-row">
+              <div class="co">通威股份<small>硅料 + 电池片</small></div>
+              <p>2024 年硅料出货 <b>46.76 万吨</b>全球第一，电池片出货 <b>87.68 GW</b> 全球第一，组件出货 45.71 GW（+46.9%）。</p>
+            </div>
+            <div class="comp-row">
+              <div class="co">天合光能<small>组件 + 跟踪支架</small></div>
+              <p>2024 年组件出货 <b>64.48 GW</b> 全球第四（+18.3%）；组件 + 跟踪支架一体化布局。</p>
+            </div>
+            <div class="comp-row">
+              <div class="co">华为数字能源<small>逆变器 · 全球第一</small></div>
+              <p>2024 年逆变器出货 <b>176 GWac</b> 全球第一；FusionSolar 组串式逆变器 + 智能光伏电站方案。</p>
+            </div>
+            <div class="comp-row">
+              <div class="co">阳光电源<small>逆变器 + 储能</small></div>
+              <p>2024 年逆变器出货 <b>148 GWac</b> 全球第二；与华为合计约占全球逆变器出货 <b>55%</b>（Wood Mackenzie）。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 五、驱动与风险 -->
+      <section>
+        <div class="sec-head"><span class="sec-no">05</span><h2>驱动与风险</h2></div>
+        <div class="grid-2">
+          <div class="card dr">
+            <h3><span style="color:var(--green-ink)">▲</span> 三大驱动</h3>
+            <ul>
+              <li><b>装机持续创纪录。</b>全球光伏新增装机 2025 年约 690 GW（IEA-PVPS），中国占 60%；中国 2024 年新增 277 GW，风光合计 1.4 TW，已提前六年完成 2030 年 1.2 TW 目标。</li>
+              <li><b>成本仍是最低电源之一。</b>全球光伏 LCOE $44/MWh，中国仅 $36/MWh（IRENA 2025）；光储坚实度电成本已降至 $54–82/MWh，2035 年预计低于 $50/MWh。</li>
+              <li><b>场景扩围。</b>分布式占比升至 43%（2024 年中国新增），户用与工商业屋顶、光储一体、绿电直连打开增量；约四分之一新建公用事业级光伏已配套储能（IRENA 2025）。</li>
+            </ul>
+          </div>
+          <div class="card dr risk">
+            <h3><span style="color:var(--risk)">●</span> 三大风险</h3>
+            <ul>
+              <li><b>产能过剩与价格内卷。</b>2025 年全球光伏各环节产能约为当年总装机需求的 2 倍，硅料产能利用率不足 50% <span class="src-inline">（CPIA，经大公国际整理）</span>；全行业连续亏损，“反内卷”出清是 2026 年主线。</li>
+              <li><b>消纳与并网。</b>中国光伏发电利用率 2024 年为 96.8%（IEA-PVPS），弃光压力随装机攀升而加大；2025 年 6 月 1 日新电价机制落地前曾引发抢装潮。</li>
+              <li><b>海外市场准入收紧。</b>欧美对中国光伏产品与逆变器的准入限制加码；中国企业占欧洲逆变器出货八成以上，政策扰动直接影响出口订单 <span class="src-inline">（Wood Mackenzie，经行业媒体）</span>。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 六、施耐德位置 -->
+      <section>
+        <div class="sec-head"><span class="sec-no">06</span><h2>施耐德位置</h2><span class="sec-note">收尾结论</span></div>
+        <div class="position">
+          <div class="pos-grid">
+            <div class="pos-item">
+              <h3>位置</h3>
+              <p>中游电气配套 + 下游电站并网与微网：中低压配电、变压器（PV Minera）、升压站集成、EcoStruxure 微网与储能集成。2019 年退出公用事业级逆变器后，施耐德不在组件与逆变器的价格战里，而在“把电安全送出去”的环节。</p>
+            </div>
+            <div class="pos-item">
+              <h3>赚哪部分钱</h3>
+              <p>电站投资中电缆与电气约 8–12%，叠加升压站、配电与微网系统集成；分布式与工商业场景的配电、微网与服务。能源管理业务 2026 年上半年调整后 EBITA margin 22.4%，高于集团 19.3%。</p>
+            </div>
+            <div class="pos-item">
+              <h3>传导链条</h3>
+              <p>装机量决定电站电气订单的量；分布式占比上升拉动户用与工商业配电、微网需求；铜价是成本端变量——电缆与电气占电站投资约一成，铜价波动直接传导至电气配套成本。</p>
+            </div>
+            <div class="pos-item">
+              <h3>数字锚点</h3>
+              <div class="anchors">
+                <span class="anchor"><b class="num">2019 年</b><br />退出公用事业级逆变器（Conext 停售）</span>
+                <span class="anchor"><b class="num">22.4%</b><br />能源管理 adj. EBITA margin（H1 2026）</span>
+                <span class="anchor"><b class="num">+12–14% / +18–21%</b><br />FY26 指引（两度上调）：收入 / 调整后 EBITA</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap footer-in">
+        <h2>数据来源</h2>
+        <ol>
+          <li><b>IEA-PVPS《Trends in Photovoltaic Applications 2026》</b>（经 pv magazine 2026-09-28 报道）：2025 年全球光伏新增装机约 690 GW（+15%）、累计 2.96 TW；中国新增 415 GW，占全球 60%；集中式新增 410 GW、分布式 282 GW；中国占全球组件产量 79%。</li>
+          <li><b>国家能源局</b>（2025-01 发布，经 pv magazine / pv-tech 报道）：2024 年中国光伏新增装机 277.17 GW（+28%），累计 886.66 GW；集中式 511 GW、分布式 375 GW。</li>
+          <li><b>IEA-PVPS《National Survey Report of PV Power Applications in China 2024》</b>：中国 2024 年新增 277.57 GWac（集中式 159.39 GW 占 57%、分布式 118.18 GW 占 43%），累计 886 GWac；光伏发电量 834.1 TWh（+44%），占全国用电 8%，利用率 96.8%。</li>
+          <li><b>IRENA《Renewable Power Generation Costs in 2025》</b>（2026-07）：全球光伏 LCOE 2025 年 $44/MWh（与 2024 年持平），较 2010 年 −89%；总装机成本 $667/kW（较 2010 年 −88%）；中国 $36/MWh、印度 $35/MWh、巴西 $37/MWh、美国 $62/MWh、德国 $65/MWh；光储坚实度电成本高资源地区 $54–82/MWh（2020 年超 $100/MWh），2035 年预计低于 $50/MWh；约四分之一新建公用事业级光伏配套储能；2025 年全球新增可再生能源装机超 690 GW，太阳能占 500 GW 以上。</li>
+          <li><b>中国光伏行业协会 CPIA</b>（经大公国际 2026 年行业研究整理）：2024 年全球多晶硅、硅片产量分别为 195.7 万吨、803.0 GW，中国产量占比均超 92%；电池片、组件产量分别为 753.2 GW、725.9 GW，中国占比 92.3%、86.4%；2025 年全球光伏各环节产能约为当年总装机需求的 2 倍，硅料产能利用率不足 50%。</li>
+          <li><b>光伏头条 / InfoLink Consulting</b>（2025 年初统计，经行业媒体）：2024 年组件出货晶科 92.87 GW、隆基 73.48 GW、晶澳 72.68 GW、天合 64.48 GW、通威 45.71 GW；通威硅料出货 46.76 万吨、电池片出货 87.68 GW；TOPCon 组件出货占比近 70%；全球组件出货 502 GW（InfoLink）。</li>
+          <li><b>Wood Mackenzie</b>（经行业媒体）：2024 年全球光伏逆变器出货 589 GWac，华为 176 GWac、阳光电源 148 GWac，两家合计约 55%；前十大厂商中九家为中国企业。</li>
+          <li><b>光伏工具箱《光伏价格指南》</b>（solartool.cn，2025–2026 年市场参考值，二手）：地面集中式电站约 2.0–2.8 元/W（大 EPC 中标均价约 2.5 元/W），户用分布式 2.8–3.5 元/W；分项占比组件 28–35%、逆变器 3–5%、支架 6–12%、电缆电气 8–12%、土建 8–16%、安装 6–11%、管理规费 6–13%；TOPCon 主流组件价 0.65–0.76 元/W。</li>
+          <li><b>pv magazine</b>（2019-02-26）：施耐德退出公用事业级逆变器业务（Conext Core XC / SmartGen 停售），转向户用与工商业市场及 EcoStruxure 平台；现有项目承诺继续履行；保留低压开关柜、PV Minera 变压器与升压站集成方案。</li>
+          <li><b>Schneider Electric 官方</b>（se.com）：Q3 2026 收入 11,460 百万欧元（+16.9% 有机增长，2026-10-16）；H1 2026 收入 21,226 百万欧元、调整后 EBITA margin 19.3%（能源管理 22.4%）；FY2025 收入 40,152 百万欧元、margin 18.7%；FY26 指引收入 +12–14%、调整后 EBITA +18–21%。</li>
+          <li><b>其他</b>：中国风光合计 1.4 TW、提前六年完成 2030 年 1.2 TW 目标（pv magazine 2025-03，援引国家能源局）；2025 年 6 月 1 日新电价机制（差价合约）落地前抢装（IEA / 行业媒体）；中国企业占欧洲逆变器出货八成以上（Wood Mackenzie，经行业媒体）。</li>
+        </ol>
+        <p class="foot-note">产业图谱 · 第 006 期 · 2026-12-03。数字均为已发布来源的原文口径，预测值标注为预计；市场参考类数字已标注为二手。2010 年 LCOE 约 $400/MWh 为由 IRENA 公布的 −89% 降幅与 2025 年 $44/MWh 推算值。</p>
+      </div>
+    </footer>
+  </body>
+</html>

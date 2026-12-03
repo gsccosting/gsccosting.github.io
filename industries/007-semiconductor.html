@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>半导体制造产业图谱 · 产业图谱 007</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Archivo:wght@600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --green: #3dcd58;
+        --green-deep: #0f7a2c;
+        --green-ink: #0b6b27;
+        --green-soft: #e7f9ec;
+        --bg: #f2f3f1;
+        --card: #ffffff;
+        --ink: #1c1f1c;
+        --muted: #5c665e;
+        --faint: #8a938b;
+        --line: #dde2dc;
+        --dark: #171a17;
+        --dark-2: #22261f;
+        --bar-grey: #9aa39b;
+        --bar-mid: #c9cfc8;
+        --risk: #c2410c;
+        --risk-soft: #fdf1e7;
+        --shadow: 0 1px 2px rgba(20, 30, 20, .05), 0 4px 14px rgba(20, 30, 20, .05);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --green-ink: #4fe073;
+          --green-soft: #14301c;
+          --bg: #101210;
+          --card: #1a1d1a;
+          --ink: #ecefec;
+          --muted: #a7b0a7;
+          --faint: #7d877d;
+          --line: #2c322c;
+          --bar-grey: #6d766d;
+          --bar-mid: #454c45;
+          --risk: #fb923c;
+          --risk-soft: #33200f;
+          --shadow: 0 1px 2px rgba(0,0,0,.4), 0 4px 14px rgba(0,0,0,.3);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+        font-size: 15px;
+        line-height: 1.65;
+      }
+      .num { font-family: "Archivo", "Noto Sans SC", sans-serif; font-variant-numeric: tabular-nums; letter-spacing: .01em; }
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+      header {
+        background: var(--dark);
+        color: #f2f4f2;
+        border-bottom: 4px solid var(--green);
+      }
+      .header-in { padding: 30px 0 26px; }
+      .kicker {
+        font-family: "Archivo", sans-serif;
+        font-size: 12px; font-weight: 700;
+        letter-spacing: .28em;
+        color: var(--green);
+        margin: 0 0 12px;
+      }
+      h1 { font-size: clamp(28px, 5vw, 42px); font-weight: 900; line-height: 1.2; margin: 0 0 10px; letter-spacing: .01em; }
+      .header-sub { margin: 0; color: #b9c2b9; font-size: 14px; max-width: 720px; }
+      .header-meta { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+      .chip {
+        font-size: 12px; color: #d7ddd7;
+        border: 1px solid #3a403a; border-radius: 999px;
+        padding: 4px 12px; white-space: nowrap;
+      }
+      .chip b { color: var(--green); font-weight: 700; }
+      .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 22px 0 6px; }
+      .kpi {
+        background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--green);
+        border-radius: 6px; padding: 16px 18px 14px; box-shadow: var(--shadow);
+      }
+      .kpi .v { font-size: clamp(24px, 3vw, 32px); font-weight: 800; line-height: 1.15; }
+      .kpi .v small { font-size: 14px; font-weight: 700; color: var(--muted); }
+      .kpi .v .up { color: var(--green-ink); font-size: 16px; font-weight: 800; }
+      .kpi .l { margin-top: 6px; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+      section { margin: 34px 0 0; }
+      .sec-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px; }
+      .sec-no {
+        font-family: "Archivo", sans-serif; font-weight: 800; font-size: 13px;
+        background: var(--green); color: #0c2412;
+        padding: 3px 9px; border-radius: 4px; letter-spacing: .08em;
+      }
+      h2 { font-size: 21px; font-weight: 900; margin: 0; }
+      .sec-note { font-size: 12.5px; color: var(--faint); margin-left: auto; text-align: right; }
+      .card {
+        background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+        box-shadow: var(--shadow); padding: 20px 22px;
+      }
+      .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+      .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      .def { font-size: 16px; line-height: 1.8; margin: 0 0 16px; }
+      .def b { color: var(--green-ink); }
+      .term h3 { margin: 0 0 6px; font-size: 15px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+      .term h3 .tag { font-family: "Archivo", sans-serif; font-size: 11px; font-weight: 700; color: var(--green-ink); background: var(--green-soft); border-radius: 4px; padding: 2px 7px; letter-spacing: .06em; }
+      .term p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.7; }
+      .term .big { font-size: 22px; font-weight: 800; color: var(--ink); }
+      .chain { display: grid; grid-template-columns: 1.25fr 34px 1fr 34px 1fr; align-items: stretch; }
+      .stage { display: flex; flex-direction: column; gap: 10px; }
+      .stage-title {
+        font-weight: 900; font-size: 14px; letter-spacing: .12em;
+        display: flex; align-items: center; gap: 8px; margin-bottom: 2px;
+      }
+      .stage-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+      .node {
+        border: 1px solid var(--line); border-radius: 6px; padding: 10px 13px;
+        background: var(--card); flex: 1;
+      }
+      .node h4 { margin: 0 0 3px; font-size: 14px; font-weight: 800; }
+      .node p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+      .node.se { border-color: var(--green); background: var(--green-soft); border-width: 1.5px; }
+      .node.se h4 { color: var(--green-ink); }
+      .se-badge {
+        display: inline-block; font-size: 11px; font-weight: 700; color: #0c2412;
+        background: var(--green); border-radius: 4px; padding: 1px 7px; margin-left: 6px; vertical-align: 2px;
+      }
+      .arrow { display: flex; align-items: center; justify-content: center; color: var(--green); }
+      .arrow svg { width: 26px; height: 26px; }
+      .chart-title { font-size: 14px; font-weight: 800; margin: 0 0 4px; }
+      .chart-title .src { font-weight: 500; font-size: 12px; color: var(--faint); }
+      .chart-sub { font-size: 12.5px; color: var(--muted); margin: 0 0 12px; }
+      figure { margin: 0; }
+      svg text { font-family: "Noto Sans SC", "PingFang SC", sans-serif; }
+      .hbar-row { display: grid; grid-template-columns: 118px 1fr 74px; gap: 10px; align-items: center; padding: 5px 0; font-size: 13px; }
+      .hbar-row .name { font-weight: 500; }
+      .hbar-track { height: 20px; background: var(--bg); border-radius: 4px; position: relative; overflow: hidden; }
+      .hbar-fill { position: absolute; inset: 0 auto 0 0; border-radius: 4px; }
+      .hbar-fill.range::after {
+        content: ""; position: absolute; top: 0; bottom: 0; right: 0;
+        width: var(--rw, 10%); background: repeating-linear-gradient(45deg, rgba(255,255,255,.45) 0 5px, transparent 5px 10px);
+      }
+      .hbar-row .val { font-weight: 800; text-align: right; }
+      .hbar-row.hl .name { color: var(--green-ink); font-weight: 800; }
+      .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted); margin-top: 10px; }
+      .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+      .verdict {
+        margin-top: 14px; background: var(--dark); color: #eef2ee; border-radius: 8px;
+        padding: 22px 24px; border-left: 5px solid var(--green);
+      }
+      .verdict .vrow { display: flex; flex-wrap: wrap; gap: 18px 44px; margin-bottom: 14px; }
+      .verdict .stat .v { font-size: 26px; font-weight: 800; color: #fff; }
+      .verdict .stat .v em { font-style: normal; color: var(--green); font-size: 15px; font-weight: 700; }
+      .verdict .stat .l { font-size: 12.5px; color: #aeb8ae; }
+      .verdict .punch { font-size: clamp(19px, 3vw, 25px); font-weight: 900; margin: 0; line-height: 1.45; }
+      .verdict .punch span { color: var(--green); }
+      .meaning { margin-top: 14px; font-size: 14px; line-height: 1.8; background: var(--green-soft); border-radius: 8px; padding: 16px 20px; }
+      .meaning b { color: var(--green-ink); }
+      .comp { display: flex; flex-direction: column; }
+      .comp-row {
+        display: grid; grid-template-columns: 150px 1fr; gap: 6px 18px;
+        padding: 13px 16px; border-bottom: 1px solid var(--line); align-items: baseline;
+      }
+      .comp-row:last-child { border-bottom: none; }
+      .comp-row .co { font-weight: 900; font-size: 15.5px; }
+      .comp-row .co small { display: block; font-weight: 500; font-size: 12px; color: var(--muted); margin-top: 2px; }
+      .comp-row p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.65; }
+      .comp-row p b { color: var(--ink); font-weight: 700; }
+      .comp-row.first { background: var(--green-soft); border-radius: 6px; border-bottom-color: transparent; }
+      .comp-row.first .co { color: var(--green-ink); }
+      .dr h3 { margin: 0 0 10px; font-size: 15px; font-weight: 900; display: flex; align-items: center; gap: 8px; }
+      .dr ul { list-style: none; margin: 0; padding: 0; }
+      .dr li { padding: 10px 0 10px 22px; position: relative; font-size: 13.5px; line-height: 1.7; color: var(--muted); border-top: 1px dashed var(--line); }
+      .dr li:first-of-type { border-top: none; padding-top: 2px; }
+      .dr li b { color: var(--ink); }
+      .dr li::before { content: ""; position: absolute; left: 2px; top: 17px; width: 8px; height: 8px; border-radius: 2px; background: var(--green); }
+      .dr li:first-of-type::before { top: 9px; }
+      .dr.risk li::before { background: var(--risk); border-radius: 50%; }
+      .dr.risk { background: var(--card); }
+      .src-inline { color: var(--faint); font-size: 12px; }
+      .position { border: 1.5px solid var(--green); border-radius: 8px; background: var(--card); box-shadow: var(--shadow); padding: 22px 24px; }
+      .pos-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; }
+      .pos-item h3 { margin: 0 0 5px; font-size: 13px; font-weight: 900; color: var(--green-ink); letter-spacing: .06em; }
+      .pos-item p { margin: 0; font-size: 14px; line-height: 1.75; }
+      .pos-item .anchors { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+      .anchor { background: var(--green-soft); border-radius: 6px; padding: 8px 12px; font-size: 12.5px; line-height: 1.5; }
+      .anchor b { font-size: 15px; }
+      footer { margin-top: 44px; background: var(--dark); color: #c6cec6; }
+      .footer-in { padding: 28px 0 34px; }
+      footer h2 { color: #fff; font-size: 15px; margin-bottom: 12px; }
+      footer ol { margin: 0; padding-left: 20px; font-size: 12px; line-height: 1.75; color: #9aa79a; }
+      footer ol li { margin-bottom: 7px; }
+      footer ol b { color: #d5dcd5; font-weight: 700; }
+      .foot-note { margin-top: 18px; padding-top: 14px; border-top: 1px solid #333833; font-size: 12px; color: #7e8a7e; }
+      @media (max-width: 900px) {
+        .kpis { grid-template-columns: 1fr 1fr; }
+        .grid-3 { grid-template-columns: 1fr; }
+        .grid-2, .pos-grid { grid-template-columns: 1fr; }
+        .chain { grid-template-columns: 1fr; }
+        .arrow { transform: rotate(90deg); padding: 2px 0; }
+        .comp-row { grid-template-columns: 1fr; gap: 2px; }
+        .sec-note { display: none; }
+        .hbar-row { grid-template-columns: 96px 1fr 64px; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap header-in">
+        <p class="kicker">NOMI · FINANCE DAILY — 产业图谱 · 007</p>
+        <h1>半导体制造产业图谱</h1>
+        <p class="header-sub">从名词、产业链、成本结构到竞争格局，一页看清晶圆厂的钱花在哪里、谁在赚钱，以及施耐德站在链上的哪个位置。</p>
+        <div class="header-meta">
+          <span class="chip">栏目 <b>产业图谱</b></span>
+          <span class="chip">期号 <b>第 007 期</b></span>
+          <span class="chip">日期 <b>2026-12-03</b></span>
+          <span class="chip">视角 <b>成本结构 × 产业链</b></span>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <!-- KPI strip -->
+      <div class="kpis">
+        <div class="kpi">
+          <div class="v num">7,722<small> 亿美元</small> <span class="up">+22.5%</span></div>
+          <div class="l">全球半导体市场 · 2025 年预计（WSTS 秋季 2025 预测）</div>
+        </div>
+        <div class="kpi">
+          <div class="v num">1,330<small> 亿美元</small> <span class="up">+13.7%</span></div>
+          <div class="l">全球半导体设备销售 · 2025 年预计，创历史新高（SEMI）</div>
+        </div>
+        <div class="kpi">
+          <div class="v num">71.0<small>%</small></div>
+          <div class="l">台积电代工收入份额 · 2025 年三季度，历史新高（TrendForce）</div>
+        </div>
+        <div class="kpi">
+          <div class="v num">150–200<small> 亿美元</small></div>
+          <div class="l">单座 3nm 晶圆厂造价（区间估算）；台积电亚利桑那总投资 1,650 亿美元</div>
+        </div>
+      </div>
+
+      <!-- 一、名词解释 -->
+      <section>
+        <div class="sec-head"><span class="sec-no">01</span><h2>名词解释</h2><span class="sec-note">先把概念说清，再看链与钱</span></div>
+        <div class="card">
+          <p class="def"><b>半导体制造（晶圆制造）</b>：在硅片上经过光刻、刻蚀、沉积、离子注入等数百道工序，把电路图形做进芯片里的过程。产业链分三段——<b>设计</b>画图纸、<b>制造</b>把图纸刻进硅片、<b>封测</b>把芯片切下来封装成可用产品。制造是最重资产的一段：一座先进晶圆厂的投资以百亿美元计，<b>设备占七到八成</b>。</p>
+          <div class="grid-3">
+            <div class="term">
+              <h3>制程节点 <span class="tag">nm</span></h3>
+              <p>晶体管尺寸的代际标尺：数字越小，同一面积塞进的晶体管越多、性能越高。当前最先进量产为 <span class="big num">3nm / 2nm</span>，台积电 2nm 已于 2025 年量产。</p>
+            </div>
+            <div class="term">
+              <h3>EUV 光刻 <span class="tag">13.5nm 波长</span></h3>
+              <p>极紫外光刻：用 13.5nm 波长光源把电路图形印到硅片上，是 7nm 及以下先进制程的必备工艺。全球 EUV 光刻机只由 <span class="big num">ASML 一家</span>供应。</p>
+            </div>
+            <div class="term">
+              <h3>良率 <span class="tag">Yield</span></h3>
+              <p>合格芯片占全部生产芯片的比例。先进制程爬坡期良率决定盈亏：<span class="big num">良率每提高 1 个百分点</span>，在百亿美元级产线上都是真金白银。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 二、产业链图 -->
+      <section>
+        <div class="sec-head"><span class="sec-no">02</span><h2>产业链图</h2><span class="sec-note">绿色节点 = 施耐德所在环节</span></div>
+        <div class="card">
+          <div class="chain">
+            <div class="stage">
+              <div class="stage-title">上游 · 设备与材料</div>
+              <div class="node"><h4>光刻设备</h4><p>ASML（EUV 唯一供应商）· 尼康 · 佳能</p></div>
+              <div class="node"><h4>沉积 / 刻蚀 / 清洗</h4><p>应用材料 · 泛林 · 东京电子 · 北方华创 · 中微公司</p></div>
+              <div class="node"><h4>材料</h4><p>硅片（信越 / SUMCO）· 光刻胶 · 特种气体 · 靶材</p></div>
+              <div class="node se"><h4>厂务电气 ★<span class="se-badge">施耐德位置</span></h4><p>施耐德 · Eaton · ABB · 西门子</p></div>
+              <div class="node se"><h4>UPS 与配电监控</h4><p>Galaxy UPS · EcoStruxure · 中低压配电 / 母线</p></div>
+            </div>
+            <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12h15m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="stage">
+              <div class="stage-title">中游 · 晶圆制造</div>
+              <div class="node"><h4>代工（Foundry）</h4><p>台积电 · 三星 · 中芯国际 · 联电 · 格芯</p></div>
+              <div class="node"><h4>IDM 自产</h4><p>英特尔 · SK 海力士 · 美光 · 德州仪器</p></div>
+              <div class="node"><h4>封测</h4><p>日月光 · 安靠 · 长电科技 · 通富微电</p></div>
+            </div>
+            <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12h15m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="stage">
+              <div class="stage-title">下游 · 需求与应用</div>
+              <div class="node"><h4>AI 算力</h4><p>英伟达 · AMD · 博通：GPU / AI 加速器，逻辑芯片增长主引擎</p></div>
+              <div class="node"><h4>智能手机与消费电子</h4><p>苹果 · 高通 · 联发科：SoC 与存储</p></div>
+              <div class="node"><h4>汽车与工业</h4><p>功率半导体 · MCU · 传感器：电动化与智能化拉动</p></div>
+              <div class="node"><h4>存储</h4><p>三星 · SK 海力士 · 美光：DRAM / NAND，HBM 随 AI 爆发</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 三、成本结构 -->
+      <section>
+        <div class="sec-head"><span class="sec-no">03</span><h2>成本结构</h2><span class="sec-note">钱的大头在哪里，决定了定价权在哪里</span></div>
+
+        <div class="grid-2">
+          <div class="card">
+            <p class="chart-title">图 A · 一座先进晶圆厂总投资构成 <span class="src">多源综合区间，见来源 13</span></p>
+            <p class="chart-sub">工艺设备占总投资 70–80%，厂务建设（含洁净室与公用设施）占 20–30%；条形按区间中点绘制。</p>
+            <figure>
+              <svg viewBox="0 0 520 118" width="100%" role="img" aria-label="晶圆厂总投资构成：工艺设备约 75%，厂务建设约 25%">
+                <rect x="0" y="18" width="390" height="44" rx="4" fill="#3d3f3d"/>
+                <rect x="390" y="18" width="130" height="44" rx="4" fill="#3dcd58"/>
+                <text x="14" y="46" font-size="14" font-weight="700" fill="#ffffff">工艺设备 · 约 75%</text>
+                <text x="402" y="46" font-size="14" font-weight="700" fill="#0c2412">厂务 · 25%</text>
+                <text x="0" y="86" font-size="12" fill="var(--muted)">工艺设备：光刻 / 刻蚀 / 沉积 / 检测 —— 区间 70–80%，光刻约占总投资 20%</text>
+                <text x="0" y="106" font-size="12" fill="var(--muted)">厂务：洁净室 / 超纯水 / 电力 / 气体 —— 区间 20–30%，施耐德所在环节</text>
+              </svg>
+            </figure>
+            <div class="legend">
+              <span><i style="background:#3d3f3d"></i>工艺设备</span>
+              <span><i style="background:#3dcd58"></i>厂务建设（建筑 + 洁净室 + 公用设施）</span>
+            </div>
+            <p class="chart-sub" style="margin-top:10px">官方锚点：三星 Taylor 厂（2021 年宣布）总投资 170 亿美元中，设备 110 亿美元（65%）、厂房 60 亿美元（35%）。</p>
+          </div>
+
+          <div class="card">
+            <p class="chart-title">图 B · 2025 年全球半导体设备销售拆分 <span class="src">SEMI 2025-12</span></p>
+            <p class="chart-sub">设备销售总额预计 1,330 亿美元（+13.7%），晶圆制造设备占近九成。</p>
+            <div class="hbar-row hl"><span class="name">晶圆制造设备</span><span class="hbar-track"><span class="hbar-fill" style="width:100%;background:#3dcd58"></span></span><span class="val num">1,157 亿</span></div>
+            <div class="hbar-row"><span class="name">测试设备</span><span class="hbar-track"><span class="hbar-fill" style="width:11%;background:var(--bar-grey)"></span></span><span class="val num">112 亿</span></div>
+            <div class="hbar-row"><span class="name">封装设备</span><span class="hbar-track"><span class="hbar-fill" style="width:6%;background:var(--bar-grey)"></span></span><span class="val num">60 亿</span></div>
+            <p class="chart-sub" style="margin-top:8px">单位：亿美元。晶圆制造设备含晶圆加工、光罩与厂务设备。</p>
+            <div class="legend"><span><i style="background:#3dcd58"></i>晶圆制造设备 = 87%（1,157 ÷ 1,330）</span></div>
+            <p class="chart-sub" style="margin-top:10px">展望：SEMI 预计设备销售 2026 年 1,450 亿美元、2027 年 1,560 亿美元，连续三年创新高。</p>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:14px">
+          <p class="chart-title">图 C · 单厂造价随制程节点攀升 <span class="src">行业公开估算综合，区间口径</span></p>
+          <p class="chart-sub">节点每前进一步，单厂造价上一个台阶；3nm 厂造价约为 28nm 厂的 5–20 倍。条形实色至区间下限，斜纹延伸至区间上限。</p>
+          <div class="hbar-row"><span class="name">28nm（成熟）</span><span class="hbar-track"><span class="hbar-fill range" style="width:15%;background:var(--bar-grey);--rw:33%"></span></span><span class="val num">10–30 亿</span></div>
+          <div class="hbar-row"><span class="name">14 / 16nm</span><span class="hbar-track"><span class="hbar-fill range" style="width:27%;background:var(--bar-grey);--rw:50%"></span></span><span class="val num">40–80 亿</span></div>
+          <div class="hbar-row"><span class="name">7 / 5nm</span><span class="hbar-track"><span class="hbar-fill range" style="width:53%;background:#57a773;--rw:33%"></span></span><span class="val num">80–120 亿</span></div>
+          <div class="hbar-row hl"><span class="name">3 / 2nm（GAA）</span><span class="hbar-track"><span class="hbar-fill range" style="width:75%;background:#3dcd58;--rw:25%"></span></span><span class="val num">150–200+ 亿</span></div>
+          <p class="chart-sub" style="margin-top:8px">单位：亿美元，单座晶圆厂总投资。推手：EUV 光刻层数增加、高数值孔径 EUV、GAA 晶体管结构。</p>
+        </div>
+
+        <div class="verdict">
+          <div class="vrow">
+            <div class="stat"><div class="v num">380–420 亿美元 <em>资本开支</em></div><div class="l">台积电 2025 年计划；70% 投向先进制程</div></div>
+            <div class="stat"><div class="v num">1,650 亿美元</div><div class="l">台积电亚利桑那总投资（2025-03 宣布）</div></div>
+            <div class="stat"><div class="v num">约 50 座新厂</div><div class="l">2025–2026 年全球预计投产（SEMI）</div></div>
+          </div>
+          <p class="punch">最贵的不是厂房，是里面的机器；<span>节点越先进，机器越贵，门槛越高。</span></p>
+        </div>
+
+        <p class="meaning"><b>成本结构含义：</b>设备占总投资七到八成，意味着晶圆厂的议价能力集中在少数设备商手里——光刻一家独大，刻蚀与沉积高度集中。施耐德所在的厂务电气环节虽只占总投资的两到三成，却是整座厂房的“生命线”：一座前道厂房用电 100–600 MVA，约 23–25% 的厂用电由 UPS 备份，断电一分钟就可能报废整批在制品，电气可靠性直接折算成良率与产能。</p>
+      </section>
+
+      <!-- 四、竞争格局 -->
+      <section>
+        <div class="sec-head"><span class="sec-no">04</span><h2>竞争格局</h2><span class="sec-note">主要玩家 · 一行定位 + 一个事实</span></div>
+        <div class="card" style="padding:8px 6px">
+          <div class="comp">
+            <div class="comp-row first">
+              <div class="co">施耐德电气<small>上游 · 厂务电气</small></div>
+              <p><b>Galaxy UPS、中低压配电、母线、EcoStruxure 监控</b>覆盖前道厂房供电；前道厂房用电 100–600 MVA，约 23–25% 由 UPS 备份（se.com）。</p>
+            </div>
+            <div class="comp-row">
+              <div class="co">台积电<small>中游 · 代工龙头</small></div>
+              <p>全球代工份额 <b>71.0%</b>（2025 年三季度，TrendForce）；2025 年资本开支 <b>380–420 亿美元</b>，70% 投向先进制程；2nm 已量产。</p>
+            </div>
+            <div class="comp-row">
+              <div class="co">ASML<small>上游 · 光刻</small></div>
+              <p>EUV 光刻机<b>全球唯一供应商（100%）</b>；2024 年收入 <b>283 亿欧元</b>。</p>
+            </div>
+            <div class="comp-row">
+              <div class="co">应用材料<small>上游 · 沉积 / 刻蚀</small></div>
+              <p>产品线最全的设备商：沉积、刻蚀、CMP、离子注入；FY2024 收入 <b>271.8 亿美元</b>。</p>
+            </div>
+            <div class="comp-row">
+              <div class="co">泛林<small>上游 · 刻蚀 / 沉积</small></div>
+              <p>干法刻蚀龙头，约占干法刻蚀市场 <b>50%</b>（行业估计）；FY2024 收入 <b>149.1 亿美元</b>。</p>
+            </div>
+            <div class="comp-row">
+              <div class="co">东京电子<small>上游 · 涂胶显影 / 刻蚀</small></div>
+              <p>涂胶显影机约占全球市场 <b>90%</b>（行业估计）；FY2023-24 销售额 <b>1.83 万亿日元</b>。</p>
+            </div>
+            <div class="comp-row">
+              <div class="co">中芯国际<small>中游 · 中国代工龙头</small></div>
+              <p>2024 年收入 <b>80.3 亿美元（+27%）</b>，毛利率 18%；代工份额 <b>5.1%</b>（2025 年三季度），全球第三。</p>
+            </div>
+            <div class="comp-row">
+              <div class="co">北方华创<small>上游 · 国产设备平台</small></div>
+              <p>刻蚀、薄膜沉积、清洗、炉管全平台；2024 年收入 <b>298.4 亿元（+35.1%）</b>。</p>
+            </div>
+            <div class="comp-row">
+              <div class="co">中微公司<small>上游 · 刻蚀设备</small></div>
+              <p>刻蚀设备龙头；2024 年收入 <b>90.7 亿元（+44.7%）</b>，其中刻蚀设备 72.8 亿元（+54.7%），研发占收入 <b>27.1%</b>。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 五、驱动与风险 -->
+      <section>
+        <div class="sec-head"><span class="sec-no">05</span><h2>驱动与风险</h2></div>
+        <div class="grid-2">
+          <div class="card dr">
+            <h3><span style="color:var(--green-ink)">▲</span> 三大驱动</h3>
+            <ul>
+              <li><b>AI 算力需求。</b>全球半导体市场 2025 年预计 7,722 亿美元（+22.5%），2026 年预计 9,754 亿美元（WSTS 秋季 2025 预测）；逻辑与存储双轮驱动，先进制程产能持续吃紧。</li>
+              <li><b>各国补贴与本土建厂。</b>美国、日本、欧洲补贴落地，台积电亚利桑那总投资 1,650 亿美元；中国前道设备投资 2025 年预计 380 亿美元，居全球首位（SEMI）。</li>
+              <li><b>制程升级拉动设备。</b>2nm 量产、GAA 结构与高数值孔径 EUV 导入，单厂 EUV 层数与刻蚀步骤增加；2025–2026 年全球约 50 座新厂投产（SEMI）。</li>
+            </ul>
+          </div>
+          <div class="card dr risk">
+            <h3><span style="color:var(--risk)">●</span> 三大风险</h3>
+            <ul>
+              <li><b>出口管制。</b>EUV 光刻机对华禁售，ASML 先进设备无法进入中国市场；中芯国际等本土厂商被挡在 7nm 以下先进制程门外。</li>
+              <li><b>电力与水资源约束。</b>台积电 2024 年台湾用电 25.6 TWh，约占台湾总用电 9%，2030 年占比或达 24%（S&amp;P Global 预测，二手）；单座先进厂房用电 200–600 MW。</li>
+              <li><b>资本开支周期。</b>设备销售高度依赖代工与存储厂商的资本开支节奏；一旦 AI 需求或存储价格转弱，设备订单与厂务电气订单同步承压。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 六、施耐德位置 -->
+      <section>
+        <div class="sec-head"><span class="sec-no">06</span><h2>施耐德位置</h2><span class="sec-note">收尾结论</span></div>
+        <div class="position">
+          <div class="pos-grid">
+            <div class="pos-item">
+              <h3>位置</h3>
+              <p>上游“厂房的电”——供电（Galaxy UPS / 中低压配电 / 母线）+ EcoStruxure 监控，包住整座前道厂房的电力生命线；UPS 在市电中断与发电机启动之间的 5–10 分钟内守住关键工艺负载。</p>
+            </div>
+            <div class="pos-item">
+              <h3>赚哪部分钱</h3>
+              <p>厂务建设 20–30% 中的电气部分：变配电、UPS、母线、监控软件与服务。能源管理业务 2026 年上半年调整后 EBITA margin 22.4%，高于集团 19.3%（se.com）。</p>
+            </div>
+            <div class="pos-item">
+              <h3>传导链条</h3>
+              <p>上游新厂开工（2025–2026 年约 50 座新厂投产）决定厂务电气订单节奏；下游先进制程耗电上升（单厂 200–600 MW）推高 UPS 与配电规格；铜价是电气设备成本端的直接变量。</p>
+            </div>
+            <div class="pos-item">
+              <h3>数字锚点</h3>
+              <div class="anchors">
+                <span class="anchor"><b class="num">100–600 MVA</b><br />单座前道厂房用电规模</span>
+                <span class="anchor"><b class="num">23–25%</b><br />厂用电由 UPS 备份的比例</span>
+                <span class="anchor"><b class="num">99%</b><br />Galaxy UPS eConversion 模式效率</span>
+                <span class="anchor"><b class="num">22.4%</b><br />H1 2026 能源管理 adj. EBITA margin</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap footer-in">
+        <h2>数据来源</h2>
+        <ol>
+          <li><b>WSTS 秋季 2025 预测</b>（2025-11，SIA 背书）：全球半导体市场 2024 年实际 6,276 亿美元（+19.1%）、2025 年预计 7,722 亿美元（+22.5%）、2026 年预计 9,754 亿美元（+26.3%）。</li>
+          <li><b>SEMI 年终设备预测</b>（2025-12-16）：全球半导体设备销售 2025 年预计 1,330 亿美元（+13.7%），其中晶圆制造设备 1,157 亿美元、测试设备 112 亿美元、封装设备 60 亿美元；2026 年预计 1,450 亿美元、2027 年 1,560 亿美元。</li>
+          <li><b>SEMI World Fab Forecast</b>（2025-03）：前道厂房设备投资 2025 年 1,100 亿美元、2026 年 1,300 亿美元；中国 2025 年 380 亿美元居全球首位；2025–2026 年全球约 50 座新厂投产。</li>
+          <li><b>TrendForce</b>（2025-12）：2025 年三季度前十大代工收入 450.9 亿美元（环比 +8.1%）；台积电份额 71.0%、三星 6.8%、中芯国际 5.1%。</li>
+          <li><b>台积电</b>（公司指引与公告）：2025 年资本开支 380–420 亿美元，70% 投向先进制程；亚利桑那总投资 1,650 亿美元（2025-03 宣布）；2nm 于 2025 年量产。</li>
+          <li><b>ASML 2024 年报</b>：收入 283 亿欧元；EUV 光刻机全球唯一供应商。</li>
+          <li><b>应用材料 FY2024、泛林 FY2024、东京电子 FY2023-24</b>（各公司财报，经行业排名整理）：收入分别为 271.8 亿美元、149.1 亿美元、1.83 万亿日元；各公司财年截止日不同（应用材料 10 月、泛林 6 月、东京电子 3 月），口径不可直接并表比较。泛林干法刻蚀约 50%、东京电子涂胶显影约 90% 为行业估计，非公司披露口径。</li>
+          <li><b>中芯国际 2024 年报</b>：收入 80.3 亿美元（+27%），毛利率 18%。</li>
+          <li><b>北方华创 2024 年报</b>（经上交所公告整理）：收入 298.4 亿元（+35.1%）。</li>
+          <li><b>中微公司 2024 年业绩快报</b>（2025-02-28）：收入 90.7 亿元（+44.7%），刻蚀设备 72.8 亿元（+54.7%），研发投入 24.5 亿元（占收入 27.1%）。</li>
+          <li><b>Schneider Electric 官方</b>（se.com 博客与参考架构，2025）：前道厂房用电通常 100–600 MVA、直连超高压电网；约 23–25% 的厂用电由 UPS 备份；Galaxy UPS 在 eConversion 模式下效率最高 99%（双转换模式 97.5%）；UPS 在断电后提供 5–10 分钟桥接供电；Catalyze 减排计划与英特尔、应用材料合作。</li>
+          <li><b>台积电 2024 可持续报告</b>（经媒体整理）：2024 年台湾用电 25.55 TWh，约占台湾总用电 9%；2030 年占比或达 24% 为 S&amp;P Global 预测（二手来源）。单座先进厂房用电 200–600 MW 为行业公开估算。</li>
+          <li><b>晶圆厂成本结构</b>（semiconfab.org 2025，多源综合的三角估算，非官方发布口径）：工艺设备占总投资 70–80%、厂务 20–30%、光刻约占总投资 20%；三星 Taylor 厂官方分拆（2021 年宣布）：总投资 170 亿美元中设备 110 亿美元（65%）、厂房 60 亿美元（35%）；图 C 节点造价阶梯（28nm 10–30 亿、14/16nm 40–80 亿、7/5nm 80–120 亿、3/2nm 150–200+ 亿美元）为行业公开估算区间综合，非单一官方口径。</li>
+          <li><b>Schneider Electric 官方</b>（se.com）：H1 2026 能源管理调整后 EBITA margin 22.4%、集团 19.3%；Q3 2026 收入 11,460 百万欧元（+16.9% 有机增长，2026-10-16）。</li>
+        </ol>
+        <p class="foot-note">产业图谱 · 第 007 期 · 2026-12-03。数字均为已发布来源的原文口径，预测值标注为预计；三角估算与行业估计已在来源中单独标注。</p>
+      </div>
+    </footer>
+  </body>
+</html>

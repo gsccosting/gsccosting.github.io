@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>液冷技术产业图谱 · 产业图谱 002</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Archivo:wght@600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --green: #3dcd58;
+        --green-deep: #0f7a2c;
+        --green-ink: #0b6b27;
+        --green-soft: #e7f9ec;
+        --bg: #f2f3f1;
+        --card: #ffffff;
+        --ink: #1c1f1c;
+        --muted: #5c665e;
+        --faint: #8a938b;
+        --line: #dde2dc;
+        --dark: #171a17;
+        --dark-2: #22261f;
+        --bar-grey: #9aa39b;
+        --bar-mid: #c9cfc8;
+        --risk: #c2410c;
+        --risk-soft: #fdf1e7;
+        --shadow: 0 1px 2px rgba(20, 30, 20, .05), 0 4px 14px rgba(20, 30, 20, .05);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --green-ink: #4fe073;
+          --green-soft: #14301c;
+          --bg: #101210;
+          --card: #1a1d1a;
+          --ink: #ecefec;
+          --muted: #a7b0a7;
+          --faint: #7d877d;
+          --line: #2c322c;
+          --bar-grey: #6d766d;
+          --bar-mid: #454c45;
+          --risk: #fb923c;
+          --risk-soft: #33200f;
+          --shadow: 0 1px 2px rgba(0,0,0,.4), 0 4px 14px rgba(0,0,0,.3);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+        font-size: 15px;
+        line-height: 1.65;
+      }
+      .num { font-family: "Archivo", "Noto Sans SC", sans-serif; font-variant-numeric: tabular-nums; letter-spacing: .01em; }
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- Header ---------- */
+      header {
+        background: var(--dark);
+        color: #f2f4f2;
+        border-bottom: 4px solid var(--green);
+      }
+      .header-in { padding: 30px 0 26px; }
+      .kicker {
+        font-family: "Archivo", sans-serif;
+        font-size: 12px; font-weight: 700;
+        letter-spacing: .28em;
+        color: var(--green);
+        margin: 0 0 12px;
+      }
+      h1 { font-size: clamp(28px, 5vw, 42px); font-weight: 900; line-height: 1.2; margin: 0 0 10px; letter-spacing: .01em; }
+      .header-sub { margin: 0; color: #b9c2b9; font-size: 14px; max-width: 720px; }
+      .header-meta { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+      .chip {
+        font-size: 12px; color: #d7ddd7;
+        border: 1px solid #3a403a; border-radius: 999px;
+        padding: 4px 12px; white-space: nowrap;
+      }
+      .chip b { color: var(--green); font-weight: 700; }
+
+      /* ---------- KPI strip ---------- */
+      .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 22px 0 6px; }
+      .kpi {
+        background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--green);
+        border-radius: 6px; padding: 16px 18px 14px; box-shadow: var(--shadow);
+      }
+      .kpi .v { font-size: clamp(24px, 3vw, 32px); font-weight: 800; line-height: 1.15; }
+      .kpi .v small { font-size: 14px; font-weight: 700; color: var(--muted); }
+      .kpi .v .up { color: var(--green-ink); font-size: 16px; font-weight: 800; }
+      .kpi .l { margin-top: 6px; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+
+      /* ---------- Sections ---------- */
+      section { margin: 34px 0 0; }
+      .sec-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px; }
+      .sec-no {
+        font-family: "Archivo", sans-serif; font-weight: 800; font-size: 13px;
+        background: var(--green); color: #0c2412;
+        padding: 3px 9px; border-radius: 4px; letter-spacing: .08em;
+      }
+      h2 { font-size: 21px; font-weight: 900; margin: 0; }
+      .sec-note { font-size: 12.5px; color: var(--faint); margin-left: auto; text-align: right; }
+      .card {
+        background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+        box-shadow: var(--shadow); padding: 20px 22px;
+      }
+      .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+      .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+      .def { font-size: 16px; line-height: 1.8; margin: 0 0 16px; }
+      .def b { color: var(--green-ink); }
+      .term h3 { margin: 0 0 6px; font-size: 15px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+      .term h3 .tag { font-family: "Archivo", sans-serif; font-size: 11px; font-weight: 700; color: var(--green-ink); background: var(--green-soft); border-radius: 4px; padding: 2px 7px; letter-spacing: .06em; }
+      .term p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.7; }
+      .term .big { font-size: 22px; font-weight: 800; color: var(--ink); }
+
+      /* ---------- Chain diagram ---------- */
+      .chain { display: grid; grid-template-columns: 1.25fr 34px 1fr 34px 1fr; align-items: stretch; }
+      .stage { display: flex; flex-direction: column; gap: 10px; }
+      .stage-title {
+        font-weight: 900; font-size: 14px; letter-spacing: .12em;
+        display: flex; align-items: center; gap: 8px; margin-bottom: 2px;
+      }
+      .stage-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+      .node {
+        border: 1px solid var(--line); border-radius: 6px; padding: 10px 13px;
+        background: var(--card); flex: 1;
+      }
+      .node h4 { margin: 0 0 3px; font-size: 14px; font-weight: 800; }
+      .node p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+      .node.se { border-color: var(--green); background: var(--green-soft); border-width: 1.5px; }
+      .node.se h4 { color: var(--green-ink); }
+      .se-badge {
+        display: inline-block; font-size: 11px; font-weight: 700; color: #0c2412;
+        background: var(--green); border-radius: 4px; padding: 1px 7px; margin-left: 6px; vertical-align: 2px;
+      }
+      .arrow { display: flex; align-items: center; justify-content: center; color: var(--green); }
+      .arrow svg { width: 26px; height: 26px; }
+      .share { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 10px; align-items: center; margin-top: 6px; font-size: 12.5px; }
+      .share .bar { height: 8px; border-radius: 4px; background: var(--green); min-width: 4px; }
+      .share .bar.g2 { background: #57a773; } .share .bar.g3 { background: #8fb996; } .share .bar.g4 { background: #c3d6c6; }
+      .share .sv { font-weight: 800; }
+
+      /* ---------- Charts ---------- */
+      .chart-title { font-size: 14px; font-weight: 800; margin: 0 0 4px; }
+      .chart-title .src { font-weight: 500; font-size: 12px; color: var(--faint); }
+      .chart-sub { font-size: 12.5px; color: var(--muted); margin: 0 0 12px; }
+      figure { margin: 0; }
+      svg text { font-family: "Noto Sans SC", "PingFang SC", sans-serif; }
+      .hbar-row { display: grid; grid-template-columns: 118px 1fr 74px; gap: 10px; align-items: center; padding: 5px 0; font-size: 13px; }
+      .hbar-row .name { font-weight: 500; }
+      .hbar-track { height: 20px; background: var(--bg); border-radius: 4px; position: relative; overflow: hidden; }
+      .hbar-fill { position: absolute; inset: 0 auto 0 0; border-radius: 4px; }
+      .hbar-fill.range::after {
+        content: ""; position: absolute; top: 0; bottom: 0; right: 0;
+        width: var(--rw, 10%); background: repeating-linear-gradient(45deg, rgba(255,255,255,.45) 0 5px, transparent 5px 10px);
+      }
+      .hbar-row .val { font-weight: 800; text-align: right; }
+      .hbar-row.hl .name { color: var(--green-ink); font-weight: 800; }
+      .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted); margin-top: 10px; }
+      .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+
+      .verdict {
+        margin-top: 14px; background: var(--dark); color: #eef2ee; border-radius: 8px;
+        padding: 22px 24px; border-left: 5px solid var(--green);
+      }
+      .verdict .vrow { display: flex; flex-wrap: wrap; gap: 18px 44px; margin-bottom: 14px; }
+      .verdict .stat .v { font-size: 26px; font-weight: 800; color: #fff; }
+      .verdict .stat .v em { font-style: normal; color: var(--green); font-size: 15px; font-weight: 700; }
+      .verdict .stat .l { font-size: 12.5px; color: #aeb8ae; }
+      .verdict .punch { font-size: clamp(19px, 3vw, 25px); font-weight: 900; margin: 0; line-height: 1.45; }
+      .verdict .punch span { color: var(--green); }
+      .meaning { margin-top: 14px; font-size: 14px; line-height: 1.8; background: var(--green-soft); border-radius: 8px; padding: 16px 20px; }
+      .meaning b { color: var(--green-ink); }
+
+      /* ---------- Competition ---------- */
+      .comp { display: flex; flex-direction: column; }
+      .comp-row {
+        display: grid; grid-template-columns: 150px 1fr; gap: 6px 18px;
+        padding: 13px 16px; border-bottom: 1px solid var(--line); align-items: baseline;
+      }
+      .comp-row:last-child { border-bottom: none; }
+      .comp-row .co { font-weight: 900; font-size: 15.5px; }
+      .comp-row .co small { display: block; font-weight: 500; font-size: 12px; color: var(--muted); margin-top: 2px; }
+      .comp-row p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.65; }
+      .comp-row p b { color: var(--ink); font-weight: 700; }
+      .comp-row.first { background: var(--green-soft); border-radius: 6px; border-bottom-color: transparent; }
+      .comp-row.first .co { color: var(--green-ink); }
+
+      /* ---------- Drivers & risks ---------- */
+      .dr h3 { margin: 0 0 10px; font-size: 15px; font-weight: 900; display: flex; align-items: center; gap: 8px; }
+      .dr ul { list-style: none; margin: 0; padding: 0; }
+      .dr li { padding: 10px 0 10px 22px; position: relative; font-size: 13.5px; line-height: 1.7; color: var(--muted); border-top: 1px dashed var(--line); }
+      .dr li:first-of-type { border-top: none; padding-top: 2px; }
+      .dr li b { color: var(--ink); }
+      .dr li::before { content: ""; position: absolute; left: 2px; top: 17px; width: 8px; height: 8px; border-radius: 2px; background: var(--green); }
+      .dr li:first-of-type::before { top: 9px; }
+      .dr.risk li::before { background: var(--risk); border-radius: 50%; }
+      .dr.risk { background: var(--card); }
+      .src-inline { color: var(--faint); font-size: 12px; }
+
+      /* ---------- Schneider position ---------- */
+      .position { border: 1.5px solid var(--green); border-radius: 8px; background: var(--card); box-shadow: var(--shadow); padding: 22px 24px; }
+      .pos-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; }
+      .pos-item h3 { margin: 0 0 5px; font-size: 13px; font-weight: 900; color: var(--green-ink); letter-spacing: .06em; }
+      .pos-item p { margin: 0; font-size: 14px; line-height: 1.75; }
+      .pos-item .anchors { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+      .anchor { background: var(--green-soft); border-radius: 6px; padding: 8px 12px; font-size: 12.5px; line-height: 1.5; }
+      .anchor b { font-size: 15px; }
+
+      /* ---------- Footer ---------- */
+      footer { margin-top: 44px; background: var(--dark); color: #c6cec6; }
+      .footer-in { padding: 28px 0 34px; }
+      footer h2 { color: #fff; font-size: 15px; margin-bottom: 12px; }
+      footer ol { margin: 0; padding-left: 20px; font-size: 12px; line-height: 1.75; color: #9aa79a; }
+      footer ol li { margin-bottom: 7px; }
+      footer ol b { color: #d5dcd5; font-weight: 700; }
+      .foot-note { margin-top: 18px; padding-top: 14px; border-top: 1px solid #333833; font-size: 12px; color: #7e8a7e; }
+
+      /* ---------- Responsive ---------- */
+      @media (max-width: 900px) {
+        .kpis { grid-template-columns: 1fr 1fr; }
+        .grid-3 { grid-template-columns: 1fr; }
+        .grid-2, .pos-grid { grid-template-columns: 1fr; }
+        .chain { grid-template-columns: 1fr; }
+        .arrow { transform: rotate(90deg); padding: 2px 0; }
+        .comp-row { grid-template-columns: 1fr; gap: 2px; }
+        .sec-note { display: none; }
+        .hbar-row { grid-template-columns: 96px 1fr 64px; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap header-in">
+        <p class="kicker">NOMI · FINANCE DAILY — 产业图谱 · 002</p>
+        <h1>液冷技术产业图谱</h1>
+        <p class="header-sub">风冷到顶之后，液体接管散热。一页看清液冷的两条路线、系统成本拆分、渗透率爬坡，以及施耐德用 Motivair 买下的位置。</p>
+        <div class="header-meta">
+          <span class="chip">栏目 <b>产业图谱</b></span>
+          <span class="chip">期号 <b>第 002 期</b></span>
+          <span class="chip">日期 <b>2026-12-03</b></span>
+          <span class="chip">视角 <b>成本结构 × 产业链</b></span>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <!-- KPI strip -->
+      <div class="kpis">
+        <div class="kpi">
+          <div class="v num">177<small> 亿元</small> <span class="up">+61%</span></div>
+          <div class="l">中国液冷数据中心市场 · 2025 年（中商），2024 年 110.1 亿元</div>
+        </div>
+        <div class="kpi">
+          <div class="v num">53<small>%</small></div>
+          <div class="l">AI 芯片液冷渗透率 · 2026 年预计（TrendForce），2025 年约 33%</div>
+        </div>
+        <div class="kpi">
+          <div class="v num">93.5<small>%</small></div>
+          <div class="l">冷板式占比 · 2025 年中国液冷市场（赛迪顾问）</div>
+        </div>
+        <div class="kpi">
+          <div class="v num">8.5<small> 亿美元</small></div>
+          <div class="l">施耐德收购 Motivair 75% 股权对价 · 2025 年 2 月完成</div>
+        </div>
+      </div>
+
+      <!-- 一、名词解释 -->
+      <section>
+        <div class="sec-head"><span class="sec-no">01</span><h2>名词解释</h2><span class="sec-note">先把概念说清，再看链与钱</span></div>
+        <div class="card">
+          <p class="def"><b>液冷技术</b>：用液体替代空气带走芯片热量，分<b>冷板式</b>与<b>浸没式</b>两条路线。水的导热能力远高于空气，单柜功率超过 <b>80kW</b> 后风冷失效，液冷成为必选（Vertiv 数据）；GB200 NVL72 单柜 <b>120kW</b>，出厂即强制液冷。</p>
+          <div class="grid-3">
+            <div class="term">
+              <h3>CDU <span class="tag">冷量分配单元</span></h3>
+              <p>液冷回路的“心脏”：控制冷却液的温度、压力与流量，把一次侧冷量分配到各机柜。单台 CDU 容量已做到 <span class="big num">2.3MW</span> 级（Vertiv CoolChip CDU 2300），施耐德新测试实验室可验证 CDU 至 5MW。</p>
+            </div>
+            <div class="term">
+              <h3>冷板式 <span class="tag">主流路线</span></h3>
+              <p>金属冷板贴合 GPU、CPU 等发热芯片，冷却液在板内微通道流动带走热量，约拦截整柜热量的 <span class="big num">70–90%</span>，其余仍需风冷兜底；单柜制冷上限约 60–100kW。</p>
+            </div>
+            <div class="term">
+              <h3>浸没式 <span class="tag">高密度路线</span></h3>
+              <p>整台服务器浸泡在不导电的介电液体中，热量几乎全部由液体带走。单相浸没单柜 <span class="big num">&gt;100kW</span>，两相可达 200kW 以上；典型 PUE 可低至 1.05–1.1。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 二、产业链图 -->
+      <section>
+        <div class="sec-head"><span class="sec-no">02</span><h2>产业链图</h2><span class="sec-note">绿色节点 = 施耐德所在环节</span></div>
+        <div class="card">
+          <div class="chain">
+            <div class="stage">
+              <div class="stage-title">上游 · 部件与材料</div>
+              <div class="node"><h4>冷板</h4><p>英维克 · 高澜股份 · 飞荣达 · Boyd / CoolIT</p></div>
+              <div class="node"><h4>液冷泵与阀件</h4><p>大元泵业 · 泵约占 CDU 成本三成半（山西证券）</p></div>
+              <div class="node"><h4>快接头与管路</h4><p>Staubli · CPC · 英维克 · 旭升股份</p></div>
+              <div class="node"><h4>冷却液</h4><p>3M Novec · Solvay · 巨化股份 · 东岳集团</p></div>
+              <div class="node se"><h4>一次侧制冷 ★<span class="se-badge">施耐德位置</span></h4><p>施耐德 Motivair 冷水机组 · 干冷器 · 后门换热器</p></div>
+            </div>
+            <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12h15m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="stage">
+              <div class="stage-title">中游 · 系统集成</div>
+              <div class="node se"><h4>液冷系统集成 ★<span class="se-badge">施耐德位置</span></h4><p>Motivair（CDU / 冷板 / 后门换热器 / 冷水机组）· Vertiv · 英维克</p></div>
+              <div class="node"><h4>温控厂商</h4><p>申菱环境 · 曙光数创 · 高澜股份 · 同飞股份</p></div>
+              <div class="node"><h4>服务器厂商</h4><p>浪潮 · 曙光 · 超微 · 戴尔（GB200 / Rubin 整机液冷）</p></div>
+            </div>
+            <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12h15m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="stage">
+              <div class="stage-title">下游 · 需求与应用</div>
+              <div class="node">
+                <h4>AI 芯片液冷渗透率</h4>
+                <div class="share">
+                  <span>2024</span><span class="bar" style="width:26%"></span><span class="sv num">14%</span>
+                  <span>2025</span><span class="bar g2" style="width:62%"></span><span class="sv num">33%</span>
+                  <span>2026E</span><span class="bar g3" style="width:100%"></span><span class="sv num">53%</span>
+                </div>
+                <p style="margin-top:8px">TrendForce 2026-08</p>
+              </div>
+              <div class="node"><h4>云厂商与智算中心</h4><p>AWS · Azure · 阿里云 · 腾讯云；谷歌 AI 服务器液冷占比超 80%</p></div>
+              <div class="node"><h4>AI 训练与推理</h4><p>GB200 NVL72 单柜 120kW · Vera Rubin 全液冷平台</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 三、成本结构 -->
+      <section>
+        <div class="sec-head"><span class="sec-no">03</span><h2>成本结构</h2><span class="sec-note">钱的大头在哪里，决定了定价权在哪里</span></div>
+
+        <div class="grid-2">
+          <div class="card">
+            <p class="chart-title">图 A · 中国液冷数据中心市场规模 <span class="src">中商产业研究院 2026-01</span></p>
+            <p class="chart-sub">2024 年 110.1 亿元 → 2025 年 177 亿元（+61%）；2027 年预计 310.8 亿元，三年约翻三倍。</p>
+            <div class="hbar-row"><span class="name">2024 年</span><span class="hbar-track"><span class="hbar-fill" style="width:35%;background:var(--bar-grey)"></span></span><span class="val num">110.1 亿</span></div>
+            <div class="hbar-row"><span class="name">2025 年</span><span class="hbar-track"><span class="hbar-fill" style="width:57%;background:#57a773"></span></span><span class="val num">177 亿</span></div>
+            <div class="hbar-row hl"><span class="name">2027 年预计</span><span class="hbar-track"><span class="hbar-fill" style="width:100%;background:#3dcd58"></span></span><span class="val num">310.8 亿</span></div>
+            <div class="legend"><span>单位：人民币亿元。赛迪顾问口径 2025 年为 159.8 亿元（+45.2%），口径略有差异。</span></div>
+          </div>
+
+          <div class="card">
+            <p class="chart-title">图 B · 冷板式液冷系统成本拆分 <span class="src">电子工程专辑 行业测算（二手）</span></p>
+            <p class="chart-sub">CDU 与冷板合计约占系统成本一半；条形实色至区间下限，斜纹延伸至上限。</p>
+            <div class="hbar-row hl"><span class="name">CDU</span><span class="hbar-track"><span class="hbar-fill range" style="width:100%;background:#3dcd58;--rw:17%"></span></span><span class="val num">25–30%</span></div>
+            <div class="hbar-row hl"><span class="name">冷板</span><span class="hbar-track"><span class="hbar-fill range" style="width:83%;background:#7fdc8f;--rw:20%"></span></span><span class="val num">20–25%</span></div>
+            <div class="hbar-row"><span class="name">管路分配</span><span class="hbar-track"><span class="hbar-fill range" style="width:50%;background:var(--bar-grey);--rw:33%"></span></span><span class="val num">10–15%</span></div>
+            <div class="hbar-row"><span class="name">快接头</span><span class="hbar-track"><span class="hbar-fill range" style="width:27%;background:var(--bar-grey);--rw:38%"></span></span><span class="val num">5–8%</span></div>
+            <div class="hbar-row"><span class="name">工质</span><span class="hbar-track"><span class="hbar-fill range" style="width:17%;background:var(--bar-grey);--rw:40%"></span></span><span class="val num">3–5%</span></div>
+            <div class="hbar-row"><span class="name">集成 / 安装等</span><span class="hbar-track"><span class="hbar-fill" style="width:90%;background:var(--bar-mid)"></span></span><span class="val num">约 27%</span></div>
+            <div class="legend"><span>“集成 / 安装等”为余项（100% 减各项中点之和），含一次侧换热与工程安装。</span></div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:14px">
+          <p class="chart-title">图 C · 三条路线对比：单柜上限与成本指数 <span class="src">电子工程专辑 行业测算（二手）</span></p>
+          <p class="chart-sub">风冷单柜上限 20–30kW，冷板 60–100kW，浸没单相超 100kW；成本指数以风冷为 1。典型 PUE：风冷 1.3–1.5，冷板 1.1–1.2，浸没 1.05–1.1。</p>
+          <div class="grid-2">
+            <div>
+              <div class="hbar-row"><span class="name">风冷 · 单柜</span><span class="hbar-track"><span class="hbar-fill" style="width:25%;background:var(--bar-grey)"></span></span><span class="val num">约 25kW</span></div>
+              <div class="hbar-row hl"><span class="name">冷板 · 单柜</span><span class="hbar-track"><span class="hbar-fill range" style="width:100%;background:#3dcd58;--rw:40%"></span></span><span class="val num">60–100kW</span></div>
+              <div class="hbar-row hl"><span class="name">浸没 · 单柜</span><span class="hbar-track"><span class="hbar-fill" style="width:100%;background:#57a773"></span></span><span class="val num">&gt;100kW</span></div>
+              <p class="chart-sub" style="margin-top:8px">单柜制冷上限。冷板条形实色至 60kW，斜纹延伸至 100kW；浸没单相超 100kW，两相可达 200kW 以上。</p>
+            </div>
+            <div>
+              <div class="hbar-row"><span class="name">风冷 · 成本</span><span class="hbar-track"><span class="hbar-fill" style="width:25%;background:var(--bar-grey)"></span></span><span class="val num">1x</span></div>
+              <div class="hbar-row hl"><span class="name">冷板 · 成本</span><span class="hbar-track"><span class="hbar-fill range" style="width:63%;background:#3dcd58;--rw:40%"></span></span><span class="val num">1.5–2.5x</span></div>
+              <div class="hbar-row hl"><span class="name">浸没 · 成本</span><span class="hbar-track"><span class="hbar-fill range" style="width:100%;background:#57a773;--rw:50%"></span></span><span class="val num">2–4x</span></div>
+              <p class="chart-sub" style="margin-top:8px">初期投资成本指数（风冷 = 1）。浸没单柜约为冷板式的 2–3 倍，冷却液占其成本三成以上。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="verdict">
+          <div class="vrow">
+            <div class="stat"><div class="v num">53% <em>渗透率</em></div><div class="l">2026 年预计 AI 芯片液冷渗透率（TrendForce）</div></div>
+            <div class="stat"><div class="v num">−10.2% <em>总电耗</em></div><div class="l">液冷负载占 74.9% 时 vs 全风冷（Vertiv × NVIDIA）</div></div>
+            <div class="stat"><div class="v num">约 50%</div><div class="l">CDU + 冷板合计占冷板式系统成本</div></div>
+          </div>
+          <p class="punch">风冷到顶了：单柜 120kW 之后，液冷不是选项，是入场券；<span>钱集中在 CDU 与冷板两件套。</span></p>
+        </div>
+
+        <p class="meaning"><b>成本结构含义：</b>液冷前期投入为风冷的 1.5–2.5 倍，但省的是运行电费——Vertiv 与 NVIDIA 的实测研究显示，液冷负载占比 74.9% 时总电耗下降 10.2%（服务器风扇电耗下降 80%），PUE 本身只从 1.38 降到 1.34，因为 IT 电耗也同步下降。系统成本一半在 CDU 与冷板，定价权在部件龙头与全栈集成商手里；国内厂商液冷收入占比仍低，纯度最高的是曙光数创。</p>
+      </section>
+
+      <!-- 四、竞争格局 -->
+      <section>
+        <div class="sec-head"><span class="sec-no">04</span><h2>竞争格局</h2><span class="sec-note">液冷主要玩家 · 一行定位 + 一个事实</span></div>
+        <div class="card" style="padding:8px 6px">
+          <div class="comp">
+            <div class="comp-row first">
+              <div class="co">施耐德电气 / Motivair<small>中游 · 液冷系统全栈</small></div>
+              <p><b>2025 年 2 月完成收购 75% 股权，对价 8.5 亿美元</b>，剩余 25% 约定 2028 年收购；意大利 Conselve 工厂 CDU 产能 2027 年 1 月起翻倍、冷水机组产能 2026 年底 +50%；Q3 2026 数据中心需求三位数增长。</p>
+            </div>
+            <div class="comp-row">
+              <div class="co">Vertiv<small>液冷龙头 · CDU</small></div>
+              <p><b>CoolChip CDU 单台最高 2.3MW</b>；2025 年底积压 150 亿美元（+109%），Q4 2025 有机订单 +252%，book-to-bill 约 2.9 倍；2026 年液冷产能扩 40–50%。</p>
+            </div>
+            <div class="comp-row">
+              <div class="co">英维克<small>冷板式全链自研</small></div>
+              <p>冷板 / CDU / 快接头 / Manifold / 工质全链条自研；<b>2025 年营收 60.68 亿元（+32.2%）</b>，机房温控 34.48 亿元（+41.28%）；但 2025 年上半年液冷相关收入超 2 亿元，不到当期收入 8%——成色仍以传统温控为主。</p>
+            </div>
+            <div class="comp-row">
+              <div class="co">申菱环境<small>数据中心温控</small></div>
+              <p><b>2025 年数据服务板块收入 23.43 亿元（+51.42%）</b>，液冷订单陆续交付；投资 8 亿元新建液冷智造基地（媒体报道），深度绑定华为、字节、阿里。</p>
+            </div>
+            <div class="comp-row">
+              <div class="co">曙光数创<small>浸没式液冷</small></div>
+              <p>全市场液冷纯度最高：<b>2025 年液冷相关收入约 7.57 亿元，占总营收 85.75%</b>；浸没 4.58 亿元（毛利率 36.49%），冷板 2.99 亿元（毛利率 10.36%）；发布全球首个兆瓦级相变浸没液冷整机柜 C8000 V3.0。</p>
+            </div>
+            <div class="comp-row">
+              <div class="co">高澜股份<small>冷板 + 浸没</small></div>
+              <p><b>2025 年营收 9.89 亿元，毛利率 28.94%，液冷收入占比约 47%</b>；2026 年上半年高功率密度热管理产品收入 2.10 亿元（+53.41%）；超算与互联网客户浸没式液冷模组供应商。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 五、驱动与风险 -->
+      <section>
+        <div class="sec-head"><span class="sec-no">05</span><h2>驱动与风险</h2></div>
+        <div class="grid-2">
+          <div class="card dr">
+            <h3><span style="color:var(--green-ink)">▲</span> 三大驱动</h3>
+            <ul>
+              <li><b>芯片功耗。</b>单芯片 TDP 超 1kW（TrendForce）；GB200 NVL72 单柜 120kW 强制液冷，Vera Rubin 成为首个全液冷平台。</li>
+              <li><b>政策与能效。</b>新建大型数据中心 PUE 不高于 1.25、枢纽节点不高于 1.2（发改环资〔2024〕970 号）；谷歌 AI 服务器液冷占比已超 80%。</li>
+              <li><b>订单与并购。</b>Vertiv 2025 年底积压 150 亿美元（+109%）；整合潮：Eaton 收购 Boyd（95.5 亿美元，2026-03 完成）、Ecolab 收购 CoolIT（47.5 亿美元）；施耐德 Conselve CDU 产能翻倍。</li>
+            </ul>
+          </div>
+          <div class="card dr risk">
+            <h3><span style="color:var(--risk)">●</span> 三大风险</h3>
+            <ul>
+              <li><b>冷却液断供。</b>3M 于 2022 年 12 月宣布 2025 年底前退出全部 PFAS 制造（含 Novec 氟化液），2025 年底已完成退出；两相浸没替代液仍待验证，成本与合规存变数。</li>
+              <li><b>漏液与运维。</b>液冷把水路带进机柜，漏液、腐蚀与运维复杂度上升；标准与责任边界仍在建立，存量机房改造成本高。</li>
+              <li><b>价格战与盈利。</b>国内液冷竞争激烈，英维克毛利率从 2023 年 32.35% 降至 2026 年一季度 24.29%（公司财报，经媒体整理）；液冷收入占比低的厂商面临“有量无利”。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 六、施耐德位置 -->
+      <section>
+        <div class="sec-head"><span class="sec-no">06</span><h2>施耐德位置</h2><span class="sec-note">收尾结论</span></div>
+        <div class="position">
+          <div class="pos-grid">
+            <div class="pos-item">
+              <h3>位置</h3>
+              <p>中游液冷系统全栈——Motivair 覆盖冷板、CDU、后门换热器、冷水机组，叠加 UPS / 配电 / 母线，“电 + 冷”一站式包住 AI 机柜的运行环境。</p>
+            </div>
+            <div class="pos-item">
+              <h3>赚哪部分钱</h3>
+              <p>冷板式系统成本中 CDU 与冷板合计约占一半，Motivair 卖设备 + 系统集成；与配电、UPS 同单销售，搭上数据中心三位数需求增长。能源管理业务 2026 年上半年调整后 EBITA margin 22.4%，高于集团 19.3%。</p>
+            </div>
+            <div class="pos-item">
+              <h3>传导链条</h3>
+              <p>上游芯片 TDP 超 1kW → 单柜 120kW → 液冷必选 → CDU / 冷板订单；下游云厂商 capex 与电网接入决定订单节奏；铜价是成本端变量。</p>
+            </div>
+            <div class="pos-item">
+              <h3>数字锚点</h3>
+              <div class="anchors">
+                <span class="anchor"><b class="num">8.5 亿美元 / 75%</b><br />Motivair 收购（2025-02 完成，剩余 25% 2028 年收购）</span>
+                <span class="anchor"><b class="num">CDU 产能 +100%</b><br />Conselve 工厂，2027 年 1 月起</span>
+                <span class="anchor"><b class="num">冷水机组 +50%</b><br />Conselve 工厂，2026 年底</span>
+                <span class="anchor"><b class="num">三位数增长</b><br />Q3 2026 数据中心需求</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap footer-in">
+        <h2>数据来源</h2>
+        <ol>
+          <li><b>中商产业研究院</b>《2025-2030年中国液冷数据中心行业调研及发展趋势预测报告》（2026-01）：中国液冷数据中心市场 2024 年 110.1 亿元、2025 年 177 亿元、2027 年预计 310.8 亿元；液冷服务器渗透率 2021 年不足 3% → 2025 年 20% → 2026 年预计 37% → 2027 年预计突破 50% → 2030 年预计 82%。</li>
+          <li><b>赛迪顾问</b>《2025—2026年中国液冷数据中心市场报告》（经行业媒体引用）：2025 年中国液冷数据中心市场 159.8 亿元（+45.2%）、2026 年预计 232.5 亿元、2028 年预计 470.4 亿元；冷板式占 93.5%。</li>
+          <li><b>TrendForce</b>（2026-08-17）：AI 芯片液冷渗透率 2023 年 6% → 2024 年 14% → 2025 年约 33% → 2026 年预计 53% → 2027 年预计近 60%；单芯片 TDP 超 1kW；谷歌 AI 服务器液冷占比超 80%；Vera Rubin 全液冷。</li>
+          <li><b>电子工程专辑</b>《AI算力——液冷产业链深度研究报告》（行业测算，二手整理）：冷板式系统成本拆分 CDU 25–30%、冷板 20–25%、管路分配 10–15%、快接头 5–8%、工质 3–5%；风冷 / 冷板 / 浸没单柜上限 20–30 / 60–100 / &gt;100kW、典型 PUE 1.3–1.5 / 1.1–1.2 / 1.05–1.1、成本指数 1x / 1.5–2.5x / 2–4x；浸没单柜约为冷板式的 2–3 倍。</li>
+          <li><b>Vertiv × NVIDIA</b>，ASME 论文《Power Usage Effectiveness Analysis of a High-Density Air-Liquid Hybrid Cooled Data Center》（经 Vertiv 官方博客整理）：液冷负载占 74.9% 时设施电耗 −18.1%、总电耗 −10.2%，PUE 1.38 → 1.34；服务器风扇电耗 −80%。</li>
+          <li><b>Schneider Electric 官方</b>（se.com / GlobeNewswire 2026-11-26）：Motivair 收购 2025 年 2 月 28 日完成，75% 股权 8.5 亿美元，剩余 25% 约定 2028 年收购；Conselve 工厂 CDU 产能 +100%（2027 年 1 月起）、大型冷水机组产能 +50%（2026 年底）、新测试实验室 2027 年 12 月交付、可验证 CDU 至 5MW；Q3 2026 数据中心需求三位数增长；H1 2026 能源管理调整后 EBITA margin 22.4%、集团 19.3%。</li>
+          <li><b>Vertiv 官方财报</b>（Q4 2025，2026-02-11；Q3 2026，2026-10-28；经行业媒体整理）：2025 年底积压 150 亿美元（+109%），Q4 2025 有机订单 +252%，book-to-bill 约 2.9 倍；Q3 2026 收入 43.128 亿美元（+61%）；CoolChip CDU 2300 单台 2.3MW；2026 年液冷产能扩 40–50%。</li>
+          <li><b>A股公司 2025 年报 / 半年报</b>（经媒体整理）：英维克 2025 年营收 60.68 亿元（+32.2%）、机房温控 34.48 亿元（+41.28%）、2025 年上半年液冷相关收入超 2 亿元、毛利率 2023 年 32.35% → 2026 年一季度 24.29%；申菱环境数据服务板块 23.43 亿元（+51.42%）；曙光数创液冷相关收入约 7.57 亿元（占总营收 85.75%）、浸没 4.58 亿元（毛利率 36.49%）、冷板 2.99 亿元（毛利率 10.36%）、C8000 V3.0；高澜股份 2025 年营收 9.89 亿元、毛利率 28.94%、液冷收入占比约 47%、2026 年上半年高功率密度热管理产品收入 2.10 亿元（+53.41%）。</li>
+          <li><b>国家发展改革委等</b>《数据中心绿色低碳发展专项行动计划》（发改环资〔2024〕970 号）：新建大型数据中心 PUE 不高于 1.25、枢纽节点不高于 1.2。</li>
+          <li><b>3M 官方公告</b>（2022-12-20）及 2025 年报：2025 年底前退出全部 PFAS 制造（含 Novec 氟化液），2025 年底已完成退出。</li>
+          <li><b>并购动态</b>（行业媒体）：Eaton 收购 Boyd（95.5 亿美元，2026-03 完成）；Ecolab 收购 CoolIT（47.5 亿美元，2026 年完成）；山西证券液冷专题报告（2026-11-05，经媒体引用）：液冷泵约占 CDU 成本三成半。</li>
+        </ol>
+        <p class="foot-note">产业图谱 · 第 002 期 · 2026-12-03。数字均为已发布来源的原文口径，预测值标注为预计；二手整理来源已在条目中注明。</p>
+      </div>
+    </footer>
+  </body>
+</html>

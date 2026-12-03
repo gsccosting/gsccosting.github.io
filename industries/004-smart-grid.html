@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>智能电网产业图谱 · 产业图谱 004</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Archivo:wght@600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --green: #3dcd58;
+        --green-deep: #0f7a2c;
+        --green-ink: #0b6b27;
+        --green-soft: #e7f9ec;
+        --bg: #f2f3f1;
+        --card: #ffffff;
+        --ink: #1c1f1c;
+        --muted: #5c665e;
+        --faint: #8a938b;
+        --line: #dde2dc;
+        --dark: #171a17;
+        --dark-2: #22261f;
+        --bar-grey: #9aa39b;
+        --bar-mid: #c9cfc8;
+        --risk: #c2410c;
+        --risk-soft: #fdf1e7;
+        --shadow: 0 1px 2px rgba(20, 30, 20, .05), 0 4px 14px rgba(20, 30, 20, .05);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --green-ink: #4fe073;
+          --green-soft: #14301c;
+          --bg: #101210;
+          --card: #1a1d1a;
+          --ink: #ecefec;
+          --muted: #a7b0a7;
+          --faint: #7d877d;
+          --line: #2c322c;
+          --bar-grey: #6d766d;
+          --bar-mid: #454c45;
+          --risk: #fb923c;
+          --risk-soft: #33200f;
+          --shadow: 0 1px 2px rgba(0,0,0,.4), 0 4px 14px rgba(0,0,0,.3);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+        font-size: 15px;
+        line-height: 1.65;
+      }
+      .num { font-family: "Archivo", "Noto Sans SC", sans-serif; font-variant-numeric: tabular-nums; letter-spacing: .01em; }
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- Header ---------- */
+      header {
+        background: var(--dark);
+        color: #f2f4f2;
+        border-bottom: 4px solid var(--green);
+      }
+      .header-in { padding: 30px 0 26px; }
+      .kicker {
+        font-family: "Archivo", sans-serif;
+        font-size: 12px; font-weight: 700;
+        letter-spacing: .28em;
+        color: var(--green);
+        margin: 0 0 12px;
+      }
+      h1 { font-size: clamp(28px, 5vw, 42px); font-weight: 900; line-height: 1.2; margin: 0 0 10px; letter-spacing: .01em; }
+      .header-sub { margin: 0; color: #b9c2b9; font-size: 14px; max-width: 720px; }
+      .header-meta { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+      .chip {
+        font-size: 12px; color: #d7ddd7;
+        border: 1px solid #3a403a; border-radius: 999px;
+        padding: 4px 12px; white-space: nowrap;
+      }
+      .chip b { color: var(--green); font-weight: 700; }
+
+      /* ---------- KPI strip ---------- */
+      .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 22px 0 6px; }
+      .kpi {
+        background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--green);
+        border-radius: 6px; padding: 16px 18px 14px; box-shadow: var(--shadow);
+      }
+      .kpi .v { font-size: clamp(24px, 3vw, 32px); font-weight: 800; line-height: 1.15; }
+      .kpi .v small { font-size: 14px; font-weight: 700; color: var(--muted); }
+      .kpi .v .up { color: var(--green-ink); font-size: 16px; font-weight: 800; }
+      .kpi .l { margin-top: 6px; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+
+      /* ---------- Sections ---------- */
+      section { margin: 34px 0 0; }
+      .sec-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px; }
+      .sec-no {
+        font-family: "Archivo", sans-serif; font-weight: 800; font-size: 13px;
+        background: var(--green); color: #0c2412;
+        padding: 3px 9px; border-radius: 4px; letter-spacing: .08em;
+      }
+      h2 { font-size: 21px; font-weight: 900; margin: 0; }
+      .sec-note { font-size: 12.5px; color: var(--faint); margin-left: auto; text-align: right; }
+      .card {
+        background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+        box-shadow: var(--shadow); padding: 20px 22px;
+      }
+      .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+      .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+      .def { font-size: 16px; line-height: 1.8; margin: 0 0 16px; }
+      .def b { color: var(--green-ink); }
+      .term h3 { margin: 0 0 6px; font-size: 15px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+      .term h3 .tag { font-family: "Archivo", sans-serif; font-size: 11px; font-weight: 700; color: var(--green-ink); background: var(--green-soft); border-radius: 4px; padding: 2px 7px; letter-spacing: .06em; }
+      .term p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.7; }
+      .term .big { font-size: 22px; font-weight: 800; color: var(--ink); }
+
+      /* ---------- Chain diagram ---------- */
+      .chain { display: grid; grid-template-columns: 1.25fr 34px 1fr 34px 1fr; align-items: stretch; }
+      .stage { display: flex; flex-direction: column; gap: 10px; }
+      .stage-title {
+        font-weight: 900; font-size: 14px; letter-spacing: .12em;
+        display: flex; align-items: center; gap: 8px; margin-bottom: 2px;
+      }
+      .stage-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+      .node {
+        border: 1px solid var(--line); border-radius: 6px; padding: 10px 13px;
+        background: var(--card); flex: 1;
+      }
+      .node h4 { margin: 0 0 3px; font-size: 14px; font-weight: 800; }
+      .node p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+      .node.se { border-color: var(--green); background: var(--green-soft); border-width: 1.5px; }
+      .node.se h4 { color: var(--green-ink); }
+      .se-badge {
+        display: inline-block; font-size: 11px; font-weight: 700; color: #0c2412;
+        background: var(--green); border-radius: 4px; padding: 1px 7px; margin-left: 6px; vertical-align: 2px;
+      }
+      .arrow { display: flex; align-items: center; justify-content: center; color: var(--green); }
+      .arrow svg { width: 26px; height: 26px; }
+      .share { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 10px; align-items: center; margin-top: 6px; font-size: 12.5px; }
+      .share .bar { height: 8px; border-radius: 4px; background: var(--green); min-width: 4px; }
+      .share .bar.g2 { background: #57a773; } .share .bar.g3 { background: #8fb996; } .share .bar.g4 { background: #c3d6c6; }
+      .share .sv { font-weight: 800; }
+
+      /* ---------- Charts ---------- */
+      .chart-title { font-size: 14px; font-weight: 800; margin: 0 0 4px; }
+      .chart-title .src { font-weight: 500; font-size: 12px; color: var(--faint); }
+      .chart-sub { font-size: 12.5px; color: var(--muted); margin: 0 0 12px; }
+      figure { margin: 0; }
+      svg text { font-family: "Noto Sans SC", "PingFang SC", sans-serif; }
+      .hbar-row { display: grid; grid-template-columns: 118px 1fr 74px; gap: 10px; align-items: center; padding: 5px 0; font-size: 13px; }
+      .hbar-row .name { font-weight: 500; }
+      .hbar-track { height: 20px; background: var(--bg); border-radius: 4px; position: relative; overflow: hidden; }
+      .hbar-fill { position: absolute; inset: 0 auto 0 0; border-radius: 4px; }
+      .hbar-fill.range::after {
+        content: ""; position: absolute; top: 0; bottom: 0; right: 0;
+        width: var(--rw, 10%); background: repeating-linear-gradient(45deg, rgba(255,255,255,.45) 0 5px, transparent 5px 10px);
+      }
+      .hbar-row .val { font-weight: 800; text-align: right; }
+      .hbar-row.hl .name { color: var(--green-ink); font-weight: 800; }
+      .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted); margin-top: 10px; }
+      .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+
+      .verdict {
+        margin-top: 14px; background: var(--dark); color: #eef2ee; border-radius: 8px;
+        padding: 22px 24px; border-left: 5px solid var(--green);
+      }
+      .verdict .vrow { display: flex; flex-wrap: wrap; gap: 18px 44px; margin-bottom: 14px; }
+      .verdict .stat .v { font-size: 26px; font-weight: 800; color: #fff; }
+      .verdict .stat .v em { font-style: normal; color: var(--green); font-size: 15px; font-weight: 700; }
+      .verdict .stat .l { font-size: 12.5px; color: #aeb8ae; }
+      .verdict .punch { font-size: clamp(19px, 3vw, 25px); font-weight: 900; margin: 0; line-height: 1.45; }
+      .verdict .punch span { color: var(--green); }
+      .meaning { margin-top: 14px; font-size: 14px; line-height: 1.8; background: var(--green-soft); border-radius: 8px; padding: 16px 20px; }
+      .meaning b { color: var(--green-ink); }
+
+      /* ---------- Competition ---------- */
+      .comp { display: flex; flex-direction: column; }
+      .comp-row {
+        display: grid; grid-template-columns: 150px 1fr; gap: 6px 18px;
+        padding: 13px 16px; border-bottom: 1px solid var(--line); align-items: baseline;
+      }
+      .comp-row:last-child { border-bottom: none; }
+      .comp-row .co { font-weight: 900; font-size: 15.5px; }
+      .comp-row .co small { display: block; font-weight: 500; font-size: 12px; color: var(--muted); margin-top: 2px; }
+      .comp-row p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.65; }
+      .comp-row p b { color: var(--ink); font-weight: 700; }
+      .comp-row.first { background: var(--green-soft); border-radius: 6px; border-bottom-color: transparent; }
+      .comp-row.first .co { color: var(--green-ink); }
+
+      /* ---------- Drivers & risks ---------- */
+      .dr h3 { margin: 0 0 10px; font-size: 15px; font-weight: 900; display: flex; align-items: center; gap: 8px; }
+      .dr ul { list-style: none; margin: 0; padding: 0; }
+      .dr li { padding: 10px 0 10px 22px; position: relative; font-size: 13.5px; line-height: 1.7; color: var(--muted); border-top: 1px dashed var(--line); }
+      .dr li:first-of-type { border-top: none; padding-top: 2px; }
+      .dr li b { color: var(--ink); }
+      .dr li::before { content: ""; position: absolute; left: 2px; top: 17px; width: 8px; height: 8px; border-radius: 2px; background: var(--green); }
+      .dr li:first-of-type::before { top: 9px; }
+      .dr.risk li::before { background: var(--risk); border-radius: 50%; }
+      .dr.risk { background: var(--card); }
+      .src-inline { color: var(--faint); font-size: 12px; }
+
+      /* ---------- Schneider position ---------- */
+      .position { border: 1.5px solid var(--green); border-radius: 8px; background: var(--card); box-shadow: var(--shadow); padding: 22px 24px; }
+      .pos-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; }
+      .pos-item h3 { margin: 0 0 5px; font-size: 13px; font-weight: 900; color: var(--green-ink); letter-spacing: .06em; }
+      .pos-item p { margin: 0; font-size: 14px; line-height: 1.75; }
+      .pos-item .anchors { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+      .anchor { background: var(--green-soft); border-radius: 6px; padding: 8px 12px; font-size: 12.5px; line-height: 1.5; }
+      .anchor b { font-size: 15px; }
+
+      /* ---------- Footer ---------- */
+      footer { margin-top: 44px; background: var(--dark); color: #c6cec6; }
+      .footer-in { padding: 28px 0 34px; }
+      footer h2 { color: #fff; font-size: 15px; margin-bottom: 12px; }
+      footer ol { margin: 0; padding-left: 20px; font-size: 12px; line-height: 1.75; color: #9aa79a; }
+      footer ol li { margin-bottom: 7px; }
+      footer ol b { color: #d5dcd5; font-weight: 700; }
+      .foot-note { margin-top: 18px; padding-top: 14px; border-top: 1px solid #333833; font-size: 12px; color: #7e8a7e; }
+
+      /* ---------- Responsive ---------- */
+      @media (max-width: 900px) {
+        .kpis { grid-template-columns: 1fr 1fr; }
+        .grid-3 { grid-template-columns: 1fr; }
+        .grid-2, .pos-grid { grid-template-columns: 1fr; }
+        .chain { grid-template-columns: 1fr; }
+        .arrow { transform: rotate(90deg); padding: 2px 0; }
+        .comp-row { grid-template-columns: 1fr; gap: 2px; }
+        .sec-note { display: none; }
+        .hbar-row { grid-template-columns: 96px 1fr 64px; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap header-in">
+        <p class="kicker">NOMI · FINANCE DAILY — 产业图谱 · 004</p>
+        <h1>智能电网产业图谱</h1>
+        <p class="header-sub">从名词、产业链、成本结构到竞争格局，一页看清电网的钱投向哪里、设备成本压在哪种材料上，以及施耐德站在链上的哪个位置。</p>
+        <div class="header-meta">
+          <span class="chip">栏目 <b>产业图谱</b></span>
+          <span class="chip">期号 <b>第 004 期</b></span>
+          <span class="chip">日期 <b>2026-12-03</b></span>
+          <span class="chip">视角 <b>成本结构 × 产业链</b></span>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <!-- KPI strip -->
+      <div class="kpis">
+        <div class="kpi">
+          <div class="v num">6,395<small> 亿元</small> <span class="up">+5.1%</span></div>
+          <div class="l">全国电网工程建设投资 · 2025 年</div>
+        </div>
+        <div class="kpi">
+          <div class="v num">3,218<small> 亿元</small></div>
+          <div class="l">110kV 及以下配网投资 · 2025 年，超电网总投资一半</div>
+        </div>
+        <div class="kpi">
+          <div class="v num">610.5<small> 亿美元</small></div>
+          <div class="l">全球智能电网市场 · 2025 年，2030 年预计 1,354.3 亿美元</div>
+        </div>
+        <div class="kpi">
+          <div class="v num">42<small> 项</small></div>
+          <div class="l">特高压工程累计建成（20 直 22 交），跨区输电能力 3.7 亿千瓦</div>
+        </div>
+      </div>
+
+      <!-- 一、名词解释 -->
+      <section>
+        <div class="sec-head"><span class="sec-no">01</span><h2>名词解释</h2><span class="sec-note">先把概念说清，再看链与钱</span></div>
+        <div class="card">
+          <p class="def"><b>智能电网</b>：在传统输配电网之上叠加传感、通信与控制的电网形态——发电、输电、配电、用电各环节可观测、可控制、可优化。核心变化有三处：<b>新能源大规模接入</b>、<b>配电网由单向变双向</b>、<b>负荷侧变成可调资源</b>。电从“送出去”变成“算着送”。</p>
+          <div class="grid-3">
+            <div class="term">
+              <h3>特高压 <span class="tag">UHV</span></h3>
+              <p><span class="big num">交流 1,000kV / 直流 ±800kV</span><br />远距离、大容量输电的骨干通道。截至 2025 年底全国累计建成 42 项特高压工程，跨区跨省输电能力 3.7 亿千瓦。</p>
+            </div>
+            <div class="term">
+              <h3>配电网 <span class="tag">110kV 及以下</span></h3>
+              <p>电网的“最后一公里”，直连用户与分布式电源。2025 年配网投资 <span class="big num">3,218 亿元</span>，连续多年超过输电网，占电网总投资一半以上。</p>
+            </div>
+            <div class="term">
+              <h3>虚拟电厂 <span class="tag">VPP</span></h3>
+              <p>把分散的分布式电源、储能、可调负荷聚合起来，像一座电厂一样参与电力市场与系统调节。国家目标：2027 年调节能力 <span class="big num">2,000 万千瓦</span>以上，2030 年 5,000 万千瓦以上。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 二、产业链图 -->
+      <section>
+        <div class="sec-head"><span class="sec-no">02</span><h2>产业链图</h2><span class="sec-note">绿色节点 = 施耐德所在环节</span></div>
+        <div class="card">
+          <div class="chain">
+            <div class="stage">
+              <div class="stage-title">上游 · 材料与器件</div>
+              <div class="node"><h4>金属材料</h4><p>铜、铝、取向硅钢：宝钢股份 · 首钢股份 · 中国铝业</p></div>
+              <div class="node"><h4>功率半导体</h4><p>IGBT / SiC：英飞凌 · 中车时代电气 · 斯达半导</p></div>
+              <div class="node"><h4>绝缘与油</h4><p>绝缘材料、变压器油、环氧树脂</p></div>
+              <div class="node"><h4>通信与芯片</h4><p>电力通信模组、计量芯片、传感器</p></div>
+            </div>
+            <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12h15m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="stage">
+              <div class="stage-title">中游 · 设备与系统</div>
+              <div class="node"><h4>变压器</h4><p>特变电工 · 中国西电 · 山东电工电气 · 保变电气</p></div>
+              <div class="node se"><h4>中低压开关柜 / GIS ★<span class="se-badge">施耐德位置</span></h4><p>施耐德 AirSeT · ABB · 西门子 · 平高电气</p></div>
+              <div class="node"><h4>换流阀与柔直</h4><p>国电南瑞 · 许继电气 · 荣信汇科</p></div>
+              <div class="node"><h4>二次设备与保护</h4><p>国电南瑞 · 许继电气 · 四方股份 · 国电南自</p></div>
+              <div class="node se"><h4>电网数字化 ★<span class="se-badge">施耐德位置</span></h4><p>EcoStruxure Grid · ADMS · 智能电表与配网自动化</p></div>
+            </div>
+            <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12h15m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="stage">
+              <div class="stage-title">下游 · 建设与用电</div>
+              <div class="node">
+                <h4>电网运营</h4>
+                <div class="share">
+                  <span>国家电网</span><span class="bar" style="width:100%"></span><span class="sv num">26 省</span>
+                  <span>南方电网</span><span class="bar g2" style="width:19%"></span><span class="sv num">5 省</span>
+                </div>
+                <p style="margin-top:8px">国网供电人口超 11 亿；南网覆盖广东、广西、云南、贵州、海南</p>
+              </div>
+              <div class="node"><h4>新能源与负荷</h4><p>风光大基地接入、充电桩、数据中心接电</p></div>
+              <div class="node"><h4>虚拟电厂与需求侧</h4><p>聚合商、储能运营商、工商业可调负荷</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 三、成本结构 -->
+      <section>
+        <div class="sec-head"><span class="sec-no">03</span><h2>成本结构</h2><span class="sec-note">钱的大头在哪里，决定了定价权在哪里</span></div>
+
+        <div class="grid-2">
+          <div class="card">
+            <p class="chart-title">图 A · 全国电网投资流向 2025 <span class="src">国家能源局口径，经中商产业研究院 / 行业整理</span></p>
+            <p class="chart-sub">全年电网工程投资 6,395 亿元（+5.1%）；110kV 及以下配网 3,218 亿元，占比约 50.3%，超过主网与特高压合计。</p>
+            <figure>
+              <svg viewBox="0 0 520 118" width="100%" role="img" aria-label="电网投资流向：配网约 50%，主网及特高压等约 50%">
+                <rect x="0" y="18" width="262" height="44" rx="4" fill="#3dcd58"/>
+                <rect x="262" y="18" width="258" height="44" rx="4" fill="#3d3f3d"/>
+                <text x="14" y="46" font-size="14" font-weight="700" fill="#0c2412">配网 · 50.3%</text>
+                <text x="276" y="46" font-size="14" font-weight="700" fill="#ffffff">主网及特高压等 · 49.7%</text>
+                <text x="0" y="86" font-size="12" fill="var(--muted)">配网：110kV 及以下 3,218 亿元，连续多年超过输电网</text>
+                <text x="0" y="106" font-size="12" fill="var(--muted)">主网及特高压等：3,177 亿元；其中直流工程投资同比 +25.7%</text>
+              </svg>
+            </figure>
+            <div class="legend">
+              <span><i style="background:#3dcd58"></i>配网（施耐德中低压设备主战场）</span>
+              <span><i style="background:#3d3f3d"></i>主网及特高压等</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <p class="chart-title">图 B · 变压器成本结构 <span class="src">行业解读（东方财富），二手引用</span></p>
+            <p class="chart-sub">原材料约占变压器总成本 90%；铜与取向硅钢合计约 55%，是大宗商品价格向设备成本传导的主通道。</p>
+            <div class="hbar-row hl"><span class="name">铜（绕组）</span><span class="hbar-track"><span class="hbar-fill" style="width:100%;background:#3dcd58"></span></span><span class="val num">约 30%</span></div>
+            <div class="hbar-row hl"><span class="name">取向硅钢（铁芯）</span><span class="hbar-track"><span class="hbar-fill" style="width:83%;background:#7fdc8f"></span></span><span class="val num">约 25%</span></div>
+            <div class="hbar-row"><span class="name">变压器油</span><span class="hbar-track"><span class="hbar-fill" style="width:50%;background:var(--bar-grey)"></span></span><span class="val num">约 15%</span></div>
+            <div class="hbar-row"><span class="name">其他材料</span><span class="hbar-track"><span class="hbar-fill" style="width:67%;background:var(--bar-grey)"></span></span><span class="val num">约 20%</span></div>
+            <div class="hbar-row"><span class="name">制造人工及其他</span><span class="hbar-track"><span class="hbar-fill" style="width:33%;background:var(--bar-grey)"></span></span><span class="val num">约 10%</span></div>
+            <div class="legend"><span><i style="background:#3dcd58"></i>铜 + 硅钢 ≈ 55%（成本端直接变量）</span></div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:14px">
+          <p class="chart-title">图 C · 国网智能电表招标量：换表高峰已过 <span class="src">前瞻产业研究院，整理国网招投标数据</span></p>
+          <p class="chart-sub">2025 年国网智能电表招标约 6,646 万只，同比减少约 28.8%；单相表仍占大头，招标单价同步走低（单相 135 元/只，B 级三相 341 元/只）。</p>
+          <div class="grid-2">
+            <div>
+              <div class="hbar-row"><span class="name">2024 · 总量</span><span class="hbar-track"><span class="hbar-fill" style="width:100%;background:var(--bar-grey)"></span></span><span class="val num">9,337 万只</span></div>
+              <div class="hbar-row hl"><span class="name">2025 · 总量</span><span class="hbar-track"><span class="hbar-fill" style="width:71%;background:#3dcd58"></span></span><span class="val num">6,646 万只</span></div>
+              <p class="chart-sub" style="margin-top:8px">总量同比 −28.8%。国网智能电表覆盖率已约 98%，存量进入新一轮更换周期。</p>
+            </div>
+            <div>
+              <div class="hbar-row"><span class="name">单相表 2024→2025</span><span class="hbar-track"><span class="hbar-fill range" style="width:100%;background:#3d3f3d;--rw:27%"></span></span><span class="val num">7,569→5,513 万只</span></div>
+              <div class="hbar-row"><span class="name">三相表 2024→2025</span><span class="hbar-track"><span class="hbar-fill range" style="width:100%;background:var(--bar-grey);--rw:36%"></span></span><span class="val num">1,768→1,133 万只</span></div>
+              <p class="chart-sub" style="margin-top:8px">单相 −27.2%，三相 −35.9%。单相表占 2025 年招标量约 83%。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="verdict">
+          <div class="vrow">
+            <div class="stat"><div class="v num">50.3% <em>配网占比</em></div><div class="l">电网投资过半流向配网</div></div>
+            <div class="stat"><div class="v num">约 55% <em>铜 + 硅钢</em></div><div class="l">占变压器总成本</div></div>
+            <div class="stat"><div class="v num">−28.8%</div><div class="l">国网智能电表招标量（2025 同比）</div></div>
+          </div>
+          <p class="punch">钱流向配网，成本压在铜和硅钢上；<span>换表高峰已过，数字化接棒。</span></p>
+        </div>
+
+        <p class="meaning"><b>成本结构含义：</b>电网投资的重心已经从“建大通道”转向“强配网、加数字”——配网连续多年超过输电网，施耐德的中低压配电与数字化产品正对着最大的钱袋子；但设备端的成本锚在铜与取向硅钢上，两者合计约占变压器成本 55%，铜价波动直接挤压设备商毛利；智能电表招标量回落，说明硬件铺设的高峰过去，增量转向配网自动化、调度软件与虚拟电厂平台。</p>
+      </section>
+
+      <!-- 四、竞争格局 -->
+      <section>
+        <div class="sec-head"><span class="sec-no">04</span><h2>竞争格局</h2><span class="sec-note">主要玩家 · 一行定位 + 一个事实</span></div>
+        <div class="card" style="padding:8px 6px">
+          <div class="comp">
+            <div class="comp-row first">
+              <div class="co">施耐德电气<small>中游 · 中低压配电 + 数字化</small></div>
+              <p><b>中压开关柜（AirSeT 无六氟化硫系列）、配网自动化、EcoStruxure Grid</b>；2026 年 10 月厦门翔安全球最大中压设备基地投产；2025 年 8 月与 E.ON 签署无六氟化硫中压开关柜长期框架协议。</p>
+            </div>
+            <div class="comp-row">
+              <div class="co">ABB<small>输配电 + 自动化</small></div>
+              <p>高压直流、变压器、配电与过程自动化；<b>2026 年三季度末电气化业务积压约 160 亿美元</b>（行业媒体整理三季报）。</p>
+            </div>
+            <div class="comp-row">
+              <div class="co">Siemens Energy<small>电网技术</small></div>
+              <p>电网技术（Grid Technologies）为核心增长引擎：<b>2026 财年收入 141 亿欧元（+26.2%），利润率 18.9%</b>；积压约 570 亿美元（行业媒体整理财报）。</p>
+            </div>
+            <div class="comp-row">
+              <div class="co">GE Vernova<small>电气化</small></div>
+              <p>电网解决方案、变压器、高压直流；<b>2026 年三季度末电气化业务积压 422 亿美元</b>（行业媒体整理三季报）。</p>
+            </div>
+            <div class="comp-row">
+              <div class="co">Hitachi Energy<small>输配电设备</small></div>
+              <p>高压直流与变压器龙头；<b>2026 年三季度末能源业务积压 664 亿美元</b>，全球电网设备商中规模居前（行业媒体整理三季报）。</p>
+            </div>
+            <div class="comp-row">
+              <div class="co">国电南瑞<small>二次设备龙头</small></div>
+              <p>继电保护、调度自动化、直流换流阀；<b>2024 年营收 574.17 亿元，归母净利润 76.10 亿元</b>，国内电网二次设备绝对龙头。</p>
+            </div>
+            <div class="comp-row">
+              <div class="co">许继电气<small>二次 + 一次设备</small></div>
+              <p>直流输电、智能电表、配网设备；<b>2024 年营收 170.89 亿元</b>；2025 年国网第二批智能电表招标中标金额占比居前（3.30%）。</p>
+            </div>
+            <div class="comp-row">
+              <div class="co">正泰电器<small>低压电器 + 新能源</small></div>
+              <p><b>低压电器龙头</b>，配网终端与户用光伏双线布局；2025 年营收约 591 亿元（市场数据整理）。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 五、驱动与风险 -->
+      <section>
+        <div class="sec-head"><span class="sec-no">05</span><h2>驱动与风险</h2></div>
+        <div class="grid-2">
+          <div class="card dr">
+            <h3><span style="color:var(--green-ink)">▲</span> 三大驱动</h3>
+            <ul>
+              <li><b>“十五五”投资周期。</b>国家电网“十五五”固定资产投资预计 4 万亿元，较“十四五”增长约 40%；中信证券预计 2026–2030 年全国电网基本建设投资约 3.8 万亿元，年均约 7,500 亿元。</li>
+              <li><b>新能源消纳与用电增长。</b>2025 年全社会用电量 10.37 万亿千瓦时（+5.0%），首次突破 10 万亿；风光大基地推动直流工程投资同比 +25.7%，配网要接住分布式光伏与充电负荷。</li>
+              <li><b>AI 与数据中心接电。</b>数据中心用电激增撞上变压器产能瓶颈，设备商订单与积压同步创纪录；变压器出口 2025 年 646 亿元（+36%），出海成为第二增长曲线。</li>
+            </ul>
+          </div>
+          <div class="card dr risk">
+            <h3><span style="color:var(--risk)">●</span> 三大风险</h3>
+            <ul>
+              <li><b>设备交付瓶颈。</b>IEA 指出电网扩建受变压器供应紧张制约；Wood Mackenzie 预计 2026 年电力变压器市场缺口约 15%、变电站约 8% <span class="src-inline">（行业媒体引用）</span>，交期拉长反过来拖慢项目投产。</li>
+              <li><b>成本传导。</b>铜约占变压器成本 30%、取向硅钢约 25%，铜价与硅钢价格波动直接挤压设备商毛利；开关柜铜材占比 20–25%，箱变原材料成本占比超 50%。</li>
+              <li><b>电网投资节奏与核价。</b>电网投资受输配电价核定与监管约束，投资强度与招标节奏随政策周期波动；智能电表招标量 2025 年同比 −28.8%，显示单一硬件赛道的需求并非单边上行。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 六、施耐德位置 -->
+      <section>
+        <div class="sec-head"><span class="sec-no">06</span><h2>施耐德位置</h2><span class="sec-note">收尾结论</span></div>
+        <div class="position">
+          <div class="pos-grid">
+            <div class="pos-item">
+              <h3>位置</h3>
+              <p>配网环节的核心供应商——中压开关柜与环网柜（AirSeT 无六氟化硫系列）、配网自动化与 EcoStruxure Grid 软件，叠加面向电网的 AI 资产智能（AiDASH 并入 One Digital Grid 平台）。电网投资过半流向配网，施耐德站在钱流最大的那一段。</p>
+            </div>
+            <div class="pos-item">
+              <h3>赚哪部分钱</h3>
+              <p>赚中低压设备 + 数字化软件与服务的钱。能源管理业务 2026 年上半年调整后 EBITA margin 22.4%，高于集团 19.3%；厦门翔安基地（全球最大中压设备制造基地，2026 年 10 月投产）把产能锚定在中国配网市场。</p>
+            </div>
+            <div class="pos-item">
+              <h3>传导链条</h3>
+              <p>上游两网投资强度（国网“十五五”4 万亿元）决定订单水位；中游铜与硅钢价格决定设备毛利；下游新能源接入、充电桩与数据中心接电决定配网改造的节奏与结构。</p>
+            </div>
+            <div class="pos-item">
+              <h3>数字锚点</h3>
+              <div class="anchors">
+                <span class="anchor"><b class="num">€11,460m · +16.9%</b><br />Q3 2026 集团收入（有机增长）</span>
+                <span class="anchor"><b class="num">25,362</b> 百万欧元 <b class="num">+18%</b><br />2025 年底订单积压，Q3 2026 再创纪录</span>
+                <span class="anchor"><b class="num">+12–14% / +18–21%</b><br />FY26 指引（两度上调）：收入 / 调整后 EBITA</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap footer-in">
+        <h2>数据来源</h2>
+        <ol>
+          <li><b>中商产业研究院</b>《2026 年中国智能电网产业链图谱及投资布局分析》（2026-04-01）：全球智能电网市场 2025 年 610.5 亿美元，2026 年预计 747.2 亿美元，2030 年预计 1,354.3 亿美元（CAGR 16.04%）；中国市场 2026 年预计 1,320 亿元，2030 年接近 2,000 亿元；部署与集成服务份额超 44.1%；全国电网工程投资 2025 年 6,395.02 亿元（+5.11%）；全社会用电量 2025 年 10.37 万亿千瓦时（+5.0%）。</li>
+          <li><b>国家能源局 / 国家电网公开数据（经行业媒体整理）</b>：全国电网工程投资 2024 年 6,083 亿元（+15.3%）；2025 年 110kV 及以下配网投资 3,218 亿元，占总投资一半以上；国家电网“十五五”固定资产投资预计 4 万亿元（较“十四五”+40%），2025 年投资首超 6,500 亿元；南方电网 2025 年固定资产投资计划 1,750 亿元；截至 2025 年底累计建成 42 项特高压工程（20 直 22 交），跨区输电能力 3.7 亿千瓦。</li>
+          <li><b>IEA</b>《World Energy Investment 2025》（2025-06）：全球电网投资约 4,000 亿美元/年，远低于发电资产约 1 万亿美元；为保障电力安全，电网投资需在 2030 年代初向与发电支出持平的方向提升；到 2040 年需新增或更换约 8,000 万公里电网。</li>
+          <li><b>国家发展改革委、国家能源局</b>《关于促进电网高质量发展的指导意见》（2025-12-31）：到 2030 年初步建成新型电网平台，“西电东送”规模超过 4.2 亿千瓦，新增省间电力互济能力约 4,000 万千瓦，新能源发电量占比约 30%。</li>
+          <li><b>国家发展改革委、国家能源局</b>《关于加快推进虚拟电厂发展的指导意见》（发改能源〔2025〕357 号，2025-04）：到 2027 年全国虚拟电厂调节能力 2,000 万千瓦以上，2030 年 5,000 万千瓦以上。</li>
+          <li><b>前瞻产业研究院</b>（整理国家电网招投标数据，2026-01）：国网智能电表招标 2024 年 9,337 万只，2025 年约 6,646 万只；单相表 2024 年 7,569 万只 → 2025 年 5,513 万只（−27.2%），三相表 1,768 万只 → 1,133 万只（−35.9%）；2025 年第二批招标单相表 135 元/只、B 级三相表 341 元/只；单相表占 2025 年招标量约 83%；国网智能电表覆盖率约 98%（国家能源局口径，经行业研究整理）。</li>
+          <li><b>共研产业研究院</b>（二手引用）：中国虚拟电厂市场 2022 年 229 亿元、2024 年 475 亿元、2025 年预计约 604 亿元、2027 年预计 876 亿元。</li>
+          <li><b>变压器成本结构（行业解读，二手引用）</b>：东方财富行业解读——变压器原材料约占总成本 90%，铜约 30%、取向硅钢约 25%、变压器油约 15%；配电设备成本研究（《水利技术与电力研究》）——12kV 开关柜铜材占比 20–25%、覆铝锌板约 15%，箱变原材料成本占比超 50%。</li>
+          <li><b>电网设备商积压与业绩（行业媒体整理三季报 / 财报，口径不完全可比）</b>：GE Vernova 电气化积压 422 亿美元、Siemens Energy 电网技术积压约 570 亿美元（51 亿欧元）、ABB 电气化积压约 160 亿美元、Hitachi Energy 能源业务积压 664 亿美元（2026 年三季度末）；Siemens Energy 电网技术 2026 财年收入 141 亿欧元（+26.2%）、利润率 18.9%；Wood Mackenzie 预计 2026 年电力变压器市场缺口约 15%、变电站约 8%。</li>
+          <li><b>上市公司年报（经市场数据整理）</b>：国电南瑞 2024 年营收 574.17 亿元、归母净利润 76.10 亿元；许继电气 2024 年营收 170.89 亿元；正泰电器 2025 年营收约 591 亿元；变压器出口 2025 年 646 亿元（+36%，海关数据经行业白皮书整理）。</li>
+          <li><b>Schneider Electric 官方</b>（se.com）：Q3 2026 收入 11,460 百万欧元（+16.9% 有机增长，2026-10-16）；H1 2026 收入 21,226 百万欧元、调整后 EBITA margin 19.3%（能源管理 22.4%）；2025 年底积压 25,362 百万欧元（+18%），Q3 2026 季末再创纪录（未披露绝对值）；FY26 指引收入 +12–14%、调整后 EBITA +18–21%；RM AirSeT 纯空气绝缘中压开关柜，六氟化硫温室效应为二氧化碳的 23,500 倍；AiDASH（EV 约 3.5 亿美元）并入 One Digital Grid 平台；厦门翔安一期 2026-10-28 投产，全球最大中压设备制造基地。</li>
+          <li><b>中信证券</b>（经行业媒体引用）：预计 2026–2030 年全国电网基本建设投资约 3.8 万亿元，年均约 7,500 亿元。</li>
+        </ol>
+        <p class="foot-note">产业图谱 · 第 004 期 · 2026-12-03。数字均为已发布来源的原文口径，预测值标注为预计；二手引用已在正文与来源中标注。</p>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>新型储能产业图谱 · 产业图谱 003</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Archivo:wght@600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --green: #3dcd58;
+        --green-deep: #0f7a2c;
+        --green-ink: #0b6b27;
+        --green-soft: #e7f9ec;
+        --bg: #f2f3f1;
+        --card: #ffffff;
+        --ink: #1c1f1c;
+        --muted: #5c665e;
+        --faint: #8a938b;
+        --line: #dde2dc;
+        --dark: #171a17;
+        --dark-2: #22261f;
+        --bar-grey: #9aa39b;
+        --bar-mid: #c9cfc8;
+        --risk: #c2410c;
+        --risk-soft: #fdf1e7;
+        --shadow: 0 1px 2px rgba(20, 30, 20, .05), 0 4px 14px rgba(20, 30, 20, .05);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --green-ink: #4fe073;
+          --green-soft: #14301c;
+          --bg: #101210;
+          --card: #1a1d1a;
+          --ink: #ecefec;
+          --muted: #a7b0a7;
+          --faint: #7d877d;
+          --line: #2c322c;
+          --bar-grey: #6d766d;
+          --bar-mid: #454c45;
+          --risk: #fb923c;
+          --risk-soft: #33200f;
+          --shadow: 0 1px 2px rgba(0,0,0,.4), 0 4px 14px rgba(0,0,0,.3);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+        font-size: 15px;
+        line-height: 1.65;
+      }
+      .num { font-family: "Archivo", "Noto Sans SC", sans-serif; font-variant-numeric: tabular-nums; letter-spacing: .01em; }
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- Header ---------- */
+      header {
+        background: var(--dark);
+        color: #f2f4f2;
+        border-bottom: 4px solid var(--green);
+      }
+      .header-in { padding: 30px 0 26px; }
+      .kicker {
+        font-family: "Archivo", sans-serif;
+        font-size: 12px; font-weight: 700;
+        letter-spacing: .28em;
+        color: var(--green);
+        margin: 0 0 12px;
+      }
+      h1 { font-size: clamp(28px, 5vw, 42px); font-weight: 900; line-height: 1.2; margin: 0 0 10px; letter-spacing: .01em; }
+      .header-sub { margin: 0; color: #b9c2b9; font-size: 14px; max-width: 720px; }
+      .header-meta { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+      .chip {
+        font-size: 12px; color: #d7ddd7;
+        border: 1px solid #3a403a; border-radius: 999px;
+        padding: 4px 12px; white-space: nowrap;
+      }
+      .chip b { color: var(--green); font-weight: 700; }
+
+      /* ---------- KPI strip ---------- */
+      .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 22px 0 6px; }
+      .kpi {
+        background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--green);
+        border-radius: 6px; padding: 16px 18px 14px; box-shadow: var(--shadow);
+      }
+      .kpi .v { font-size: clamp(24px, 3vw, 32px); font-weight: 800; line-height: 1.15; }
+      .kpi .v small { font-size: 14px; font-weight: 700; color: var(--muted); }
+      .kpi .v .up { color: var(--green-ink); font-size: 16px; font-weight: 800; }
+      .kpi .l { margin-top: 6px; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+
+      /* ---------- Sections ---------- */
+      section { margin: 34px 0 0; }
+      .sec-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px; }
+      .sec-no {
+        font-family: "Archivo", sans-serif; font-weight: 800; font-size: 13px;
+        background: var(--green); color: #0c2412;
+        padding: 3px 9px; border-radius: 4px; letter-spacing: .08em;
+      }
+      h2 { font-size: 21px; font-weight: 900; margin: 0; }
+      .sec-note { font-size: 12.5px; color: var(--faint); margin-left: auto; text-align: right; }
+      .card {
+        background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+        box-shadow: var(--shadow); padding: 20px 22px;
+      }
+      .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+      .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+      .def { font-size: 16px; line-height: 1.8; margin: 0 0 16px; }
+      .def b { color: var(--green-ink); }
+      .term h3 { margin: 0 0 6px; font-size: 15px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+      .term h3 .tag { font-family: "Archivo", sans-serif; font-size: 11px; font-weight: 700; color: var(--green-ink); background: var(--green-soft); border-radius: 4px; padding: 2px 7px; letter-spacing: .06em; }
+      .term p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.7; }
+      .term .big { font-size: 22px; font-weight: 800; color: var(--ink); }
+
+      /* ---------- Chain diagram ---------- */
+      .chain { display: grid; grid-template-columns: 1.25fr 34px 1fr 34px 1fr; align-items: stretch; }
+      .stage { display: flex; flex-direction: column; gap: 10px; }
+      .stage-title {
+        font-weight: 900; font-size: 14px; letter-spacing: .12em;
+        display: flex; align-items: center; gap: 8px; margin-bottom: 2px;
+      }
+      .stage-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+      .node {
+        border: 1px solid var(--line); border-radius: 6px; padding: 10px 13px;
+        background: var(--card); flex: 1;
+      }
+      .node h4 { margin: 0 0 3px; font-size: 14px; font-weight: 800; }
+      .node p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+      .node.se { border-color: var(--green); background: var(--green-soft); border-width: 1.5px; }
+      .node.se h4 { color: var(--green-ink); }
+      .se-badge {
+        display: inline-block; font-size: 11px; font-weight: 700; color: #0c2412;
+        background: var(--green); border-radius: 4px; padding: 1px 7px; margin-left: 6px; vertical-align: 2px;
+      }
+      .arrow { display: flex; align-items: center; justify-content: center; color: var(--green); }
+      .arrow svg { width: 26px; height: 26px; }
+      .share { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 10px; align-items: center; margin-top: 6px; font-size: 12.5px; }
+      .share .bar { height: 8px; border-radius: 4px; background: var(--green); min-width: 4px; }
+      .share .bar.g2 { background: #57a773; } .share .bar.g3 { background: #8fb996; } .share .bar.g4 { background: #c3d6c6; }
+      .share .sv { font-weight: 800; }
+
+      /* ---------- Charts ---------- */
+      .chart-title { font-size: 14px; font-weight: 800; margin: 0 0 4px; }
+      .chart-title .src { font-weight: 500; font-size: 12px; color: var(--faint); }
+      .chart-sub { font-size: 12.5px; color: var(--muted); margin: 0 0 12px; }
+      figure { margin: 0; }
+      svg text { font-family: "Noto Sans SC", "PingFang SC", sans-serif; }
+      .hbar-row { display: grid; grid-template-columns: 118px 1fr 74px; gap: 10px; align-items: center; padding: 5px 0; font-size: 13px; }
+      .hbar-row .name { font-weight: 500; }
+      .hbar-track { height: 20px; background: var(--bg); border-radius: 4px; position: relative; overflow: hidden; }
+      .hbar-fill { position: absolute; inset: 0 auto 0 0; border-radius: 4px; }
+      .hbar-fill.range::after {
+        content: ""; position: absolute; top: 0; bottom: 0; right: 0;
+        width: var(--rw, 10%); background: repeating-linear-gradient(45deg, rgba(255,255,255,.45) 0 5px, transparent 5px 10px);
+      }
+      .hbar-row .val { font-weight: 800; text-align: right; }
+      .hbar-row.hl .name { color: var(--green-ink); font-weight: 800; }
+      .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted); margin-top: 10px; }
+      .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+
+      .verdict {
+        margin-top: 14px; background: var(--dark); color: #eef2ee; border-radius: 8px;
+        padding: 22px 24px; border-left: 5px solid var(--green);
+      }
+      .verdict .vrow { display: flex; flex-wrap: wrap; gap: 18px 44px; margin-bottom: 14px; }
+      .verdict .stat .v { font-size: 26px; font-weight: 800; color: #fff; }
+      .verdict .stat .v em { font-style: normal; color: var(--green); font-size: 15px; font-weight: 700; }
+      .verdict .stat .l { font-size: 12.5px; color: #aeb8ae; }
+      .verdict .punch { font-size: clamp(19px, 3vw, 25px); font-weight: 900; margin: 0; line-height: 1.45; }
+      .verdict .punch span { color: var(--green); }
+      .meaning { margin-top: 14px; font-size: 14px; line-height: 1.8; background: var(--green-soft); border-radius: 8px; padding: 16px 20px; }
+      .meaning b { color: var(--green-ink); }
+
+      /* ---------- Competition ---------- */
+      .comp { display: flex; flex-direction: column; }
+      .comp-row {
+        display: grid; grid-template-columns: 150px 1fr; gap: 6px 18px;
+        padding: 13px 16px; border-bottom: 1px solid var(--line); align-items: baseline;
+      }
+      .comp-row:last-child { border-bottom: none; }
+      .comp-row .co { font-weight: 900; font-size: 15.5px; }
+      .comp-row .co small { display: block; font-weight: 500; font-size: 12px; color: var(--muted); margin-top: 2px; }
+      .comp-row p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.65; }
+      .comp-row p b { color: var(--ink); font-weight: 700; }
+      .comp-row.first { background: var(--green-soft); border-radius: 6px; border-bottom-color: transparent; }
+      .comp-row.first .co { color: var(--green-ink); }
+
+      /* ---------- Drivers & risks ---------- */
+      .dr h3 { margin: 0 0 10px; font-size: 15px; font-weight: 900; display: flex; align-items: center; gap: 8px; }
+      .dr ul { list-style: none; margin: 0; padding: 0; }
+      .dr li { padding: 10px 0 10px 22px; position: relative; font-size: 13.5px; line-height: 1.7; color: var(--muted); border-top: 1px dashed var(--line); }
+      .dr li:first-of-type { border-top: none; padding-top: 2px; }
+      .dr li b { color: var(--ink); }
+      .dr li::before { content: ""; position: absolute; left: 2px; top: 17px; width: 8px; height: 8px; border-radius: 2px; background: var(--green); }
+      .dr li:first-of-type::before { top: 9px; }
+      .dr.risk li::before { background: var(--risk); border-radius: 50%; }
+      .dr.risk { background: var(--card); }
+      .src-inline { color: var(--faint); font-size: 12px; }
+
+      /* ---------- Schneider position ---------- */
+      .position { border: 1.5px solid var(--green); border-radius: 8px; background: var(--card); box-shadow: var(--shadow); padding: 22px 24px; }
+      .pos-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; }
+      .pos-item h3 { margin: 0 0 5px; font-size: 13px; font-weight: 900; color: var(--green-ink); letter-spacing: .06em; }
+      .pos-item p { margin: 0; font-size: 14px; line-height: 1.75; }
+      .pos-item .anchors { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+      .anchor { background: var(--green-soft); border-radius: 6px; padding: 8px 12px; font-size: 12.5px; line-height: 1.5; }
+      .anchor b { font-size: 15px; }
+
+      /* ---------- Footer ---------- */
+      footer { margin-top: 44px; background: var(--dark); color: #c6cec6; }
+      .footer-in { padding: 28px 0 34px; }
+      footer h2 { color: #fff; font-size: 15px; margin-bottom: 12px; }
+      footer ol { margin: 0; padding-left: 20px; font-size: 12px; line-height: 1.75; color: #9aa79a; }
+      footer ol li { margin-bottom: 7px; }
+      footer ol b { color: #d5dcd5; font-weight: 700; }
+      .foot-note { margin-top: 18px; padding-top: 14px; border-top: 1px solid #333833; font-size: 12px; color: #7e8a7e; }
+
+      /* ---------- Responsive ---------- */
+      @media (max-width: 900px) {
+        .kpis { grid-template-columns: 1fr 1fr; }
+        .grid-3 { grid-template-columns: 1fr; }
+        .grid-2, .pos-grid { grid-template-columns: 1fr; }
+        .chain { grid-template-columns: 1fr; }
+        .arrow { transform: rotate(90deg); padding: 2px 0; }
+        .comp-row { grid-template-columns: 1fr; gap: 2px; }
+        .sec-note { display: none; }
+        .hbar-row { grid-template-columns: 96px 1fr 64px; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap header-in">
+        <p class="kicker">NOMI · FINANCE DAILY — 产业图谱 · 003</p>
+        <h1>新型储能产业图谱</h1>
+        <p class="header-sub">从名词、产业链、成本结构到竞争格局，一页看清新型储能的钱花在哪里、谁在赚钱，以及施耐德站在链上的哪个位置。</p>
+        <div class="header-meta">
+          <span class="chip">栏目 <b>产业图谱</b></span>
+          <span class="chip">期号 <b>第 003 期</b></span>
+          <span class="chip">日期 <b>2026-12-03</b></span>
+          <span class="chip">视角 <b>成本结构 × 产业链</b></span>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <!-- KPI strip -->
+      <div class="kpis">
+        <div class="kpi">
+          <div class="v num">144.7<small> GW</small> <span class="up">+85%</span></div>
+          <div class="l">中国新型储能累计装机 · 2025 年底，首次突破 100GW</div>
+        </div>
+        <div class="kpi">
+          <div class="v num">66.43<small> GW / 189.48 GWh</small></div>
+          <div class="l">中国 2025 年新增新型储能装机（功率 / 能量）</div>
+        </div>
+        <div class="kpi">
+          <div class="v num">$117<small>/kWh</small> <span class="up">−31%</span></div>
+          <div class="l">全球交钥匙储能系统均价 · 2025 年（BNEF）</div>
+        </div>
+        <div class="kpi">
+          <div class="v num">300<small> GW</small></div>
+          <div class="l">“十五五”目标：2030 年全国新型储能装机，平均时长约 3 小时</div>
+        </div>
+      </div>
+
+      <!-- 一、名词解释 -->
+      <section>
+        <div class="sec-head"><span class="sec-no">01</span><h2>名词解释</h2><span class="sec-note">先把概念说清，再看链与钱</span></div>
+        <div class="card">
+          <p class="def"><b>新型储能</b>：除抽水蓄能以外的储能技术总称，以<b>电化学储能</b>（锂离子、钠离子、液流电池）为主，还包括压缩空气、飞轮、重力储能等。储能本身不发电，赚的是<b>把电在时间上搬运</b>的钱——低谷充电、高峰放电，顺带提供调频、备用与容量服务。</p>
+          <div class="grid-3">
+            <div class="term">
+              <h3>储能时长 <span class="tag">GWh ÷ GW</span></h3>
+              <p><span class="big num">时长 = 能量 ÷ 功率</span><br />满功率能放几小时。中国新型储能平均时长 2025 年约 <span class="big num">2.58 小时</span>，2030 年预计升至约 3.47 小时（CNESA）。</p>
+            </div>
+            <div class="term">
+              <h3>LCOS <span class="tag">度电成本</span></h3>
+              <p>平准化储能成本：全生命周期成本除以累计放电量。全球 4 小时储能项目 2025 年约 <span class="big num">$78/MWh</span>，同比下降 27%（BNEF）。</p>
+            </div>
+            <div class="term">
+              <h3>3S 系统 <span class="tag">BMS + PCS + EMS</span></h3>
+              <p>储能系统的“大脑与神经”：<span class="big num">BMS</span> 管电芯安全，<span class="big num">PCS</span> 管交直流变换，<span class="big num">EMS</span> 管充放电策略与市场交易。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 二、产业链图 -->
+      <section>
+        <div class="sec-head"><span class="sec-no">02</span><h2>产业链图</h2><span class="sec-note">绿色节点 = 施耐德所在环节</span></div>
+        <div class="card">
+          <div class="chain">
+            <div class="stage">
+              <div class="stage-title">上游 · 材料与器件</div>
+              <div class="node"><h4>矿产与正负极材料</h4><p>锂 / 钒 / 正极 / 负极 / 电解液：赣锋锂业 · 华友钴业 · 容百科技</p></div>
+              <div class="node"><h4>电芯与电池</h4><p>宁德时代 · 比亚迪 · 亿纬锂能 · 海辰储能 · 瑞浦兰钧</p></div>
+              <div class="node"><h4>电力电子器件</h4><p>IGBT / SiC 功率器件：英飞凌 · 三菱电机 · 斯达半导</p></div>
+              <div class="node"><h4>温控与消防</h4><p>液冷机组 · 消防系统：英维克 · 同飞股份 · 青鸟消防</p></div>
+            </div>
+            <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12h15m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="stage">
+              <div class="stage-title">中游 · 系统与集成</div>
+              <div class="node"><h4>储能变流器 PCS</h4><p>阳光电源 · 上能电气 · 科华数据 · 特斯拉</p></div>
+              <div class="node se"><h4>储能系统 BESS ★<span class="se-badge">施耐德位置</span></h4><p>施耐德 BESS 一体机 · 阳光电源 PowerTitan · 特斯拉 Megapack</p></div>
+              <div class="node se"><h4>配电与并网</h4><p>中低压配电 · 变压器 · 开关柜：施耐德 · ABB · 西门子</p></div>
+              <div class="node se"><h4>EMS 与微网软件</h4><p>EcoStruxure Microgrid Flex · Microgrid Operation / Advisor</p></div>
+              <div class="node"><h4>系统集成商</h4><p>阳光电源 · 远景能源 · 中车株洲所 · 海博思创</p></div>
+            </div>
+            <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12h15m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="stage">
+              <div class="stage-title">下游 · 场景与应用</div>
+              <div class="node">
+                <h4>技术路线结构（2025）</h4>
+                <div class="share">
+                  <span>锂离子电池</span><span class="bar" style="width:100%"></span><span class="sv num">96.1%</span>
+                  <span>非锂路线合计</span><span class="bar g2" style="width:4%"></span><span class="sv num">约 3.9%</span>
+                </div>
+                <p style="margin-top:8px">国家能源局《中国新型储能发展报告（2026）》；非锂合计为 100% − 96.1% 的推导值，含压缩空气、液流电池等</p>
+              </div>
+              <div class="node"><h4>电源侧 / 电网侧</h4><p>新能源配储 · 独立储能电站（占累计装机 51.2%）· 调峰调频</p></div>
+              <div class="node"><h4>用户侧</h4><p>工商业储能 · 户用储能 · 光储充 · 数据中心备电</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 三、成本结构 -->
+      <section>
+        <div class="sec-head"><span class="sec-no">03</span><h2>成本结构</h2><span class="sec-note">钱的大头在哪里，决定了定价权在哪里</span></div>
+
+        <div class="grid-2">
+          <div class="card">
+            <p class="chart-title">图 A · 储能系统总成本拆分 <span class="src">行业综合拆分（区间中点）</span></p>
+            <p class="chart-sub">电芯及电池系统占一半以上，是整站成本的定价锚；其余环节分食剩下的四成多。</p>
+            <div class="hbar-row hl"><span class="name">电芯及电池系统</span><span class="hbar-track"><span class="hbar-fill range" style="width:100%;background:#3dcd58;--rw:9%"></span></span><span class="val num">50–60%</span></div>
+            <div class="hbar-row"><span class="name">EPC 与并网软成本</span><span class="hbar-track"><span class="hbar-fill" style="width:41%;background:var(--bar-grey)"></span></span><span class="val num">20–25%</span></div>
+            <div class="hbar-row"><span class="name">温控消防与结构</span><span class="hbar-track"><span class="hbar-fill" style="width:23%;background:var(--bar-grey)"></span></span><span class="val num">10–15%</span></div>
+            <div class="hbar-row hl"><span class="name">PCS 变流器</span><span class="hbar-track"><span class="hbar-fill" style="width:18%;background:#7fdc8f"></span></span><span class="val num">8–12%</span></div>
+            <div class="legend"><span><i style="background:#3dcd58"></i>电芯 + PCS ≈ 60–70%（条形按区间中点绘制，斜纹为区间上沿）</span></div>
+          </div>
+
+          <div class="card">
+            <p class="chart-title">图 B · 交钥匙系统价区域对比 <span class="src">BNEF 2025 年系统成本调查</span></p>
+            <p class="chart-sub">2025 年全球均价 117 美元/kWh，同比下降 31%；中国价不到美国价的三分之一。</p>
+            <div class="hbar-row hl"><span class="name">中国</span><span class="hbar-track"><span class="hbar-fill" style="width:33%;background:#3dcd58"></span></span><span class="val num">$73/kWh</span></div>
+            <div class="hbar-row"><span class="name">全球均价</span><span class="hbar-track"><span class="hbar-fill" style="width:53%;background:var(--bar-grey)"></span></span><span class="val num">$117/kWh</span></div>
+            <div class="hbar-row"><span class="name">欧洲</span><span class="hbar-track"><span class="hbar-fill" style="width:81%;background:var(--bar-grey)"></span></span><span class="val num">$177/kWh</span></div>
+            <div class="hbar-row"><span class="name">美国</span><span class="hbar-track"><span class="hbar-fill" style="width:100%;background:#3d3f3d"></span></span><span class="val num">$219/kWh</span></div>
+            <div class="legend"><span><i style="background:#3dcd58"></i>中国成本优势来自电芯产能过剩与激烈的 EPC 竞争</span></div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:14px">
+          <p class="chart-title">图 C · 价格下行：交钥匙价与中标价 <span class="src">BNEF 2025；CNESA DataLink</span></p>
+          <p class="chart-sub">系统价与中标价同步下行，但 2025 年 8 月电芯涨价曾让中标价短暂回升——电芯仍是成本波动的源头。</p>
+          <div class="grid-2">
+            <div>
+              <div class="hbar-row"><span class="name">交钥匙价 2024</span><span class="hbar-track"><span class="hbar-fill" style="width:100%;background:var(--bar-grey)"></span></span><span class="val num">$169/kWh</span></div>
+              <div class="hbar-row hl"><span class="name">交钥匙价 2025</span><span class="hbar-track"><span class="hbar-fill" style="width:69%;background:#3dcd58"></span></span><span class="val num">$117/kWh · −31%</span></div>
+              <p class="chart-sub" style="margin-top:8px">全球均价；2024 年为调整后口径约 169 美元/kWh。</p>
+            </div>
+            <div>
+              <div class="hbar-row"><span class="name">储能电池包</span><span class="hbar-track"><span class="hbar-fill" style="width:100%;background:#3d3f3d"></span></span><span class="val num">$70/kWh · −45%</span></div>
+              <p class="chart-sub" style="margin-top:8px">电池包为 BNEF 2025 年均价，同比下降 45%，首次成为最便宜的电池应用；中国 2 小时系统 EPC 中标均价 1,043.82 元/kWh，同比 −13.04%（CNESA）。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="verdict">
+          <div class="vrow">
+            <div class="stat"><div class="v num">$78/MWh <em>LCOS</em></div><div class="l">4 小时项目全球基准，同比 −27%</div></div>
+            <div class="stat"><div class="v num">约 70% <em>三年跌幅</em></div><div class="l">交钥匙价较 2022 年下降近七成</div></div>
+            <div class="stat"><div class="v num">50–60%</div><div class="l">电芯及电池系统占总成本</div></div>
+          </div>
+          <p class="punch">电芯定底价，系统价三年打三折；<span>同样的钱，2025 年能建三倍于 2022 年的储能。</span></p>
+        </div>
+
+        <p class="meaning"><b>成本结构含义：</b>电芯占总成本一半以上，谁手握电芯产能与锁价长协，谁就握着整站的底价；施耐德不造电芯，赚的是电芯之外的钱——PCS、配电、并网与 EMS 软件，恰好是成本下行后项目放量时跟着放量的环节。</p>
+      </section>
+
+      <!-- 四、竞争格局 -->
+      <section>
+        <div class="sec-head"><span class="sec-no">04</span><h2>竞争格局</h2><span class="sec-note">主要玩家 · 一行定位 + 一个事实</span></div>
+        <div class="card" style="padding:8px 6px">
+          <div class="comp">
+            <div class="comp-row first">
+              <div class="co">施耐德电气<small>中游 · BESS + 配电 + EMS</small></div>
+              <p><b>BESS 一体机（电池 + BMS + PCS + 控制器）、EcoStruxure Microgrid Flex、配电与 EMS</b> 全线覆盖；BESS 通过 UL9540 认证、消防设计符合 NFPA 855。</p>
+            </div>
+            <div class="comp-row">
+              <div class="co">宁德时代<small>上游 · 电芯 + 系统</small></div>
+              <p>2025 年储能电池销量 <b>121GWh（+29.13%）</b>，连续五年全球第一，市占率约 30.4%（SNE Research）；储能收入 624.40 亿元，占总收入 14.74%。</p>
+            </div>
+            <div class="comp-row">
+              <div class="co">比亚迪<small>垂直整合 · 电芯到系统</small></div>
+              <p>2025 年储能系统出货 <b>超 60GWh，全球系统出货第一</b>；累计服务 650 多个大型项目，覆盖 110 多个国家和地区。</p>
+            </div>
+            <div class="comp-row">
+              <div class="co">阳光电源<small>中游 · PCS + 系统集成</small></div>
+              <p>2025 年储能系统全球发货 <b>43GWh（+54%）</b>；储能收入 372.87 亿元（+49.39%），占总收入 41.81%；CNESA 全球系统出货 Top10 第一。</p>
+            </div>
+            <div class="comp-row">
+              <div class="co">特斯拉<small>中游 · Megapack</small></div>
+              <p>2025 年储能部署 <b>46.7GWh（+49%）</b>，创年度新高；上海 Megafactory 2025 年 2 月投产，美国 Lathrop 工厂年产能约 40GWh。</p>
+            </div>
+            <div class="comp-row">
+              <div class="co">远景能源<small>中游 · 系统集成</small></div>
+              <p>CNESA 2025 年全球系统出货 Top10 第五、国内并网装机 Top10 第三。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 五、驱动与风险 -->
+      <section>
+        <div class="sec-head"><span class="sec-no">05</span><h2>驱动与风险</h2></div>
+        <div class="grid-2">
+          <div class="card dr">
+            <h3><span style="color:var(--green-ink)">▲</span> 三大驱动</h3>
+            <ul>
+              <li><b>新能源消纳刚需。</b>风光装机持续高增，弃电与调峰缺口扩大；储能从“配套”升级为新型电力系统的调节支柱，独立储能占累计装机 51.2%。</li>
+              <li><b>政策转向市场化。</b>136 号文（2025-02）取消新能源项目强制配储；114 号文建立发电侧容量电价，容量收益给独立储能发“底薪”；“十五五”方案目标 2030 年 300GW、平均时长约 3 小时。</li>
+              <li><b>成本下行打开经济性。</b>交钥匙价一年跌 31%、LCOS 跌 27% 至 78 美元/MWh；中国 2025 年储能系统招标 303.8GWh（+72.22%），中标规模 121.5GWh（+140.1%）<span class="src-inline">（CNESA）</span>。</li>
+            </ul>
+          </div>
+          <div class="card dr risk">
+            <h3><span style="color:var(--risk)">●</span> 三大风险</h3>
+            <ul>
+              <li><b>价格战与产能过剩。</b>中标价持续下行，2 小时系统 EPC 中标均价同比 −13.04%；电芯环节产能过剩，低价中标挤压集成商利润。</li>
+              <li><b>收益模式仍不稳。</b>辅助服务市场先饱和、峰谷套利价差随装机增长收窄；容量电价各省标准不一，项目回报仍高度依赖地方电价与负荷特性。</li>
+              <li><b>安全与成本波动。</b>热失控是全行业红线，UL9540A / NFPA 855 合规成本只升不降；碳酸锂与电芯价格波动直接传导——2025 年 8 月电芯涨价曾让中标价回升。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 六、施耐德位置 -->
+      <section>
+        <div class="sec-head"><span class="sec-no">06</span><h2>施耐德位置</h2><span class="sec-note">收尾结论</span></div>
+        <div class="position">
+          <div class="pos-grid">
+            <div class="pos-item">
+              <h3>位置</h3>
+              <p>中游系统层 + 用户侧：不造电芯，卖的是电芯之外的整站——BESS 一体机、EcoStruxure Microgrid Flex 微网系统、中低压配电与变压器、EMS 软件，覆盖工商业与微网场景。</p>
+            </div>
+            <div class="pos-item">
+              <h3>赚哪部分钱</h3>
+              <p>PCS（占总成本 8–12%）、配电与并网环节、EMS 与软件服务，以及 EPC 软成本中的集成部分；赚设备 + 系统集成 + 软件服务的钱。能源管理业务 2026 年上半年调整后 EBITA margin 22.4%，高于集团 19.3%。</p>
+            </div>
+            <div class="pos-item">
+              <h3>传导链条</h3>
+              <p>上游电芯降价 → 系统成本下降 → 项目经济性改善 → 装机放量，拉动 PCS、配电与 EMS 订单；下游工商业电价与峰谷价差决定用户侧储能节奏；铜价是柜体铜排与配电环节的成本端变量。</p>
+            </div>
+            <div class="pos-item">
+              <h3>数字锚点</h3>
+              <div class="anchors">
+                <span class="anchor"><b class="num">€11,460m · +16.9%</b><br />Q3 2026 集团收入（有机增长）</span>
+                <span class="anchor"><b class="num">25,362</b> 百万欧元 <b class="num">+18%</b><br />2025 年底订单积压</span>
+                <span class="anchor"><b class="num">+12–14% / +18–21%</b><br />FY26 指引（两度上调）：收入 / 调整后 EBITA</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap footer-in">
+        <h2>数据来源</h2>
+        <ol>
+          <li><b>CNESA 中关村储能产业技术联盟 DataLink 2025 年度储能数据发布</b>（2026-01-22）：截至 2025 年底中国电力储能累计 213.3GW（+54%）、新型储能累计 144.7GW（+85%，首次突破 100GW）；2025 年新增新型储能 66.43GW/189.48GWh（+52%/+73%）；储能系统（不含集采/框采）中标 121.5GWh（+140.1%）、EPC 中标 206.3GWh（+125.5%）；2 小时系统 EPC 中标均价 1,043.82 元/kWh（−13.04%）；2025 年储能系统采购中标价 391.14–913.00 元/kWh；2030 年新型储能累计装机预计超 370GW；全球系统出货 Top10：阳光电源第一、特斯拉第二、中车株洲所第三、比亚迪第四、远景能源第五。</li>
+          <li><b>国家能源局《中国新型储能发展报告（2026）》</b>（经《中国能源报》、Fastmarkets 引用）：截至 2025 年底全国新型储能累计 136GW/351GWh，锂离子电池占比 96.1%，独立储能占比 51.2%。注：与 CNESA 的 144.7GW 口径不同，本页装机总量采用 CNESA 口径，锂电与独立储能占比采用能源局口径。</li>
+          <li><b>国家发展改革委、国家能源局《“十五五”新型储能实施方案》</b>（2026-11-13）：2030 年全国新型储能装机 3 亿千瓦，平均储能时长约 3 小时；新增可承担顶峰保供功能的新型储能 8,000 万千瓦以上。</li>
+          <li><b>国家发展改革委、国家能源局 136 号文</b>《关于深化新能源上网电价市场化改革 促进新能源高质量发展的通知》（2025-02）：取消新能源项目强制配储；114 号文《关于完善发电侧容量电价机制的通知》建立发电侧容量电价机制。</li>
+          <li><b>BloombergNEF《Energy Storage Systems Cost Survey 2025》</b>（2025-12，经 Energy-Storage.News、Volta 基金会《Battery Report 2025》引用）：全球交钥匙系统均价 117 美元/kWh（−31%）；中国 73、欧洲 177、美国 219 美元/kWh；2 小时系统约 124、4 小时约 110 美元/kWh；储能电池包均价约 70 美元/kWh（−45%），LFP 约 81 美元/kWh；交钥匙价较 2022 年下降近 70%。BNEF《LCOE 2026》：4 小时储能项目全球基准 LCOS 78 美元/MWh（−27%）。</li>
+          <li><b>CNESA《2025 中国储能行业排名》</b>（2026-03，经新浪财经）：2025 年全球新增投运电力储能 123.9GW（+49.3%），新型储能 113.3GW/305.8GWh（+52.9%/+72.0%）；储能电池出货 Top10：宁德时代、海辰储能、亿纬储能、比亚迪、瑞浦兰钧、中创新航、远景动力、国轩高科、楚能、鹏辉。</li>
+          <li><b>宁德时代 2025 年报</b>（经人民日报、雪球整理）：储能电池销量 121GWh（+29.13%），连续五年全球第一，市占率约 30.4%（SNE Research）；储能电池收入 624.40 亿元，占总收入 14.74%。</li>
+          <li><b>比亚迪 2025 年报</b>（经 Electrek、Benchmark 引用）：储能系统出货超 60GWh，全球系统出货第一；累计服务 650 多个大型项目，覆盖 110 多个国家和地区。</li>
+          <li><b>阳光电源 2025 年报</b>（经行业媒体引用）：储能系统全球发货 43GWh（+54%），储能收入 372.87 亿元（+49.39%），占总收入 41.81%。</li>
+          <li><b>特斯拉 2025 年 Q4 业绩更新</b>（经行业媒体引用）：2025 年储能部署 46.7GWh（+49%），创年度新高；上海 Megafactory 2025 年 2 月投产，Lathrop 工厂年产能约 40GWh。</li>
+          <li><b>Volta 基金会《Battery Report 2025》</b>：2025 年全球新增 BESS 104GW/257GWh，累计 267GW/610GWh。</li>
+          <li><b>CNESA（经东吴证券研究所引用）</b>：中国新型储能平均时长 2021 年 2.11 小时 → 2025 年 2.58 小时，2030 年预计约 3.47 小时；2025 年国内储能招标容量 303.8GWh（+72.22%）。</li>
+          <li><b>Schneider Electric 官方</b>（se.com）：EcoStruxure Microgrid Flex（2023-05-16 发布），标准化微网方案，含 BESS 一体机（电池 + BMS + PCS + 控制器）、能源控制中心（ECC）与 Microgrid Operation / Advisor 软件；BESS 通过 UL9540 认证、消防设计符合 NFPA 855；Q3 2026 收入 11,460 百万欧元（+16.9% 有机增长，2026-10-16）；H1 2026 能源管理调整后 EBITA margin 22.4%、集团 19.3%；FY2025 收入 40,152 百万欧元；2025 年底积压 25,362 百万欧元（+18%）；FY26 指引收入 +12–14%、调整后 EBITA +18–21%。</li>
+          <li><b>成本拆分（图 A，二手综合）</b>：电芯及电池系统 50–60%、PCS 8–12%、温控消防与结构 10–15%、EPC 与并网软成本 20–25%，为行业成本拆分综合口径（经 CNTE Power、BESS 行业拆分资料交叉核对）；条形按区间中点绘制，区间值非单一官方发布口径。</li>
+        </ol>
+        <p class="foot-note">产业图谱 · 第 003 期 · 2026-12-03。数字均为已发布来源的原文口径，预测值标注为预计；二手引用已在来源中注明。</p>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>智能建筑产业图谱 · 产业图谱 008</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Archivo:wght@600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --green: #3dcd58;
+        --green-deep: #0f7a2c;
+        --green-ink: #0b6b27;
+        --green-soft: #e7f9ec;
+        --bg: #f2f3f1;
+        --card: #ffffff;
+        --ink: #1c1f1c;
+        --muted: #5c665e;
+        --faint: #8a938b;
+        --line: #dde2dc;
+        --dark: #171a17;
+        --dark-2: #22261f;
+        --bar-grey: #9aa39b;
+        --bar-mid: #c9cfc8;
+        --risk: #c2410c;
+        --risk-soft: #fdf1e7;
+        --shadow: 0 1px 2px rgba(20, 30, 20, .05), 0 4px 14px rgba(20, 30, 20, .05);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --green-ink: #4fe073;
+          --green-soft: #14301c;
+          --bg: #101210;
+          --card: #1a1d1a;
+          --ink: #ecefec;
+          --muted: #a7b0a7;
+          --faint: #7d877d;
+          --line: #2c322c;
+          --bar-grey: #6d766d;
+          --bar-mid: #454c45;
+          --risk: #fb923c;
+          --risk-soft: #33200f;
+          --shadow: 0 1px 2px rgba(0,0,0,.4), 0 4px 14px rgba(0,0,0,.3);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+        font-size: 15px;
+        line-height: 1.65;
+      }
+      .num { font-family: "Archivo", "Noto Sans SC", sans-serif; font-variant-numeric: tabular-nums; letter-spacing: .01em; }
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+      header {
+        background: var(--dark);
+        color: #f2f4f2;
+        border-bottom: 4px solid var(--green);
+      }
+      .header-in { padding: 30px 0 26px; }
+      .kicker {
+        font-family: "Archivo", sans-serif;
+        font-size: 12px; font-weight: 700;
+        letter-spacing: .28em;
+        color: var(--green);
+        margin: 0 0 12px;
+      }
+      h1 { font-size: clamp(28px, 5vw, 42px); font-weight: 900; line-height: 1.2; margin: 0 0 10px; letter-spacing: .01em; }
+      .header-sub { margin: 0; color: #b9c2b9; font-size: 14px; max-width: 720px; }
+      .header-meta { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+      .chip {
+        font-size: 12px; color: #d7ddd7;
+        border: 1px solid #3a403a; border-radius: 999px;
+        padding: 4px 12px; white-space: nowrap;
+      }
+      .chip b { color: var(--green); font-weight: 700; }
+      .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 22px 0 6px; }
+      .kpi {
+        background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--green);
+        border-radius: 6px; padding: 16px 18px 14px; box-shadow: var(--shadow);
+      }
+      .kpi .v { font-size: clamp(24px, 3vw, 32px); font-weight: 800; line-height: 1.15; }
+      .kpi .v small { font-size: 14px; font-weight: 700; color: var(--muted); }
+      .kpi .v .up { color: var(--green-ink); font-size: 16px; font-weight: 800; }
+      .kpi .l { margin-top: 6px; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+      section { margin: 34px 0 0; }
+      .sec-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px; }
+      .sec-no {
+        font-family: "Archivo", sans-serif; font-weight: 800; font-size: 13px;
+        background: var(--green); color: #0c2412;
+        padding: 3px 9px; border-radius: 4px; letter-spacing: .08em;
+      }
+      h2 { font-size: 21px; font-weight: 900; margin: 0; }
+      .sec-note { font-size: 12.5px; color: var(--faint); margin-left: auto; text-align: right; }
+      .card {
+        background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+        box-shadow: var(--shadow); padding: 20px 22px;
+      }
+      .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+      .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      .def { font-size: 16px; line-height: 1.8; margin: 0 0 16px; }
+      .def b { color: var(--green-ink); }
+      .term h3 { margin: 0 0 6px; font-size: 15px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+      .term h3 .tag { font-family: "Archivo", sans-serif; font-size: 11px; font-weight: 700; color: var(--green-ink); background: var(--green-soft); border-radius: 4px; padding: 2px 7px; letter-spacing: .06em; }
+      .term p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.7; }
+      .term .big { font-size: 22px; font-weight: 800; color: var(--ink); }
+      .chain { display: grid; grid-template-columns: 1.25fr 34px 1fr 34px 1fr; align-items: stretch; }
+      .stage { display: flex; flex-direction: column; gap: 10px; }
+      .stage-title {
+        font-weight: 900; font-size: 14px; letter-spacing: .12em;
+        display: flex; align-items: center; gap: 8px; margin-bottom: 2px;
+      }
+      .stage-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+      .node {
+        border: 1px solid var(--line); border-radius: 6px; padding: 10px 13px;
+        background: var(--card); flex: 1;
+      }
+      .node h4 { margin: 0 0 3px; font-size: 14px; font-weight: 800; }
+      .node p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+      .node.se { border-color: var(--green); background: var(--green-soft); border-width: 1.5px; }
+      .node.se h4 { color: var(--green-ink); }
+      .se-badge {
+        display: inline-block; font-size: 11px; font-weight: 700; color: #0c2412;
+        background: var(--green); border-radius: 4px; padding: 1px 7px; margin-left: 6px; vertical-align: 2px;
+      }
+      .arrow { display: flex; align-items: center; justify-content: center; color: var(--green); }
+      .arrow svg { width: 26px; height: 26px; }
+      .share { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 10px; align-items: center; margin-top: 6px; font-size: 12.5px; }
+      .share .bar { height: 8px; border-radius: 4px; background: var(--green); min-width: 4px; }
+      .share .bar.g2 { background: #57a773; } .share .bar.g3 { background: #8fb996; } .share .bar.g4 { background: #c3d6c6; }
+      .share .sv { font-weight: 800; }
+      .chart-title { font-size: 14px; font-weight: 800; margin: 0 0 4px; }
+      .chart-title .src { font-weight: 500; font-size: 12px; color: var(--faint); }
+      .chart-sub { font-size: 12.5px; color: var(--muted); margin: 0 0 12px; }
+      figure { margin: 0; }
+      svg text { font-family: "Noto Sans SC", "PingFang SC", sans-serif; }
+      .hbar-row { display: grid; grid-template-columns: 118px 1fr 74px; gap: 10px; align-items: center; padding: 5px 0; font-size: 13px; }
+      .hbar-row .name { font-weight: 500; }
+      .hbar-track { height: 20px; background: var(--bg); border-radius: 4px; position: relative; overflow: hidden; }
+      .hbar-fill { position: absolute; inset: 0 auto 0 0; border-radius: 4px; }
+      .hbar-fill.range::after {
+        content: ""; position: absolute; top: 0; bottom: 0; right: 0;
+        width: var(--rw, 10%); background: repeating-linear-gradient(45deg, rgba(255,255,255,.45) 0 5px, transparent 5px 10px);
+      }
+      .hbar-row .val { font-weight: 800; text-align: right; }
+      .hbar-row.hl .name { color: var(--green-ink); font-weight: 800; }
+      .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted); margin-top: 10px; }
+      .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+      .verdict {
+        margin-top: 14px; background: var(--dark); color: #eef2ee; border-radius: 8px;
+        padding: 22px 24px; border-left: 5px solid var(--green);
+      }
+      .verdict .vrow { display: flex; flex-wrap: wrap; gap: 18px 44px; margin-bottom: 14px; }
+      .verdict .stat .v { font-size: 26px; font-weight: 800; color: #fff; }
+      .verdict .stat .v em { font-style: normal; color: var(--green); font-size: 15px; font-weight: 700; }
+      .verdict .stat .l { font-size: 12.5px; color: #aeb8ae; }
+      .verdict .punch { font-size: clamp(19px, 3vw, 25px); font-weight: 900; margin: 0; line-height: 1.45; }
+      .verdict .punch span { color: var(--green); }
+      .meaning { margin-top: 14px; font-size: 14px; line-height: 1.8; background: var(--green-soft); border-radius: 8px; padding: 16px 20px; }
+      .meaning b { color: var(--green-ink); }
+      .comp { display: flex; flex-direction: column; }
+      .comp-row {
+        display: grid; grid-template-columns: 150px 1fr; gap: 6px 18px;
+        padding: 13px 16px; border-bottom: 1px solid var(--line); align-items: baseline;
+      }
+      .comp-row:last-child { border-bottom: none; }
+      .comp-row .co { font-weight: 900; font-size: 15.5px; }
+      .comp-row .co small { display: block; font-weight: 500; font-size: 12px; color: var(--muted); margin-top: 2px; }
+      .comp-row p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.65; }
+      .comp-row p b { color: var(--ink); font-weight: 700; }
+      .comp-row.first { background: var(--green-soft); border-radius: 6px; border-bottom-color: transparent; }
+      .comp-row.first .co { color: var(--green-ink); }
+      .dr h3 { margin: 0 0 10px; font-size: 15px; font-weight: 900; display: flex; align-items: center; gap: 8px; }
+      .dr ul { list-style: none; margin: 0; padding: 0; }
+      .dr li { padding: 10px 0 10px 22px; position: relative; font-size: 13.5px; line-height: 1.7; color: var(--muted); border-top: 1px dashed var(--line); }
+      .dr li:first-of-type { border-top: none; padding-top: 2px; }
+      .dr li b { color: var(--ink); }
+      .dr li::before { content: ""; position: absolute; left: 2px; top: 17px; width: 8px; height: 8px; border-radius: 2px; background: var(--green); }
+      .dr li:first-of-type::before { top: 9px; }
+      .dr.risk li::before { background: var(--risk); border-radius: 50%; }
+      .dr.risk { background: var(--card); }
+      .src-inline { color: var(--faint); font-size: 12px; }
+      .position { border: 1.5px solid var(--green); border-radius: 8px; background: var(--card); box-shadow: var(--shadow); padding: 22px 24px; }
+      .pos-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; }
+      .pos-item h3 { margin: 0 0 5px; font-size: 13px; font-weight: 900; color: var(--green-ink); letter-spacing: .06em; }
+      .pos-item p { margin: 0; font-size: 14px; line-height: 1.75; }
+      .pos-item .anchors { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+      .anchor { background: var(--green-soft); border-radius: 6px; padding: 8px 12px; font-size: 12.5px; line-height: 1.5; }
+      .anchor b { font-size: 15px; }
+      footer { margin-top: 44px; background: var(--dark); color: #c6cec6; }
+      .footer-in { padding: 28px 0 34px; }
+      footer h2 { color: #fff; font-size: 15px; margin-bottom: 12px; }
+      footer ol { margin: 0; padding-left: 20px; font-size: 12px; line-height: 1.75; color: #9aa79a; }
+      footer ol li { margin-bottom: 7px; }
+      footer ol b { color: #d5dcd5; font-weight: 700; }
+      .foot-note { margin-top: 18px; padding-top: 14px; border-top: 1px solid #333833; font-size: 12px; color: #7e8a7e; }
+      @media (max-width: 900px) {
+        .kpis { grid-template-columns: 1fr 1fr; }
+        .grid-3 { grid-template-columns: 1fr; }
+        .grid-2, .pos-grid { grid-template-columns: 1fr; }
+        .chain { grid-template-columns: 1fr; }
+        .arrow { transform: rotate(90deg); padding: 2px 0; }
+        .comp-row { grid-template-columns: 1fr; gap: 2px; }
+        .sec-note { display: none; }
+        .hbar-row { grid-template-columns: 96px 1fr 64px; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap header-in">
+        <p class="kicker">NOMI · FINANCE DAILY — 产业图谱 · 008</p>
+        <h1>智能建筑产业图谱</h1>
+        <p class="header-sub">从名词、产业链、成本结构到竞争格局，一页看清智能建筑的钱花在哪里、谁在赚钱，以及施耐德站在链上的哪个位置。</p>
+        <div class="header-meta">
+          <span class="chip">栏目 <b>产业图谱</b></span>
+          <span class="chip">期号 <b>第 008 期</b></span>
+          <span class="chip">日期 <b>2026-12-03</b></span>
+          <span class="chip">视角 <b>成本结构 × 产业链</b></span>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <!-- KPI strip -->
+      <div class="kpis">
+        <div class="kpi">
+          <div class="v num">164.7<small> 亿美元</small></div>
+          <div class="l">全球智能建筑市场 · 2026 年预计（2025 年 141.8 亿美元）</div>
+        </div>
+        <div class="kpi">
+          <div class="v num">6,754<small> 亿元</small></div>
+          <div class="l">中国智能建筑市场 · 2024 年（智研咨询）</div>
+        </div>
+        <div class="kpi">
+          <div class="v num">约 30<small>%</small></div>
+          <div class="l">建筑用能占全球终端能源消费（IEA），约占全球用电一半</div>
+        </div>
+        <div class="kpi">
+          <div class="v num">最高 30<small>%</small></div>
+          <div class="l">EcoStruxure Building Operation 节能幅度（施耐德官方）</div>
+        </div>
+      </div>
+
+      <!-- 一、名词解释 -->
+      <section>
+        <div class="sec-head"><span class="sec-no">01</span><h2>名词解释</h2><span class="sec-note">先把概念说清，再看链与钱</span></div>
+        <div class="card">
+          <p class="def"><b>智能建筑</b>：以建筑为平台，集成建筑设备、办公自动化与通信网络系统，通过传感器、控制器与软件平台实现暖通、照明、安防、配电等机电系统的统一监测与自动调节，向使用者提供安全、高效、舒适、节能的建筑环境。智能化的核心不是多装设备，而是<b>让设备按需运行</b>。</p>
+          <div class="grid-3">
+            <div class="term">
+              <h3>楼宇自控 BAS <span class="tag">大脑</span></h3>
+              <p>Building Automation System，建筑的“智慧大脑”：以 DDC 控制器 + 传感器 + 执行器为硬件底座，统一调度<span class="big num">暖通 / 照明 / 安防 / 配电</span>，是智能建筑区别于普通建筑的分水岭。</p>
+            </div>
+            <div class="term">
+              <h3>EcoStruxure Building <span class="tag">施耐德平台</span></h3>
+              <p>施耐德楼宇业务的开放式物联网平台：边缘控制 + 云端软件（Building Operation / Building Advisor），官方口径可实现<span class="big num">最高 30% 节能</span>，并可远程处理最高 80% 的楼宇问题。</p>
+            </div>
+            <div class="term">
+              <h3>超低能耗建筑 <span class="tag">政策标尺</span></h3>
+              <p>通过被动式设计大幅降低供暖、空调与照明需求，再以可再生能源补足的建筑形态。“十四五”规划目标：到 2025 年建设超低能耗、近零能耗建筑 <span class="big num">0.5 亿平方米</span>以上。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 二、产业链图 -->
+      <section>
+        <div class="sec-head"><span class="sec-no">02</span><h2>产业链图</h2><span class="sec-note">绿色节点 = 施耐德所在环节</span></div>
+        <div class="card">
+          <div class="chain">
+            <div class="stage">
+              <div class="stage-title">上游 · 设备与部件</div>
+              <div class="node se"><h4>配电设备 ★<span class="se-badge">施耐德位置</span></h4><p>施耐德 · ABB · 西门子 —— 中低压配电、开关柜、母线</p></div>
+              <div class="node"><h4>暖通设备</h4><p>开利 · 大金 · 约克（江森自控）· 格力 · 美的</p></div>
+              <div class="node"><h4>传感器与控制器</h4><p>西门子 · 霍尼韦尔 · 江森自控 · 施耐德 SmartX</p></div>
+              <div class="node"><h4>芯片与通信</h4><p>物联网芯片、BACnet / KNX 协议、5G 与边缘网关</p></div>
+            </div>
+            <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12h15m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="stage">
+              <div class="stage-title">中游 · 系统与集成</div>
+              <div class="node se"><h4>楼宇管理平台 ★<span class="se-badge">施耐德位置</span></h4><p>EcoStruxure Building Operation · 西门子 Desigo CC / Building X · 霍尼韦尔 Forge · 江森自控 OpenBlue / Metasys</p></div>
+              <div class="node se"><h4>能源管理 ★<span class="se-badge">施耐德位置</span></h4><p>EcoStruxure 能效管理：计量、分析、需求响应与碳管理</p></div>
+              <div class="node"><h4>系统集成与工程</h4><p>弱电总包、机电安装、系统集成商与 EcoXpert 伙伴</p></div>
+            </div>
+            <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12h15m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="stage">
+              <div class="stage-title">下游 · 需求与应用</div>
+              <div class="node">
+                <h4>需求结构（2024 · 中国）</h4>
+                <div class="share">
+                  <span>智能工业建筑</span><span class="bar" style="width:100%"></span><span class="sv num">42%</span>
+                  <span>智能住宅建筑</span><span class="bar g2" style="width:81%"></span><span class="sv num">34%</span>
+                  <span>智能公共建筑</span><span class="bar g3" style="width:55%"></span><span class="sv num">23%</span>
+                </div>
+                <p style="margin-top:8px">智研咨询 2024：工业 2,862.69 亿 / 住宅 2,327.52 亿 / 公共 1,563.76 亿元（占比四舍五入）</p>
+              </div>
+              <div class="node"><h4>商业办公与园区</h4><p>写字楼、商业综合体、产业园区、智慧园区运营</p></div>
+              <div class="node"><h4>公共与民生建筑</h4><p>医院、学校、酒店、交通枢纽、政府与数据中心园区</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 三、成本结构 -->
+      <section>
+        <div class="sec-head"><span class="sec-no">03</span><h2>成本结构</h2><span class="sec-note">钱的大头在哪里，决定了定价权在哪里</span></div>
+
+        <div class="grid-2">
+          <div class="card">
+            <p class="chart-title">图 A · 智慧化增量成本占总建造成本 <span class="src">WiredScore《Smart Investment》成本研究</span></p>
+            <p class="chart-sub">把一栋楼做“智能”，额外成本上限约 4.5%：基础机电改造 0–3.4%，智慧软件包 0–1.1%。</p>
+            <figure>
+              <svg viewBox="0 0 520 118" width="100%" role="img" aria-label="智慧增量成本：常规建安约 95.5%，智慧增量约 4.5%">
+                <rect x="0" y="18" width="497" height="44" rx="4" fill="#3d3f3d"/>
+                <rect x="497" y="18" width="23" height="44" rx="4" fill="#3dcd58"/>
+                <text x="14" y="46" font-size="14" font-weight="700" fill="#ffffff">常规建安 · 约 95.5%</text>
+                <text x="0" y="86" font-size="12" fill="var(--muted)">智慧增量上限约 4.5%：基础机电改造 0–3.4% + 智慧软件包 0–1.1%</text>
+                <text x="0" y="106" font-size="12" fill="var(--muted)">样本：20–50 万平方英尺建筑，造价 350–400 美元/平方英尺</text>
+              </svg>
+            </figure>
+            <div class="legend">
+              <span><i style="background:#3d3f3d"></i>常规建安成本</span>
+              <span><i style="background:#3dcd58"></i>智慧增量（上限约 4.5%）</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <p class="chart-title">图 B · 中国楼宇控制系统子市场拆分 <span class="src">博研咨询 2026（经行业媒体整理，二手）</span></p>
+            <p class="chart-sub">2025 年市场约 2,200 亿元：暖通控制是最大子市场，占 42%。</p>
+            <div class="hbar-row hl"><span class="name">暖通空调控制</span><span class="hbar-track"><span class="hbar-fill" style="width:100%;background:#3dcd58"></span></span><span class="val num">42%</span></div>
+            <div class="hbar-row hl"><span class="name">安防门禁</span><span class="hbar-track"><span class="hbar-fill" style="width:62%;background:#7fdc8f"></span></span><span class="val num">26%</span></div>
+            <div class="hbar-row"><span class="name">照明与能源</span><span class="hbar-track"><span class="hbar-fill" style="width:45%;background:var(--bar-grey)"></span></span><span class="val num">19%</span></div>
+            <div class="hbar-row"><span class="name">消防自动</span><span class="hbar-track"><span class="hbar-fill" style="width:20%;background:var(--bar-grey)"></span></span><span class="val num">8.5%</span></div>
+            <div class="hbar-row"><span class="name">其他</span><span class="hbar-track"><span class="hbar-fill" style="width:11%;background:var(--bar-grey)"></span></span><span class="val num">4.5%</span></div>
+            <div class="legend"><span><i style="background:#3dcd58"></i>暖通 + 安防 = 68%（硬件与集成的大头）</span></div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:14px">
+          <p class="chart-title">图 C · 商业建筑用能拆分（典型区间） <span class="src">美国 EIA 商用建筑能耗调查（CBECS）为基础的行业区间</span></p>
+          <p class="chart-sub">暖通是建筑用能的第一大头，占 40–50%；照明次之。区间按建筑类型浮动，不直接加总为 100%。</p>
+          <div class="grid-2">
+            <div>
+              <div class="hbar-row hl"><span class="name">暖通 HVAC</span><span class="hbar-track"><span class="hbar-fill range" style="width:100%;background:#3dcd58;--rw:20%"></span></span><span class="val num">40–50%</span></div>
+              <div class="hbar-row"><span class="name">照明</span><span class="hbar-track"><span class="hbar-fill range" style="width:50%;background:var(--bar-grey);--rw:32%"></span></span><span class="val num">15–25%</span></div>
+              <p class="chart-sub" style="margin-top:8px">条形实色至区间下限，斜纹延伸至区间上限。</p>
+            </div>
+            <div>
+              <div class="hbar-row"><span class="name">办公设备与插座</span><span class="hbar-track"><span class="hbar-fill range" style="width:30%;background:var(--bar-grey);--rw:33%"></span></span><span class="val num">10–15%</span></div>
+              <div class="hbar-row"><span class="name">其他（电梯、热水等）</span><span class="hbar-track"><span class="hbar-fill range" style="width:40%;background:var(--bar-grey);--rw:25%"></span></span><span class="val num">15–20%</span></div>
+              <p class="chart-sub" style="margin-top:8px">暖通占比高低决定了楼宇自控的节能杠杆落在何处。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="verdict">
+          <div class="vrow">
+            <div class="stat"><div class="v num">约 4.5% <em>上限</em></div><div class="l">智慧化增量占总建造成本（WiredScore）</div>
+            </div>
+            <div class="stat"><div class="v num">最高 30% <em>节能</em></div><div class="l">EcoStruxure Building Operation（施耐德官方）</div></div>
+            <div class="stat"><div class="v num">3.5 亿平方米</div><div class="l">“十四五”既有建筑节能改造目标面积</div></div>
+          </div>
+          <p class="punch">智能化只占造价零头，<span>省的是每年都在付的电费。</span></p>
+        </div>
+
+        <p class="meaning"><b>成本结构含义：</b>新建时多花不到 5% 的造价，就能把一栋楼变成可感知、可调节的资产；运行期暖通占能耗近半，楼宇自控的节能杠杆正好落在最大的那块成本上。存量改造已超过新建成为中国市场过半的需求，卖系统与服务的生意比卖新建配套更持久。</p>
+      </section>
+
+      <!-- 四、竞争格局 -->
+      <section>
+        <div class="sec-head"><span class="sec-no">04</span><h2>竞争格局</h2><span class="sec-note">主要玩家 · 一行定位 + 一个事实</span></div>
+        <div class="card" style="padding:8px 6px">
+          <div class="comp">
+            <div class="comp-row first">
+              <div class="co">施耐德电气<small>中游 · 配电 + 楼宇自控 + 能源管理</small></div>
+              <p><b>EcoStruxure Building（Building Operation / Building Advisor）+ 中低压配电 + 能效管理</b> 全栈覆盖；能源管理业务 2026 年上半年收入 €17,641m，调整后 EBITA margin 22.4%，高于集团 19.3%；Shelly 智能家居收购约 €1.2bn 待交割，补住宅端。</p>
+            </div>
+            <div class="comp-row">
+              <div class="co">Siemens 西门子<small>楼宇 + 电气化</small></div>
+              <p>Smart Infrastructure 2025 财年收入 <b>€23.0bn，margin 19.2%</b>；Desigo CC + Building X 云平台，楼宇业务收入增长 4%，电气化增长 17%。</p>
+            </div>
+            <div class="comp-row">
+              <div class="co">Johnson Controls 江森自控<small>暖通设备 + 自控</small></div>
+              <p>最接近纯楼宇科技的巨头：<b>2025 财年收入 $23.6bn，积压 $14.9bn 创纪录</b>；OpenBlue / Metasys + YORK 暖通设备捆绑；2025 年 7 月住宅暖通业务售予博世（交易价值 $8.1bn）。</p>
+            </div>
+            <div class="comp-row">
+              <div class="co">Honeywell 霍尼韦尔<small>自控 + 安防</small></div>
+              <p>楼宇自动化业务 2025 年收入 <b>$7.37bn，同比 +13%</b>；Forge 平台 + Tridium Niagara 开放框架，集成商生态最广。</p>
+            </div>
+            <div class="comp-row">
+              <div class="co">海尔智家<small>住宅智能 + 楼宇智控</small></div>
+              <p>中国住宅端最强的玩家：<b>三翼鸟智慧家庭 + 海尔楼宇科技</b>，从家庭场景切入楼宇与园区。</p>
+            </div>
+            <div class="comp-row">
+              <div class="co">ABB<small>配电 + 楼宇运营</small></div>
+              <p>中低压配电见长，<b>2025 年 11 月发布 Ability BuildingPro 楼宇运营平台</b>，以网络安全为卖点补软件短板。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 五、驱动与风险 -->
+      <section>
+        <div class="sec-head"><span class="sec-no">05</span><h2>驱动与风险</h2></div>
+        <div class="grid-2">
+          <div class="card dr">
+            <h3><span style="color:var(--green-ink)">▲</span> 三大驱动</h3>
+            <ul>
+              <li><b>能效投资放量。</b>全球建筑能效与电气化年投资 2025 年超过 3,700 亿美元，IEA 测算 2035 年需接近 1.2 万亿美元；建筑能效强度目标 2035 年较 2025 年改善至少 25%。</li>
+              <li><b>中国政策推存量改造。</b>“十四五”建筑节能规划：既有建筑节能改造 3.5 亿平方米以上，超低、近零能耗建筑 0.5 亿平方米以上，城镇新建建筑全面执行绿色建筑标准，城镇建筑可再生能源替代率 8%。</li>
+              <li><b>存量超过新建。</b>2024 年中国智能建筑存量更新市场 3,537.98 亿元（52%），新建市场 3,216 亿元；改造需求成为增长引擎，系统与服务收入更持续。</li>
+            </ul>
+          </div>
+          <div class="card dr risk">
+            <h3><span style="color:var(--risk)">●</span> 三大风险</h3>
+            <ul>
+              <li><b>新建放缓拖累总量。</b>智研咨询预计 2025 年中国智能建筑市场约 6,631 亿元，略低于 2024 年的 6,754 亿元，增长全靠存量改造对冲新建下滑。</li>
+              <li><b>协议碎片化。</b>BACnet、KNX 与各家私有协议并存，跨品牌互操作与集成成本高，平台锁定与更换成本是业主决策的真实顾虑。</li>
+              <li><b>回报依赖电价与利用率。</b>节能改造的投资回收期随电价、入住率与运维水平波动；楼宇系统联网面扩大，网络安全与数据隐私合规成本上升。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 六、施耐德位置 -->
+      <section>
+        <div class="sec-head"><span class="sec-no">06</span><h2>施耐德位置</h2><span class="sec-note">收尾结论</span></div>
+        <div class="position">
+          <div class="pos-grid">
+            <div class="pos-item">
+              <h3>位置</h3>
+              <p>中游核心——配电 + 楼宇自控 + 能源管理软件全栈，EcoStruxure Building 从传感器、控制器到云端平台一手包办。这是施耐德能源管理业务的主场，不是边缘业务。</p>
+            </div>
+            <div class="pos-item">
+              <h3>赚哪部分钱</h3>
+              <p>楼宇控制子市场中暖通控制 42% 与照明能源 19% 的背后，是配电硬件、自控硬件、软件订阅与运维服务的钱。能源管理业务 2026 年上半年调整后 EBITA margin 22.4%，高于集团 19.3%，软件与服务占比提升是利润率的来源。</p>
+            </div>
+            <div class="pos-item">
+              <h3>传导链条</h3>
+              <p>新建与存量改造订单决定配电与自控出货节奏；电价、双碳政策与绿色建筑标准决定节能改造的付费意愿；铜价是配电设备与线缆的成本变量；Shelly 收购把触角伸进住宅智能，与楼宇业务形成场景互补。</p>
+            </div>
+            <div class="pos-item">
+              <h3>数字锚点</h3>
+              <div class="anchors">
+                <span class="anchor"><b class="num">€17,641m · 22.4%</b><br />H1 2026 能源管理收入与 margin</span>
+                <span class="anchor"><b class="num">€11,460m · +16.9%</b><br />Q3 2026 集团收入与有机增长</span>
+                <span class="anchor"><b class="num">+12–14% / +18–21%</b><br />FY26 指引（两度上调）：收入 / 调整后 EBITA</span>
+                <span class="anchor"><b class="num">25,362</b> 百万欧元 <b class="num">+18%</b><br />2025 年底订单积压</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap footer-in">
+        <h2>数据来源</h2>
+        <ol>
+          <li><b>智研咨询</b>《2027–2033 年中国智能建筑行业市场全景评估及产业趋势研判报告》（经公开摘要）：2024 年中国智能建筑市场 6,753.97 亿元（智能住宅 2,327.52 亿、智能公共建筑 1,563.76 亿、智能工业建筑 2,862.69 亿）；存量更新 3,537.98 亿、新建 3,216 亿；预计 2025 年约 6,630.67 亿元（存量更新约 3,619.59 亿、新建约 3,011.09 亿）。</li>
+          <li><b>Grand View Research</b>《Smart Building Market Size And Share Report, 2026–2033》：全球智能建筑市场 2025 年 1,418 亿美元，2026 年预计 1,647 亿美元，2033 年预计 5,540 亿美元，CAGR 18.9%。Mordor Intelligence 口径接近（2025 年 1,394.3 亿美元、2026 年 1,630.7 亿美元），互相印证。</li>
+          <li><b>IEA</b>《Special Report on Buildings Efficiency》（2026-11-05）及《Energy Efficiency 2025》：建筑用能约占全球终端能源消费 30%、约占全球用电一半、直接 CO₂ 排放 2.8 Gt；建筑能效强度目标 2035 年较 2025 年改善至少 25%；建筑能效与电气化年投资 2025 年超过 3,700 亿美元，2035 年需接近 1.2 万亿美元。</li>
+          <li><b>中国建筑节能协会</b>《中国建筑能耗与碳排放研究报告》（2022 年版，经公开引用）：2020 年全国建筑全过程能耗占全国能源消费总量 45.5%，其中建筑运行阶段占 21.3%；《2023 年中国建筑能耗与碳排放研究报告》（经公开引用）：公共建筑约占建筑面积 21%，却消耗建筑运行能源的 42%。</li>
+          <li><b>住房和城乡建设部</b>《“十四五”建筑节能与绿色建筑发展规划》（2022-03）：到 2025 年完成既有建筑节能改造面积 3.5 亿平方米以上，建设超低能耗、近零能耗建筑 0.5 亿平方米以上，城镇新建建筑全面执行绿色建筑标准，城镇建筑可再生能源替代率 8%，建筑能耗中电力消费比例超过 55%。</li>
+          <li><b>WiredScore</b>《Smart Investment》成本研究（2022）：智慧建筑基础机电改造 0–3.4%、智慧软件包 0–1.1%（占总建造成本）；样本为 20–50 万平方英尺、造价 350–400 美元/平方英尺的建筑。</li>
+          <li><b>博研咨询</b>《2026 年中国楼宇控制系统行业深度解析》（经行业媒体整理，二手来源）：2025 年中国楼宇控制系统市场约 2,200 亿元，暖通空调 924 亿元（42%）、安防门禁 572 亿元（26%）、照明能源 418 亿元（19%）、消防自动 186 亿元（8.5%）；“其他 4.5%”为按总额倒推的余项。</li>
+          <li><b>美国 EIA</b> 商用建筑能耗调查（CBECS）为基础的行业区间（经行业分析整理）：商业建筑用能中暖通约 40–50%、照明约 15–25%、办公设备与插座约 10–15%、其他约 15–20%，区间按建筑类型浮动。</li>
+          <li><b>Market Research Future</b>《Building Automation System Market》（2025）：全球楼宇自控系统市场 2025 年 885.4 亿美元、2026 年 974.4 亿美元、2035 年预计 2,307.2 亿美元，CAGR 10.05%；头部厂商份额为估计区间。</li>
+          <li><b>Schneider Electric 官方</b>（se.com）：EcoStruxure Building Operation 产品页——最高 30% 节能；Q3 2026 收入 11,460 百万欧元（+16.9% 有机增长，2026-10-16）；H1 2026 收入 21,226 百万欧元、调整后 EBITA margin 19.3%（能源管理 17,641 百万欧元、margin 22.4%）；FY2025 收入 40,152 百万欧元、margin 18.7%；2025 年底积压 25,362 百万欧元（+18%）；FY26 指引收入 +12–14%、调整后 EBITA +18–21%；Shelly 收购约 €1.2bn（€70/股，2026-09-24 协议，预计 2027 年 Q1 交割）。Building Advisor 远程处理最高 80% 楼宇问题为 EcoStruxure Building 发布时的官方表述（经媒体报道，二手）。</li>
+          <li><b>Siemens</b> 2025 财年业绩（经年报与行业媒体）：Smart Infrastructure 收入 €23.0bn（可比 +9%）、margin 19.2%，楼宇业务收入增长 4%、电气化增长 17%。</li>
+          <li><b>Johnson Controls</b> 2025 财年业绩（10-K，截至 2025-09-30）：净销售额 $23,596m（+3%，有机 +6%），积压 $14.9bn 创纪录；2025 年 7 月完成住宅与轻商暖通业务售予博世，交易价值 $8.1bn。</li>
+          <li><b>Honeywell</b> 2025 年业绩：楼宇自动化业务收入 $7,367m（+13%，有机 +8%）。</li>
+          <li><b>ABB</b> Ability BuildingPro 楼宇运营平台 2025 年 11 月发布（经行业媒体）。</li>
+        </ol>
+        <p class="foot-note">产业图谱 · 第 008 期 · 2026-12-03。数字均为已发布来源的原文口径，预测值标注为预计；二手来源已在正文与来源中标注。</p>
+      </div>
+    </footer>
+  </body>
+</html>

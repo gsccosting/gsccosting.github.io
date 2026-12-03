@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>AI 短剧产业图谱 · 产业图谱 010</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Archivo:wght@600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --green: #3dcd58;
+        --green-deep: #0f7a2c;
+        --green-ink: #0b6b27;
+        --green-soft: #e7f9ec;
+        --bg: #f2f3f1;
+        --card: #ffffff;
+        --ink: #1c1f1c;
+        --muted: #5c665e;
+        --faint: #8a938b;
+        --line: #dde2dc;
+        --dark: #171a17;
+        --dark-2: #22261f;
+        --bar-grey: #9aa39b;
+        --bar-mid: #c9cfc8;
+        --risk: #c2410c;
+        --risk-soft: #fdf1e7;
+        --shadow: 0 1px 2px rgba(20, 30, 20, .05), 0 4px 14px rgba(20, 30, 20, .05);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --green-ink: #4fe073;
+          --green-soft: #14301c;
+          --bg: #101210;
+          --card: #1a1d1a;
+          --ink: #ecefec;
+          --muted: #a7b0a7;
+          --faint: #7d877d;
+          --line: #2c322c;
+          --bar-grey: #6d766d;
+          --bar-mid: #454c45;
+          --risk: #fb923c;
+          --risk-soft: #33200f;
+          --shadow: 0 1px 2px rgba(0,0,0,.4), 0 4px 14px rgba(0,0,0,.3);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+        font-size: 15px;
+        line-height: 1.65;
+      }
+      .num { font-family: "Archivo", "Noto Sans SC", sans-serif; font-variant-numeric: tabular-nums; letter-spacing: .01em; }
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- Header ---------- */
+      header {
+        background: var(--dark);
+        color: #f2f4f2;
+        border-bottom: 4px solid var(--green);
+      }
+      .header-in { padding: 30px 0 26px; }
+      .kicker {
+        font-family: "Archivo", sans-serif;
+        font-size: 12px; font-weight: 700;
+        letter-spacing: .28em;
+        color: var(--green);
+        margin: 0 0 12px;
+      }
+      h1 { font-size: clamp(28px, 5vw, 42px); font-weight: 900; line-height: 1.2; margin: 0 0 10px; letter-spacing: .01em; }
+      .header-sub { margin: 0; color: #b9c2b9; font-size: 14px; max-width: 720px; }
+      .header-meta { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+      .chip {
+        font-size: 12px; color: #d7ddd7;
+        border: 1px solid #3a403a; border-radius: 999px;
+        padding: 4px 12px; white-space: nowrap;
+      }
+      .chip b { color: var(--green); font-weight: 700; }
+
+      /* ---------- KPI strip ---------- */
+      .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 22px 0 6px; }
+      .kpi {
+        background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--green);
+        border-radius: 6px; padding: 16px 18px 14px; box-shadow: var(--shadow);
+      }
+      .kpi .v { font-size: clamp(24px, 3vw, 32px); font-weight: 800; line-height: 1.15; }
+      .kpi .v small { font-size: 14px; font-weight: 700; color: var(--muted); }
+      .kpi .v .up { color: var(--green-ink); font-size: 16px; font-weight: 800; }
+      .kpi .l { margin-top: 6px; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+
+      /* ---------- Sections ---------- */
+      section { margin: 34px 0 0; }
+      .sec-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px; }
+      .sec-no {
+        font-family: "Archivo", sans-serif; font-weight: 800; font-size: 13px;
+        background: var(--green); color: #0c2412;
+        padding: 3px 9px; border-radius: 4px; letter-spacing: .08em;
+      }
+      h2 { font-size: 21px; font-weight: 900; margin: 0; }
+      .sec-note { font-size: 12.5px; color: var(--faint); margin-left: auto; text-align: right; }
+      .card {
+        background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+        box-shadow: var(--shadow); padding: 20px 22px;
+      }
+      .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+      .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+      .def { font-size: 16px; line-height: 1.8; margin: 0 0 16px; }
+      .def b { color: var(--green-ink); }
+      .term h3 { margin: 0 0 6px; font-size: 15px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+      .term h3 .tag { font-family: "Archivo", sans-serif; font-size: 11px; font-weight: 700; color: var(--green-ink); background: var(--green-soft); border-radius: 4px; padding: 2px 7px; letter-spacing: .06em; }
+      .term p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.7; }
+      .term .big { font-size: 22px; font-weight: 800; color: var(--ink); }
+
+      /* ---------- Chain diagram ---------- */
+      .chain { display: grid; grid-template-columns: 1.25fr 34px 1fr 34px 1fr; align-items: stretch; }
+      .stage { display: flex; flex-direction: column; gap: 10px; }
+      .stage-title {
+        font-weight: 900; font-size: 14px; letter-spacing: .12em;
+        display: flex; align-items: center; gap: 8px; margin-bottom: 2px;
+      }
+      .stage-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+      .node {
+        border: 1px solid var(--line); border-radius: 6px; padding: 10px 13px;
+        background: var(--card); flex: 1;
+      }
+      .node h4 { margin: 0 0 3px; font-size: 14px; font-weight: 800; }
+      .node p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+      .node.se { border-color: var(--green); background: var(--green-soft); border-width: 1.5px; }
+      .node.se h4 { color: var(--green-ink); }
+      .se-badge {
+        display: inline-block; font-size: 11px; font-weight: 700; color: #0c2412;
+        background: var(--green); border-radius: 4px; padding: 1px 7px; margin-left: 6px; vertical-align: 2px;
+      }
+      .arrow { display: flex; align-items: center; justify-content: center; color: var(--green); }
+      .arrow svg { width: 26px; height: 26px; }
+      .share { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 10px; align-items: center; margin-top: 6px; font-size: 12.5px; }
+      .share .bar { height: 8px; border-radius: 4px; background: var(--green); min-width: 4px; }
+      .share .bar.g2 { background: #57a773; } .share .bar.g3 { background: #8fb996; } .share .bar.g4 { background: #c3d6c6; }
+      .share .sv { font-weight: 800; }
+
+      /* ---------- Charts ---------- */
+      .chart-title { font-size: 14px; font-weight: 800; margin: 0 0 4px; }
+      .chart-title .src { font-weight: 500; font-size: 12px; color: var(--faint); }
+      .chart-sub { font-size: 12.5px; color: var(--muted); margin: 0 0 12px; }
+      figure { margin: 0; }
+      svg text { font-family: "Noto Sans SC", "PingFang SC", sans-serif; }
+      .hbar-row { display: grid; grid-template-columns: 118px 1fr 74px; gap: 10px; align-items: center; padding: 5px 0; font-size: 13px; }
+      .hbar-row .name { font-weight: 500; }
+      .hbar-track { height: 20px; background: var(--bg); border-radius: 4px; position: relative; overflow: hidden; }
+      .hbar-fill { position: absolute; inset: 0 auto 0 0; border-radius: 4px; }
+      .hbar-fill.range::after {
+        content: ""; position: absolute; top: 0; bottom: 0; right: 0;
+        width: var(--rw, 10%); background: repeating-linear-gradient(45deg, rgba(255,255,255,.45) 0 5px, transparent 5px 10px);
+      }
+      .hbar-row .val { font-weight: 800; text-align: right; }
+      .hbar-row.hl .name { color: var(--green-ink); font-weight: 800; }
+      .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted); margin-top: 10px; }
+      .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+
+      .verdict {
+        margin-top: 14px; background: var(--dark); color: #eef2ee; border-radius: 8px;
+        padding: 22px 24px; border-left: 5px solid var(--green);
+      }
+      .verdict .vrow { display: flex; flex-wrap: wrap; gap: 18px 44px; margin-bottom: 14px; }
+      .verdict .stat .v { font-size: 26px; font-weight: 800; color: #fff; }
+      .verdict .stat .v em { font-style: normal; color: var(--green); font-size: 15px; font-weight: 700; }
+      .verdict .stat .l { font-size: 12.5px; color: #aeb8ae; }
+      .verdict .punch { font-size: clamp(19px, 3vw, 25px); font-weight: 900; margin: 0; line-height: 1.45; }
+      .verdict .punch span { color: var(--green); }
+      .meaning { margin-top: 14px; font-size: 14px; line-height: 1.8; background: var(--green-soft); border-radius: 8px; padding: 16px 20px; }
+      .meaning b { color: var(--green-ink); }
+
+      /* ---------- Competition ---------- */
+      .comp { display: flex; flex-direction: column; }
+      .comp-row {
+        display: grid; grid-template-columns: 150px 1fr; gap: 6px 18px;
+        padding: 13px 16px; border-bottom: 1px solid var(--line); align-items: baseline;
+      }
+      .comp-row:last-child { border-bottom: none; }
+      .comp-row .co { font-weight: 900; font-size: 15.5px; }
+      .comp-row .co small { display: block; font-weight: 500; font-size: 12px; color: var(--muted); margin-top: 2px; }
+      .comp-row p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.65; }
+      .comp-row p b { color: var(--ink); font-weight: 700; }
+      .comp-row.first { background: var(--green-soft); border-radius: 6px; border-bottom-color: transparent; }
+      .comp-row.first .co { color: var(--green-ink); }
+
+      /* ---------- Drivers & risks ---------- */
+      .dr h3 { margin: 0 0 10px; font-size: 15px; font-weight: 900; display: flex; align-items: center; gap: 8px; }
+      .dr ul { list-style: none; margin: 0; padding: 0; }
+      .dr li { padding: 10px 0 10px 22px; position: relative; font-size: 13.5px; line-height: 1.7; color: var(--muted); border-top: 1px dashed var(--line); }
+      .dr li:first-of-type { border-top: none; padding-top: 2px; }
+      .dr li b { color: var(--ink); }
+      .dr li::before { content: ""; position: absolute; left: 2px; top: 17px; width: 8px; height: 8px; border-radius: 2px; background: var(--green); }
+      .dr li:first-of-type::before { top: 9px; }
+      .dr.risk li::before { background: var(--risk); border-radius: 50%; }
+      .dr.risk { background: var(--card); }
+      .src-inline { color: var(--faint); font-size: 12px; }
+
+      /* ---------- Schneider position ---------- */
+      .position { border: 1.5px solid var(--green); border-radius: 8px; background: var(--card); box-shadow: var(--shadow); padding: 22px 24px; }
+      .pos-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; }
+      .pos-item h3 { margin: 0 0 5px; font-size: 13px; font-weight: 900; color: var(--green-ink); letter-spacing: .06em; }
+      .pos-item p { margin: 0; font-size: 14px; line-height: 1.75; }
+      .pos-item .anchors { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+      .anchor { background: var(--green-soft); border-radius: 6px; padding: 8px 12px; font-size: 12.5px; line-height: 1.5; }
+      .anchor b { font-size: 15px; }
+
+      /* ---------- Footer ---------- */
+      footer { margin-top: 44px; background: var(--dark); color: #c6cec6; }
+      .footer-in { padding: 28px 0 34px; }
+      footer h2 { color: #fff; font-size: 15px; margin-bottom: 12px; }
+      footer ol { margin: 0; padding-left: 20px; font-size: 12px; line-height: 1.75; color: #9aa79a; }
+      footer ol li { margin-bottom: 7px; }
+      footer ol b { color: #d5dcd5; font-weight: 700; }
+      .foot-note { margin-top: 18px; padding-top: 14px; border-top: 1px solid #333833; font-size: 12px; color: #7e8a7e; }
+
+      /* ---------- Responsive ---------- */
+      @media (max-width: 900px) {
+        .kpis { grid-template-columns: 1fr 1fr; }
+        .grid-3 { grid-template-columns: 1fr; }
+        .grid-2, .pos-grid { grid-template-columns: 1fr; }
+        .chain { grid-template-columns: 1fr; }
+        .arrow { transform: rotate(90deg); padding: 2px 0; }
+        .comp-row { grid-template-columns: 1fr; gap: 2px; }
+        .sec-note { display: none; }
+        .hbar-row { grid-template-columns: 96px 1fr 64px; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap header-in">
+        <p class="kicker">NOMI · FINANCE DAILY — 产业图谱 · 010</p>
+        <h1>AI 短剧产业图谱</h1>
+        <p class="header-sub">从名词、产业链、成本结构到竞争格局，一页看清 AI 短剧的钱花在哪里、谁在赚钱，以及施耐德为什么不在这条链上——和能从中学到什么。</p>
+        <div class="header-meta">
+          <span class="chip">栏目 <b>产业图谱</b></span>
+          <span class="chip">期号 <b>第 010 期</b></span>
+          <span class="chip">日期 <b>2026-12-03</b></span>
+          <span class="chip">视角 <b>成本结构 × 产业链</b></span>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <!-- KPI strip -->
+      <div class="kpis">
+        <div class="kpi">
+          <div class="v num">36<small> 亿美元</small></div>
+          <div class="l">中国以外微短剧市场 · 2026 年预计（MPA，8 月）</div>
+        </div>
+        <div class="kpi">
+          <div class="v num">200<small> 亿美元</small> <span class="up">+24%</span></div>
+          <div class="l">全球微短剧收入 · 2026 年预计（MPA，11 月）</div>
+        </div>
+        <div class="kpi">
+          <div class="v num">61.39<small>%</small></div>
+          <div class="l">AI 剧占出海存量短剧比重 · 2026 年 9 月底（5 月仅 15.57%）</div>
+        </div>
+        <div class="kpi">
+          <div class="v num">5,000<small> 元</small></div>
+          <div class="l">120 分钟 AI 短剧制作成本，原为 30–50 万元（KinoAuto）</div>
+        </div>
+      </div>
+
+      <!-- 一、名词解释 -->
+      <section>
+        <div class="sec-head"><span class="sec-no">01</span><h2>名词解释</h2><span class="sec-note">先把概念说清，再看链与钱</span></div>
+        <div class="card">
+          <p class="def"><b>AI 短剧</b>：用生成式 AI（视频大模型 + 自动化制作管线）批量生产的竖屏微短剧，主攻海外付费市场。单集 1–2 分钟，全剧 80–120 分钟，霸总、穿越、复仇等强情绪题材为主。与真人短剧的区别在三处——<b>成本、产能、回本逻辑</b>：制作成本被压到原来的零头，产能按天计，但回本的门槛反而抬高了。</p>
+          <div class="grid-3">
+            <div class="term">
+              <h3>微短剧 <span class="tag">VERTICAL DRAMA</span></h3>
+              <p>竖屏、单集 1–2 分钟、每集一个钩子的连续剧。海外市场称 micro drama / vertical drama，<span class="big num">2026 年 Q1 全球下载超 8.5 亿次</span>（Sensor Tower）。</p>
+            </div>
+            <div class="term">
+              <h3>IAP 与 IAA <span class="tag">两种变现</span></h3>
+              <p><b>IAP</b> 是应用内购付费解锁；<b>IAA</b> 是免费看剧、平台卖广告。海外头部应用以 IAP 为主，红果等国内平台以 IAA 为主。</p>
+            </div>
+            <div class="term">
+              <h3>买量投流 <span class="tag">USER ACQUISITION</span></h3>
+              <p>在 TikTok、Meta、Google 投广告买用户。2026 年上半年海外投放素材 <span class="big num">1,961 万组（+324%）</span>，是本链最大的成本科目。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 二、产业链图 -->
+      <section>
+        <div class="sec-head"><span class="sec-no">02</span><h2>产业链图</h2><span class="sec-note">本链无施耐德环节——位置判断见第 06 节</span></div>
+        <div class="card">
+          <div class="chain">
+            <div class="stage">
+              <div class="stage-title">上游 · 内容与模型</div>
+              <div class="node"><h4>网文 IP 与剧本</h4><p>阅文 · 番茄小说 · 中文在线；霸总、穿越、复仇等模板化题材</p></div>
+              <div class="node"><h4>AI 视频大模型</h4><p>Seedance · Kling 可灵 · MiniMax · Vidu · Wan 通义万相</p></div>
+              <div class="node"><h4>AI 制作工具</h4><p>炫佳 KinoAuto 等批量生产平台；单个团队单日可产出上百部</p></div>
+            </div>
+            <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12h15m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="stage">
+              <div class="stage-title">中游 · 制作与本地化</div>
+              <div class="node"><h4>制作与承制</h4><p>制作公司 / 工作室；商单承制、自制分账、平台投资三种模式</p></div>
+              <div class="node"><h4>本地化</h4><p>翻译、配音、文化改编；原生剧占比 2026 年上半年从 27% 升至 46%</p></div>
+              <div class="node"><h4>合规与备案</h4><p>各国内容审核、AI 生成内容标注；国内《微短剧发展管理办法》2026-09-01 施行</p></div>
+            </div>
+            <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12h15m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="stage">
+              <div class="stage-title">下游 · 平台与渠道</div>
+              <div class="node">
+                <h4>短剧平台（中国以外市场份额，2026）</h4>
+                <div class="share">
+                  <span>ReelShort</span><span class="bar" style="width:100%"></span><span class="sv num">29%</span>
+                  <span>DramaBox</span><span class="bar g2" style="width:72%"></span><span class="sv num">21%</span>
+                  <span>DramaWave</span><span class="bar g3" style="width:45%"></span><span class="sv num">13%</span>
+                  <span>NetShort</span><span class="bar g4" style="width:34%"></span><span class="sv num">10%</span>
+                  <span>GoodShort</span><span class="bar g4" style="width:21%"></span><span class="sv num">6%</span>
+                </div>
+                <p style="margin-top:8px">Media Partners Asia，2026-08；五家合计近八成</p>
+              </div>
+              <div class="node"><h4>分发渠道</h4><p>应用商店 + TikTok / Meta / Google 广告系统；渠道方合计占流水 35–45%</p></div>
+              <div class="node"><h4>变现</h4><p>用户付费 IAP + 广告 IAA；TikTok 2026 年上半年短剧分账约 8,200 万美元</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 三、成本结构 -->
+      <section>
+        <div class="sec-head"><span class="sec-no">03</span><h2>成本结构</h2><span class="sec-note">钱的大头在哪里，决定了定价权在哪里</span></div>
+
+        <div class="grid-2">
+          <div class="card">
+            <p class="chart-title">图 A · 100 元流水分去向 <span class="src">行业测算，经网易文章引用</span></p>
+            <p class="chart-sub">渠道方先拿走最大一块，制作方只剩一成左右；其余约 40–55% 归平台、发行与投流方（由两组区间推算）。</p>
+            <div class="hbar-row hl"><span class="name">渠道方</span><span class="hbar-track"><span class="hbar-fill range" style="width:100%;background:#3dcd58;--rw:22%"></span></span><span class="val num">35–45 元</span></div>
+            <div class="hbar-row"><span class="name">平台与发行</span><span class="hbar-track"><span class="hbar-fill range" style="width:100%;background:var(--bar-grey);--rw:27%"></span></span><span class="val num">约 40–55 元</span></div>
+            <div class="hbar-row"><span class="name">制作方</span><span class="hbar-track"><span class="hbar-fill range" style="width:31%;background:#3d3f3d;--rw:17%"></span></span><span class="val num">10–15 元</span></div>
+            <p class="chart-sub" style="margin-top:8px">渠道方 = 应用商店分成 + TikTok / Meta / Google 广告系统。条形按区间中点绘制，斜纹为区间上沿；平台与发行一行由 100 减去另两项推算，非直接统计。</p>
+            <div class="legend"><span><i style="background:#3dcd58"></i>渠道方拿走最大一块</span><span><i style="background:#3d3f3d"></i>制作方只剩一成左右</span></div>
+          </div>
+
+          <div class="card">
+            <p class="chart-title">图 B · 制作成本崩塌，买量成为第一成本 <span class="src">央视新闻 / 科创板日报 / DataEye</span></p>
+            <p class="chart-sub">120 分钟一部的制作成本从 30–50 万元压到 5,000 元；与此同时，买量投流占出海总成本约一半。</p>
+            <div class="hbar-row"><span class="name">传统制作 · 120 分钟</span><span class="hbar-track"><span class="hbar-fill range" style="width:100%;background:var(--bar-grey);--rw:40%"></span></span><span class="val num">30–50 万元</span></div>
+            <div class="hbar-row hl"><span class="name">AI 制作 · 120 分钟</span><span class="hbar-track"><span class="hbar-fill" style="width:2%;background:#3dcd58"></span></span><span class="val num">5,000 元</span></div>
+            <div class="hbar-row"><span class="name">每分钟报价</span><span class="hbar-track"><span class="hbar-fill range" style="width:100%;background:var(--bar-grey);--rw:80%"></span></span><span class="val num">5,000 元 → 几百元</span></div>
+            <div class="hbar-row hl"><span class="name">买量投流 · 占总成本</span><span class="hbar-track"><span class="hbar-fill" style="width:50%;background:#3dcd58"></span></span><span class="val num">约 50%</span></div>
+            <p class="chart-sub" style="margin-top:8px">北美单用户获取成本约 5.28 美元；部分平台投流支出已占营收七成以上。定制类短剧每分钟仍维持 1–2 万元。</p>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:14px">
+          <p class="chart-title">图 C · 回本账：万播收益与回本率 <span class="src">DataEye / 红果平台规则，经网易文章与 36 氪引用</span></p>
+          <p class="chart-sub">以 5,000 万播放量为盈亏基准，2026 年上半年能回本的 AI 剧不足 1.3%，约每 77 部仅 1 部；行业统计约 5% 的制作方盈利，近七成剧集处于微利及以下区间。</p>
+          <div class="grid-2">
+            <div>
+              <div class="hbar-row"><span class="name">万播收益 · 高峰期</span><span class="hbar-track"><span class="hbar-fill" style="width:100%;background:var(--bar-grey)"></span></span><span class="val num">约 100 元</span></div>
+              <div class="hbar-row hl"><span class="name">万播收益 · 2026 年</span><span class="hbar-track"><span class="hbar-fill range" style="width:10%;background:#3dcd58;--rw:50%"></span></span><span class="val num">5–10 元</span></div>
+              <p class="chart-sub" style="margin-top:8px">红果对纯 AI 剧自 2025 年 9 月起取消保底、改为纯分成；万播结算从高峰期约 100 元跌到 5–10 元，跌幅约九成。</p>
+            </div>
+            <div>
+              <div class="hbar-row"><span class="name">能回本的 AI 剧</span><span class="hbar-track"><span class="hbar-fill" style="width:3%;background:#3dcd58"></span></span><span class="val num">不足 1.3%</span></div>
+              <div class="hbar-row"><span class="name">未回本的 AI 剧</span><span class="hbar-track"><span class="hbar-fill" style="width:100%;background:#3d3f3d"></span></span><span class="val num">98.7% 以上</span></div>
+              <p class="chart-sub" style="margin-top:8px">供给侧：出海短剧累计约 29 万部，较 2025 年底增长近三倍；AI 剧占比从 5 月 15.57% 升至 9 月底 61.39%。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="verdict">
+          <div class="vrow">
+            <div class="stat"><div class="v num">约 50% <em>买量占总成本</em></div><div class="l">北美 CAC 约 5.28 美元 / 用户</div></div>
+            <div class="stat"><div class="v num">+324% <em>投放素材量</em></div><div class="l">同期内购收入仅增约 10%（DataEye，2026 H1）</div></div>
+            <div class="stat"><div class="v num">5–10% <em>制作方净利率</em></div><div class="l">平台方净利率超过 30%（前瞻产业研究院）</div></div>
+          </div>
+          <p class="punch">制作成本降了九成，钱却没留在制作环节；<span>成本中心从片场移到了流量入口。</span></p>
+        </div>
+
+        <p class="meaning"><b>成本结构含义：</b>AI 把制作从成本中心变成了可忽略项，稀缺性随之转移——内容不再稀缺，流量入口稀缺。三种商业模式（商单承制拿固定费用、自制分账赌流水、平台投资制作方固定分 25%）的出资方不同，制作环节的收益上限却受同一逻辑约束：渠道与平台按流水先分，制作方按剩下的分。</p>
+      </section>
+
+      <!-- 四、竞争格局 -->
+      <section>
+        <div class="sec-head"><span class="sec-no">04</span><h2>竞争格局</h2><span class="sec-note">平台端主要玩家 · 一行定位 + 一个事实</span></div>
+        <div class="card" style="padding:8px 6px">
+          <div class="comp">
+            <div class="comp-row first">
+              <div class="co">ReelShort<small>枫叶互动 · Crazy Maple</small></div>
+              <p><b>出海付费短剧开创者，市场份额约 29%</b>；收入从 2023 年 0.97 亿美元涨到 2025 年 7.85 亿美元，2026 年预计 10.5 亿美元，首次实现净利润约 4,000 万美元（MPA）。</p>
+            </div>
+            <div class="comp-row">
+              <div class="co">DramaBox<small>点众科技 · Dianzhong</small></div>
+              <p>市场份额约 <b>21%</b>，与 ReelShort 争夺付费榜首；<b>2026 年 10 月 31 日宣布与 GoodShort 合并</b>，头部平台首次合并，目的之一是停止双方竞价抢广告位。</p>
+            </div>
+            <div class="comp-row">
+              <div class="co">DramaWave<small>昆仑万维</small></div>
+              <p>市场份额约 <b>13%</b>；自研 SkyReels 模型连接付费平台 DramaWave 与免费平台 FreeReels，模型到分发一体化。</p>
+            </div>
+            <div class="comp-row">
+              <div class="co">NetShort<small>麦芽传媒</small></div>
+              <p>市场份额约 <b>10%</b>；头部五家之外，约 300 个更小的应用分食剩余份额。</p>
+            </div>
+            <div class="comp-row">
+              <div class="co">GoodShort<small>新阅时代</small></div>
+              <p>市场份额约 <b>6%</b>；母公司已并入 DramaBox 上层实体，Webtoon 由此成为 DramaBox 股东。</p>
+            </div>
+            <div class="comp-row">
+              <div class="co">TikTok / PineDrama<small>字节跳动</small></div>
+              <p>既是最大投流渠道，又是平台方：<b>2026 年上半年短剧分账约 8,200 万美元，6 月单月 2,200 万美元</b>；独立应用 PineDrama 上线约 9 个月下载破 1 亿。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 五、驱动与风险 -->
+      <section>
+        <div class="sec-head"><span class="sec-no">05</span><h2>驱动与风险</h2></div>
+        <div class="grid-2">
+          <div class="card dr">
+            <h3><span style="color:var(--green-ink)">▲</span> 三大驱动</h3>
+            <ul>
+              <li><b>AI 模型升级。</b>2025 年底到 2026 年 8 月，主流视频模型单段生成时长从 15 秒提到 30 秒，部分原生画质达 4K，多主体一致性与长时长生成同步改善 <span class="src-inline">（东方财富 / 中泰证券）</span>。</li>
+              <li><b>出海需求仍在扩张。</b>中国以外市场 2026 年约 36 亿美元，2031 年预计 95 亿美元（MPA）；美国是最大市场，2026 年约 15 亿美元；国内 AI 剧、漫剧市场 2026 年上半年已超 220 亿元 <span class="src-inline">（DataEye，经媒体转述）</span>。</li>
+              <li><b>平台生态迁移。</b>TikTok 从投流渠道变为分账平台，2026 年上半年短剧分账约 8,200 万美元，6 月单月 2,200 万美元；独立应用时代让位于平台生态。</li>
+            </ul>
+          </div>
+          <div class="card dr risk">
+            <h3><span style="color:var(--risk)">●</span> 三大风险</h3>
+            <ul>
+              <li><b>供给过剩与同质化。</b>投放素材量 +324%，下载量仅 +79%，素材增速约下载增速四倍；出海短剧累计约 29 万部，AI 剧占比已过六成，内容同质化压低单部回报。</li>
+              <li><b>投流成本高企。</b>买量占总成本约一半，北美 CAC 约 5.28 美元；部分平台投流支出已占营收七成以上，投流边际效率下降。</li>
+              <li><b>合规与分账规则收紧。</b>国内《微短剧发展管理办法》2026-09-01 施行，全部备案、AI 生成内容强制标注；红果取消纯 AI 剧保底，万播收益跌至 5–10 元，平台规则一变，制作方收入随之变。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 六、施耐德位置 -->
+      <section>
+        <div class="sec-head"><span class="sec-no">06</span><h2>施耐德位置</h2><span class="sec-note">收尾结论</span></div>
+        <div class="position">
+          <div class="pos-grid">
+            <div class="pos-item">
+              <h3>位置</h3>
+              <p><b>施耐德不在此链。</b>产业链上没有施耐德的环节：无内容、无平台、无广告渠道、无应用商店。AI 短剧是本系列中唯一一家施耐德没有直接位置的产业，本节如实记录这一结论，不虚构角色。</p>
+            </div>
+            <div class="pos-item">
+              <h3>钱流向哪里</h3>
+              <p>渠道方（应用商店 + 广告系统）占流水 35–45%，平台方净利率超过 30%，制作方净利率仅 5–10%。价值流向控制稀缺环节的一方——流量入口与分发平台，而不是成本已被 AI 打平的生产环节。</p>
+            </div>
+            <div class="pos-item">
+              <h3>可迁移的判断</h3>
+              <p>同一条规律对照施耐德自身的链：数据中心链上，电力可得性与 PUE 是稀缺环节，施耐德的供电（UPS / 配电 / 母线）与制冷处在瓶颈位置，因而获得定价权。能源管理业务 2026 年上半年调整后 EBITA margin 22.4%，高于集团 19.3%，正是守住瓶颈环节的回报；Q3 2026 数据中心需求三位数增长，订单可见度随之提高。</p>
+            </div>
+            <div class="pos-item">
+              <h3>数字锚点</h3>
+              <div class="anchors">
+                <span class="anchor"><b class="num">35–45%</b><br />渠道方占短剧流水</span>
+                <span class="anchor"><b class="num">不足 1.3%</b><br />2026 H1 能回本的 AI 剧</span>
+                <span class="anchor"><b class="num">22.4% / 19.3%</b><br />H1 2026 能源管理 / 集团 margin</span>
+                <span class="anchor"><b class="num">三位数增长</b><br />Q3 2026 数据中心需求</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap footer-in">
+        <h2>数据来源</h2>
+        <ol>
+          <li><b>网易转载文章《短剧的钱都让谁赚走了？》</b>（2026-11，https://www.163.com/dy/article/LCATNS1I051181GK.html；投资界 / 微信公众号同文转载）：本页核心信源。底层来源为 DataEye、前瞻产业研究院、国家广电总局发展研究中心、央视新闻——各条数字在脚注中按底层来源标注；网易为转载方，原文统计口径以文中标注为准。</li>
+          <li><b>DataEye</b>（经网易文章引用，2026 H1）：海外短剧应用内购收入同比增长仅约 10%；投放素材量 1,961 万组（+324%），下载量增速仅 +79%；以 5,000 万播放量为盈亏基准，能回本的 AI 剧不足 1.3%（约每 77 部 1 部）。</li>
+          <li><b>前瞻产业研究院</b>（经网易文章引用）：制作方净利润率普遍 5–10%，平台方净利润率超过 30%；平台投资模式下制作方分账固定为 25%。</li>
+          <li><b>国家广播电视总局发展研究中心与广西壮族自治区广电局课题组《中国—东盟微短剧国际传播发展报告》</b>（2026-10-20）：截至 9 月底中国出海微短剧累计约 29 万部，较 2025 年底增长近三倍；AI 剧占比从 5 月 15.57% 升至 9 月底 61.39%。</li>
+          <li><b>央视新闻</b>（2026 H1，经网易文章引用）：标准化 AI 短剧每分钟制作报价从约 5,000 元降至几百元；定制类短剧仍维持每分钟 1–2 万元。</li>
+          <li><b>科创板日报</b>（2026-11-12，炫佳科技创始人秦林访谈）：KinoAuto 将 120 分钟 AI 短剧成本从 30–50 万元压缩至 5,000 元，单个团队单日可产出上百部。</li>
+          <li><b>Media Partners Asia</b>，2026-08 报告（经 ABS-CBN、Indian Television 转述）：中国以外微短剧市场 2026 年约 36 亿美元；份额 ReelShort 约 29%、DramaBox 约 21%、DramaWave 约 13%、NetShort 约 10%、GoodShort 约 6%，五家合计近八成；ReelShort 收入 2023 年 0.97 亿美元、2025 年 7.85 亿美元、2026 年预计 10.5 亿美元，净利润约 4,000 万美元。</li>
+          <li><b>Media Partners Asia《The Micro Drama Economy 2026》</b>（2026-11-26，经 ContentAsia、Advanced Television 转述）：全球微短剧收入 2026 年预计 200 亿美元（+24%），口径为观众、广告主与品牌方支出总额、应用商店抽成前；ReelShort、DramaBox–GoodShort、昆仑万维、NetShort 四个集团占中国以外收入 65%；DramaBox 与 GoodShort 于 2026-10-31 宣布合并，为头部平台首次合并。</li>
+          <li><b>TikTok 官方披露</b>（经 36 氪、DataEye 转述）：2026 年上半年短剧分账累计约 8,200 万美元，6 月单月 2,200 万美元；PineDrama 上线约 9 个月下载破 1 亿（Sensor Tower，经媒体转述）。</li>
+          <li><b>36 氪</b>（2026-11）：红果对纯 AI 剧自 2025 年 9 月起取消保底、改为纯分成，万次播放结算从高峰期约 100 元跌到 5–10 元；《微短剧发展管理办法》2026-09-01 施行，全部备案、AI 生成内容强制标注。</li>
+          <li><b>Sensor Tower</b>（经媒体引用）：2026 年 Q1 全球短剧下载超 8.5 亿次，内购收入约 7.5 亿美元；2026 年上半年原生剧占比从 27% 升至 46%（经观察者网引用）。</li>
+          <li><b>Schneider Electric 官方</b>（se.com）：H1 2026 收入 21,226 百万欧元，调整后 EBITA margin 19.3%（能源管理 22.4%）；Q3 2026 数据中心需求三位数增长。FY2026 指引：收入 +12–14%、调整后 EBITA +18–21%。</li>
+          <li><b>其他二手引用（已标注）</b>：国内 AI 剧、漫剧市场 2026 年上半年超 220 亿元（DataEye，经东方财富转述）；主流视频模型单段生成 15 秒→30 秒、部分原生 4K（经东方财富 / 中泰证券转述）；约 5% 制作方盈利、近七成剧集微利及以下（网易文章引用的行业统计，未具名）。</li>
+        </ol>
+        <p class="foot-note">产业图谱 · 第 010 期 · 2026-12-03。数字均为已发布来源的原文口径，预测值标注为预计；区间值按中点绘图并注明。二手引用已在正文与脚注中标明，不得视为一手来源。</p>
+      </div>
+    </footer>
+  </body>
+</html>
