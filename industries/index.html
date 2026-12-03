@@ -17,14 +17,15 @@
   .section{background:#fff;border-radius:10px;padding:18px 20px;margin-top:14px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
   .section h2{font-size:15px;margin-bottom:10px;padding-left:10px;border-left:4px solid #3dcd58}
   .section p{font-size:14px;margin:6px 0}
-  .mapRow{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid #eceef0}
+  .mapRow{display:flex;gap:12px;align-items:flex-start;padding:12px 8px;margin:0 -8px;border-top:1px solid #eceef0;text-decoration:none;color:inherit;border-radius:8px}
   .mapRow:first-of-type{border-top:0}
+  .mapRow:hover{background:#f4faf5}
+  .mapRow:active{background:#e9f5ec}
   .mapNo{flex:0 0 auto;font-size:12px;font-weight:700;color:#3dcd58;background:#e7f9ec;border-radius:6px;padding:2px 8px;margin-top:2px}
-  .mapTitle{font-size:15px;font-weight:700}
-  .mapTitle a{color:#22252a;text-decoration:none}
-  .mapTitle a:hover{color:#157a3d}
+  .mapBody{flex:1;min-width:0}
+  .mapTitle{display:block;font-size:15px;font-weight:700;color:#22252a}
   .mapDate{font-size:12px;color:#8a8f98;margin-left:8px;font-weight:400}
-  .mapHook{font-size:13px;color:#555;margin-top:2px}
+  .mapHook{display:block;font-size:13px;color:#555;margin-top:2px}
   footer{font-size:12px;color:#8a8f98;margin-top:20px;line-height:1.7}
 </style>
 </head>
@@ -38,13 +39,13 @@
   <div class="back"><a href="/">← 返回日报</a></div>
 
   <div class="section"><h2>图谱库</h2>
-    <div class="mapRow">
+    <a class="mapRow" href="001-ai-data-center.html">
       <span class="mapNo">001</span>
-      <div>
-        <div class="mapTitle"><a href="001-ai-data-center.html">AI 数据中心</a><span class="mapDate">2026-12-03</span></div>
-        <div class="mapHook">电不贵，折旧贵：成本重心在 IT 设备与折旧，稀缺环节是电力与液冷</div>
-      </div>
-    </div>
+      <span class="mapBody">
+        <span class="mapTitle">AI 数据中心<span class="mapDate">2026-12-03</span></span>
+        <span class="mapHook">电不贵，折旧贵：成本重心在 IT 设备与折旧，稀缺环节是电力与液冷</span>
+      </span>
+    </a>
   </div>
 
   <footer>每周一期。图谱内容以公开权威来源为准，数字与结论见各期页面脚注。</footer>
