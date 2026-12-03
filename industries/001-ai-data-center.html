@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>AI 数据中心产业图谱 · 产业图谱 001</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Archivo:wght@600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --green: #3dcd58;
+        --green-deep: #0f7a2c;
+        --green-ink: #0b6b27;
+        --green-soft: #e7f9ec;
+        --bg: #f2f3f1;
+        --card: #ffffff;
+        --ink: #1c1f1c;
+        --muted: #5c665e;
+        --faint: #8a938b;
+        --line: #dde2dc;
+        --dark: #171a17;
+        --dark-2: #22261f;
+        --bar-grey: #9aa39b;
+        --bar-mid: #c9cfc8;
+        --risk: #c2410c;
+        --risk-soft: #fdf1e7;
+        --shadow: 0 1px 2px rgba(20, 30, 20, .05), 0 4px 14px rgba(20, 30, 20, .05);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --green-ink: #4fe073;
+          --green-soft: #14301c;
+          --bg: #101210;
+          --card: #1a1d1a;
+          --ink: #ecefec;
+          --muted: #a7b0a7;
+          --faint: #7d877d;
+          --line: #2c322c;
+          --bar-grey: #6d766d;
+          --bar-mid: #454c45;
+          --risk: #fb923c;
+          --risk-soft: #33200f;
+          --shadow: 0 1px 2px rgba(0,0,0,.4), 0 4px 14px rgba(0,0,0,.3);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+        font-size: 15px;
+        line-height: 1.65;
+      }
+      .num { font-family: "Archivo", "Noto Sans SC", sans-serif; font-variant-numeric: tabular-nums; letter-spacing: .01em; }
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- Header ---------- */
+      header {
+        background: var(--dark);
+        color: #f2f4f2;
+        border-bottom: 4px solid var(--green);
+      }
+      .header-in { padding: 30px 0 26px; }
+      .kicker {
+        font-family: "Archivo", sans-serif;
+        font-size: 12px; font-weight: 700;
+        letter-spacing: .28em;
+        color: var(--green);
+        margin: 0 0 12px;
+      }
+      h1 { font-size: clamp(28px, 5vw, 42px); font-weight: 900; line-height: 1.2; margin: 0 0 10px; letter-spacing: .01em; }
+      .header-sub { margin: 0; color: #b9c2b9; font-size: 14px; max-width: 720px; }
+      .header-meta { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+      .chip {
+        font-size: 12px; color: #d7ddd7;
+        border: 1px solid #3a403a; border-radius: 999px;
+        padding: 4px 12px; white-space: nowrap;
+      }
+      .chip b { color: var(--green); font-weight: 700; }
+
+      /* ---------- KPI strip ---------- */
+      .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 22px 0 6px; }
+      .kpi {
+        background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--green);
+        border-radius: 6px; padding: 16px 18px 14px; box-shadow: var(--shadow);
+      }
+      .kpi .v { font-size: clamp(24px, 3vw, 32px); font-weight: 800; line-height: 1.15; }
+      .kpi .v small { font-size: 14px; font-weight: 700; color: var(--muted); }
+      .kpi .v .up { color: var(--green-ink); font-size: 16px; font-weight: 800; }
+      .kpi .l { margin-top: 6px; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+
+      /* ---------- Sections ---------- */
+      section { margin: 34px 0 0; }
+      .sec-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px; }
+      .sec-no {
+        font-family: "Archivo", sans-serif; font-weight: 800; font-size: 13px;
+        background: var(--green); color: #0c2412;
+        padding: 3px 9px; border-radius: 4px; letter-spacing: .08em;
+      }
+      h2 { font-size: 21px; font-weight: 900; margin: 0; }
+      .sec-note { font-size: 12.5px; color: var(--faint); margin-left: auto; text-align: right; }
+      .card {
+        background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+        box-shadow: var(--shadow); padding: 20px 22px;
+      }
+      .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+      .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+      .def { font-size: 16px; line-height: 1.8; margin: 0 0 16px; }
+      .def b { color: var(--green-ink); }
+      .term h3 { margin: 0 0 6px; font-size: 15px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+      .term h3 .tag { font-family: "Archivo", sans-serif; font-size: 11px; font-weight: 700; color: var(--green-ink); background: var(--green-soft); border-radius: 4px; padding: 2px 7px; letter-spacing: .06em; }
+      .term p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.7; }
+      .term .big { font-size: 22px; font-weight: 800; color: var(--ink); }
+
+      /* ---------- Chain diagram ---------- */
+      .chain { display: grid; grid-template-columns: 1.25fr 34px 1fr 34px 1fr; align-items: stretch; }
+      .stage { display: flex; flex-direction: column; gap: 10px; }
+      .stage-title {
+        font-weight: 900; font-size: 14px; letter-spacing: .12em;
+        display: flex; align-items: center; gap: 8px; margin-bottom: 2px;
+      }
+      .stage-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+      .node {
+        border: 1px solid var(--line); border-radius: 6px; padding: 10px 13px;
+        background: var(--card); flex: 1;
+      }
+      .node h4 { margin: 0 0 3px; font-size: 14px; font-weight: 800; }
+      .node p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+      .node.se { border-color: var(--green); background: var(--green-soft); border-width: 1.5px; }
+      .node.se h4 { color: var(--green-ink); }
+      .se-badge {
+        display: inline-block; font-size: 11px; font-weight: 700; color: #0c2412;
+        background: var(--green); border-radius: 4px; padding: 1px 7px; margin-left: 6px; vertical-align: 2px;
+      }
+      .arrow { display: flex; align-items: center; justify-content: center; color: var(--green); }
+      .arrow svg { width: 26px; height: 26px; }
+      .share { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 10px; align-items: center; margin-top: 6px; font-size: 12.5px; }
+      .share .bar { height: 8px; border-radius: 4px; background: var(--green); min-width: 4px; }
+      .share .bar.g2 { background: #57a773; } .share .bar.g3 { background: #8fb996; } .share .bar.g4 { background: #c3d6c6; }
+      .share .sv { font-weight: 800; }
+
+      /* ---------- Charts ---------- */
+      .chart-title { font-size: 14px; font-weight: 800; margin: 0 0 4px; }
+      .chart-title .src { font-weight: 500; font-size: 12px; color: var(--faint); }
+      .chart-sub { font-size: 12.5px; color: var(--muted); margin: 0 0 12px; }
+      figure { margin: 0; }
+      svg text { font-family: "Noto Sans SC", "PingFang SC", sans-serif; }
+      .hbar-row { display: grid; grid-template-columns: 118px 1fr 74px; gap: 10px; align-items: center; padding: 5px 0; font-size: 13px; }
+      .hbar-row .name { font-weight: 500; }
+      .hbar-track { height: 20px; background: var(--bg); border-radius: 4px; position: relative; overflow: hidden; }
+      .hbar-fill { position: absolute; inset: 0 auto 0 0; border-radius: 4px; }
+      .hbar-fill.range::after {
+        content: ""; position: absolute; top: 0; bottom: 0; right: 0;
+        width: var(--rw, 10%); background: repeating-linear-gradient(45deg, rgba(255,255,255,.45) 0 5px, transparent 5px 10px);
+      }
+      .hbar-row .val { font-weight: 800; text-align: right; }
+      .hbar-row.hl .name { color: var(--green-ink); font-weight: 800; }
+      .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted); margin-top: 10px; }
+      .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+
+      .verdict {
+        margin-top: 14px; background: var(--dark); color: #eef2ee; border-radius: 8px;
+        padding: 22px 24px; border-left: 5px solid var(--green);
+      }
+      .verdict .vrow { display: flex; flex-wrap: wrap; gap: 18px 44px; margin-bottom: 14px; }
+      .verdict .stat .v { font-size: 26px; font-weight: 800; color: #fff; }
+      .verdict .stat .v em { font-style: normal; color: var(--green); font-size: 15px; font-weight: 700; }
+      .verdict .stat .l { font-size: 12.5px; color: #aeb8ae; }
+      .verdict .punch { font-size: clamp(19px, 3vw, 25px); font-weight: 900; margin: 0; line-height: 1.45; }
+      .verdict .punch span { color: var(--green); }
+      .meaning { margin-top: 14px; font-size: 14px; line-height: 1.8; background: var(--green-soft); border-radius: 8px; padding: 16px 20px; }
+      .meaning b { color: var(--green-ink); }
+
+      /* ---------- Competition ---------- */
+      .comp { display: flex; flex-direction: column; }
+      .comp-row {
+        display: grid; grid-template-columns: 150px 1fr; gap: 6px 18px;
+        padding: 13px 16px; border-bottom: 1px solid var(--line); align-items: baseline;
+      }
+      .comp-row:last-child { border-bottom: none; }
+      .comp-row .co { font-weight: 900; font-size: 15.5px; }
+      .comp-row .co small { display: block; font-weight: 500; font-size: 12px; color: var(--muted); margin-top: 2px; }
+      .comp-row p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.65; }
+      .comp-row p b { color: var(--ink); font-weight: 700; }
+      .comp-row.first { background: var(--green-soft); border-radius: 6px; border-bottom-color: transparent; }
+      .comp-row.first .co { color: var(--green-ink); }
+
+      /* ---------- Drivers & risks ---------- */
+      .dr h3 { margin: 0 0 10px; font-size: 15px; font-weight: 900; display: flex; align-items: center; gap: 8px; }
+      .dr ul { list-style: none; margin: 0; padding: 0; }
+      .dr li { padding: 10px 0 10px 22px; position: relative; font-size: 13.5px; line-height: 1.7; color: var(--muted); border-top: 1px dashed var(--line); }
+      .dr li:first-of-type { border-top: none; padding-top: 2px; }
+      .dr li b { color: var(--ink); }
+      .dr li::before { content: ""; position: absolute; left: 2px; top: 17px; width: 8px; height: 8px; border-radius: 2px; background: var(--green); }
+      .dr li:first-of-type::before { top: 9px; }
+      .dr.risk li::before { background: var(--risk); border-radius: 50%; }
+      .dr.risk { background: var(--card); }
+      .src-inline { color: var(--faint); font-size: 12px; }
+
+      /* ---------- Schneider position ---------- */
+      .position { border: 1.5px solid var(--green); border-radius: 8px; background: var(--card); box-shadow: var(--shadow); padding: 22px 24px; }
+      .pos-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; }
+      .pos-item h3 { margin: 0 0 5px; font-size: 13px; font-weight: 900; color: var(--green-ink); letter-spacing: .06em; }
+      .pos-item p { margin: 0; font-size: 14px; line-height: 1.75; }
+      .pos-item .anchors { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+      .anchor { background: var(--green-soft); border-radius: 6px; padding: 8px 12px; font-size: 12.5px; line-height: 1.5; }
+      .anchor b { font-size: 15px; }
+
+      /* ---------- Footer ---------- */
+      footer { margin-top: 44px; background: var(--dark); color: #c6cec6; }
+      .footer-in { padding: 28px 0 34px; }
+      footer h2 { color: #fff; font-size: 15px; margin-bottom: 12px; }
+      footer ol { margin: 0; padding-left: 20px; font-size: 12px; line-height: 1.75; color: #9aa79a; }
+      footer ol li { margin-bottom: 7px; }
+      footer ol b { color: #d5dcd5; font-weight: 700; }
+      .foot-note { margin-top: 18px; padding-top: 14px; border-top: 1px solid #333833; font-size: 12px; color: #7e8a7e; }
+
+      /* ---------- Responsive ---------- */
+      @media (max-width: 900px) {
+        .kpis { grid-template-columns: 1fr 1fr; }
+        .grid-3 { grid-template-columns: 1fr; }
+        .grid-2, .pos-grid { grid-template-columns: 1fr; }
+        .chain { grid-template-columns: 1fr; }
+        .arrow { transform: rotate(90deg); padding: 2px 0; }
+        .comp-row { grid-template-columns: 1fr; gap: 2px; }
+        .sec-note { display: none; }
+        .hbar-row { grid-template-columns: 96px 1fr 64px; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap header-in">
+        <p class="kicker">NOMI · FINANCE DAILY — 产业图谱 · 001</p>
+        <h1>AI 数据中心产业图谱</h1>
+        <p class="header-sub">从名词、产业链、成本结构到竞争格局，一页看清 AI 数据中心的钱花在哪里、谁在赚钱，以及施耐德站在链上的哪个位置。</p>
+        <div class="header-meta">
+          <span class="chip">栏目 <b>产业图谱</b></span>
+          <span class="chip">期号 <b>第 001 期 · 试点</b></span>
+          <span class="chip">日期 <b>2026-12-03</b></span>
+          <span class="chip">视角 <b>成本结构 × 产业链</b></span>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <!-- KPI strip -->
+      <div class="kpis">
+        <div class="kpi">
+          <div class="v num">1,763<small> 亿元</small> <span class="up">+30%</span></div>
+          <div class="l">中国智算中心市场 · 2026 年预计，占数据中心市场 48.7%</div>
+        </div>
+        <div class="kpi">
+          <div class="v num">3,621<small> 亿元</small> <span class="up">+13.9%</span></div>
+          <div class="l">中国数据中心市场 · 2026 年预计</div>
+        </div>
+        <div class="kpi">
+          <div class="v num">950<small> TWh</small></div>
+          <div class="l">全球数据中心用电 · 2030 年预计（IEA）</div>
+        </div>
+        <div class="kpi">
+          <div class="v num">30–120<small> kW+</small></div>
+          <div class="l">AI 机柜单柜功率（传统 4–8kW）；GB200 NVL72 单柜 120kW</div>
+        </div>
+      </div>
+
+      <!-- 一、名词解释 -->
+      <section>
+        <div class="sec-head"><span class="sec-no">01</span><h2>名词解释</h2><span class="sec-note">先把概念说清，再看链与钱</span></div>
+        <div class="card">
+          <p class="def"><b>AI 数据中心（AIDC / 智算中心）</b>：专为 AI 训练与推理负载设计的下一代数据中心。与传统 IDC 的区别在三处——<b>高密度机柜</b>、<b>液冷散热</b>、<b>高速互联</b>。负载变了，整座建筑的供电与散热方式随之重写。</p>
+          <div class="grid-3">
+            <div class="term">
+              <h3>PUE <span class="tag">能效指标</span></h3>
+              <p><span class="big num">PUE = 总能耗 ÷ IT 能耗</span><br />数据中心总能耗除以 IT 设备能耗，越接近 1 越好。每高出 1 的部分，都是花在供电与散热上的电。</p>
+            </div>
+            <div class="term">
+              <h3>算力 <span class="tag">FLOPS</span></h3>
+              <p>算力以 FLOPS（每秒浮点运算次数）计量。中国智算规模截至 2025 年底约 <span class="big num">159 万 PFlops</span>，全球第二（国家数据局）。</p>
+            </div>
+            <div class="term">
+              <h3>液冷 <span class="tag">冷板式 / 浸没式</span></h3>
+              <p>用液体替代空气带走热量，分冷板式与浸没式两条路线。单柜功率超过 <span class="big num">80kW</span> 后风冷失效，液冷成为必选（Vertiv 数据）。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 二、产业链图 -->
+      <section>
+        <div class="sec-head"><span class="sec-no">02</span><h2>产业链图</h2><span class="sec-note">绿色节点 = 施耐德所在环节</span></div>
+        <div class="card">
+          <div class="chain">
+            <div class="stage">
+              <div class="stage-title">上游 · 设备与软件</div>
+              <div class="node"><h4>算力芯片</h4><p>Nvidia · AMD · Intel · 寒武纪 / 海光</p></div>
+              <div class="node"><h4>服务器与网络</h4><p>戴尔 · 浪潮 · 联想 · 超微</p></div>
+              <div class="node se"><h4>电源设备 ★<span class="se-badge">施耐德位置</span></h4><p>施耐德 · Vertiv · Eaton · ABB · 西门子</p></div>
+              <div class="node se"><h4>制冷与备电</h4><p>Vertiv · 施耐德 Motivair · 英维克 · Cummins 柴发</p></div>
+              <div class="node se"><h4>软件</h4><p>EcoStruxure · DCIM</p></div>
+            </div>
+            <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12h15m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="stage">
+              <div class="stage-title">中游 · 建设与运营</div>
+              <div class="node"><h4>IDC 运营商</h4><p>Equinix · Digital Realty · 万国数据 · 世纪互联 · 秦淮数据</p></div>
+              <div class="node"><h4>云厂商</h4><p>AWS · Azure · 阿里云 · 腾讯云</p></div>
+              <div class="node"><h4>集成与工程</h4><p>总包集成商</p></div>
+            </div>
+            <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12h15m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="stage">
+              <div class="stage-title">下游 · 需求与应用</div>
+              <div class="node">
+                <h4>需求结构（2024）</h4>
+                <div class="share">
+                  <span>互联网</span><span class="bar" style="width:100%"></span><span class="sv num">60%</span>
+                  <span>金融</span><span class="bar g2" style="width:33%"></span><span class="sv num">20%</span>
+                  <span>政府机关</span><span class="bar g3" style="width:17%"></span><span class="sv num">10%</span>
+                  <span>制造业</span><span class="bar g4" style="width:5%"></span><span class="sv num">3%</span>
+                </div>
+                <p style="margin-top:8px">中商产业研究院 2024</p>
+              </div>
+              <div class="node"><h4>AI 应用</h4><p>大模型训练与推理：OpenAI · DeepSeek · 字节豆包</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 三、成本结构 -->
+      <section>
+        <div class="sec-head"><span class="sec-no">03</span><h2>成本结构</h2><span class="sec-note">钱的大头在哪里，决定了定价权在哪里</span></div>
+
+        <div class="grid-2">
+          <div class="card">
+            <p class="chart-title">图 A · 1GW AI 数据中心总投入构成 <span class="src">伯恩斯坦 2026-10</span></p>
+            <p class="chart-sub">总投入 350–400 亿美元；条形按区间中点绘制，斜纹为区间上沿。</p>
+            <figure>
+              <svg viewBox="0 0 520 118" width="100%" role="img" aria-label="1GW 数据中心投入构成：机柜内 IT 约 65%，机柜外约 35%">
+                <rect x="0" y="18" width="338" height="44" rx="4" fill="#3d3f3d"/>
+                <rect x="338" y="18" width="182" height="44" rx="4" fill="#3dcd58"/>
+                <text x="14" y="46" font-size="14" font-weight="700" fill="#ffffff">机柜内 IT · 65%</text>
+                <text x="352" y="46" font-size="14" font-weight="700" fill="#0c2412">机柜外 · 35%</text>
+                <text x="0" y="86" font-size="12" fill="var(--muted)">机柜内：GPU / CPU / HBM / 网络 / 存储 —— 区间 60–70%</text>
+                <text x="0" y="106" font-size="12" fill="var(--muted)">机柜外：冷却 / 供电 / 土地 —— 区间 30–40%，施耐德所在环节</text>
+              </svg>
+            </figure>
+            <div class="legend">
+              <span><i style="background:#3d3f3d"></i>机柜内 IT</span>
+              <span><i style="background:#3dcd58"></i>机柜外（设施端）</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <p class="chart-title">图 B · 设施建设成本拆分 <span class="src">JLL / Turner &amp; Townsend / Cushman &amp; Wakefield 综合</span></p>
+            <p class="chart-sub">只算机柜外的建设成本：电气与制冷合计约 65%，是设施端的绝对大头。</p>
+            <div class="hbar-row hl"><span class="name">电气</span><span class="hbar-track"><span class="hbar-fill" style="width:100%;background:#3dcd58"></span></span><span class="val num">43%</span></div>
+            <div class="hbar-row hl"><span class="name">制冷</span><span class="hbar-track"><span class="hbar-fill" style="width:51%;background:#7fdc8f"></span></span><span class="val num">22%</span></div>
+            <div class="hbar-row"><span class="name">土建</span><span class="hbar-track"><span class="hbar-fill" style="width:42%;background:var(--bar-grey)"></span></span><span class="val num">18%</span></div>
+            <div class="hbar-row"><span class="name">消防安防装修</span><span class="hbar-track"><span class="hbar-fill" style="width:23%;background:var(--bar-grey)"></span></span><span class="val num">10%</span></div>
+            <div class="hbar-row"><span class="name">设计费与应急</span><span class="hbar-track"><span class="hbar-fill" style="width:16%;background:var(--bar-grey)"></span></span><span class="val num">7%</span></div>
+            <div class="legend"><span><i style="background:#3dcd58"></i>电气 + 制冷 = 65%（施耐德主战场）</span></div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:14px">
+          <p class="chart-title">图 C · 单 MW 投资对比 <span class="src">国信证券 2026-08-30 等</span></p>
+          <p class="chart-sub">AIDC 单 MW 造价约为传统 IDC 的 2–3 倍；美元口径下，服务器仍占每 MW 投资的一半以上。</p>
+          <div class="grid-2">
+            <div>
+              <div class="hbar-row"><span class="name">传统 IDC</span><span class="hbar-track"><span class="hbar-fill" style="width:33%;background:var(--bar-grey)"></span></span><span class="val num">约 4,000 万元</span></div>
+              <div class="hbar-row hl"><span class="name">AIDC</span><span class="hbar-track"><span class="hbar-fill range" style="width:100%;background:#3dcd58;--rw:33%"></span></span><span class="val num">8,000–12,000 万元</span></div>
+              <p class="chart-sub" style="margin-top:8px">人民币口径，元/MW。AIDC 条形实色至 8,000 万元，斜纹延伸至 12,000 万元。</p>
+            </div>
+            <div>
+              <div class="hbar-row"><span class="name">服务器</span><span class="hbar-track"><span class="hbar-fill range" style="width:100%;background:#3d3f3d;--rw:8%"></span></span><span class="val num">55–60%</span></div>
+              <div class="hbar-row"><span class="name">网络通讯</span><span class="hbar-track"><span class="hbar-fill" style="width:22%;background:var(--bar-grey)"></span></span><span class="val num">约 13%</span></div>
+              <div class="hbar-row"><span class="name">建筑与设施</span><span class="hbar-track"><span class="hbar-fill" style="width:50%;background:#3dcd58"></span></span><span class="val num">约 30%</span></div>
+              <p class="chart-sub" style="margin-top:8px">美元口径：AIDC 每 MW 总投资 3,500–4,500 万美元（国信证券 2026-08-30）。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="verdict">
+          <div class="vrow">
+            <div class="stat"><div class="v num">13 亿美元/年 <em>电费</em></div><div class="l">仅占 capex 的 3.3–3.8%</div></div>
+            <div class="stat"><div class="v num">66 亿美元/年 <em>折旧</em></div><div class="l">占 capex 的 16.7–19.1%</div></div>
+            <div class="stat"><div class="v num">350–400 亿美元</div><div class="l">1GW 项目总投入（capex）</div></div>
+          </div>
+          <p class="punch">电不贵，折旧贵；<span>最贵的不是运行，是建设。</span></p>
+        </div>
+
+        <p class="meaning"><b>成本结构含义：</b>钱的大头在机柜里的芯片，但施耐德所在的设施端是“瓶颈变现”的环节——电力可得性与 PUE 决定项目能不能建，设备商因此获得定价权与订单可见度；电气加制冷占设施建设成本约 65%。</p>
+      </section>
+
+      <!-- 四、竞争格局 -->
+      <section>
+        <div class="sec-head"><span class="sec-no">04</span><h2>竞争格局</h2><span class="sec-note">设施端主要玩家 · 一行定位 + 一个事实</span></div>
+        <div class="card" style="padding:8px 6px">
+          <div class="comp">
+            <div class="comp-row first">
+              <div class="co">施耐德电气<small>上游 · 电源 + 制冷</small></div>
+              <p><b>UPS（Galaxy）、中低压配电、母线、预制模块、EcoStruxure</b> 全线覆盖；2025 年 2 月完成 Motivair 液冷收购；Q3 2026 数据中心需求三位数增长。</p>
+            </div>
+            <div class="comp-row">
+              <div class="co">Vertiv<small>电源 + 制冷</small></div>
+              <p>纯数据中心基建龙头：<b>UPS / 配电、Liebert 精密空调 / 液冷、DCIM</b>。</p>
+            </div>
+            <div class="comp-row">
+              <div class="co">Eaton<small>电气 + 液冷</small></div>
+              <p>电气（UPS / 开关柜 / 母线）+ 液冷（Boyd）；<b>Boyd 液冷 2026 年收入指引 19 亿美元，2027 年预计 27 亿美元</b>。</p>
+            </div>
+            <div class="comp-row">
+              <div class="co">ABB<small>配电 + 直流供电</small></div>
+              <p>中低压配电 + UPS + 直流供电 Infinitus；<b>固态变压器预计 2027 年下半年开放下单</b>。</p>
+            </div>
+            <div class="comp-row">
+              <div class="co">Siemens<small>电气基建 + 楼宇自动化</small></div>
+              <p>数据中心约占工业自动化业务（SI）收入 <b>20%</b>；<b>FY26 数据中心订单三位数增长</b>。</p>
+            </div>
+            <div class="comp-row">
+              <div class="co">Legrand<small>布线与配电</small></div>
+              <p><b>PDU / 母线 / 机柜 / 光纤布线</b>，数据中心布线与配电专家。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 五、驱动与风险 -->
+      <section>
+        <div class="sec-head"><span class="sec-no">05</span><h2>驱动与风险</h2></div>
+        <div class="grid-2">
+          <div class="card dr">
+            <h3><span style="color:var(--green-ink)">▲</span> 三大驱动</h3>
+            <ul>
+              <li><b>AI 算力需求。</b>全球数据中心用电 2024 年约 415 TWh，2030 年预计约 950 TWh（IEA）；AI 数据中心用电 2025 年增长 50%，2030 年翻三倍。</li>
+              <li><b>政策与能效。</b>新建大型数据中心 PUE 不高于 1.25、枢纽节点不高于 1.2（发改环资〔2024〕970 号），倒逼液冷；枢纽节点新建数据中心绿电占比超过 80%。</li>
+              <li><b>供给瓶颈变现。</b>电力可得性成为第一约束，配网新增订单 2026 年三季度同比增长 40–43% <span class="src-inline">（华泰证券 2026-11-16）</span>。</li>
+            </ul>
+          </div>
+          <div class="card dr risk">
+            <h3><span style="color:var(--risk)">●</span> 三大风险</h3>
+            <ul>
+              <li><b>电网接入与审批。</b>IEA 估计约两成规划项目面临电网风险导致的延期。</li>
+              <li><b>技术架构切换。</b>800V 直流供电、固态变压器 2027 年放量，交流配电产品面临迭代。</li>
+              <li><b>成本传导。</b>AIDC 及相关电力需求或贡献 2030 年全球铜需求增长的 15–20%（瑞银 2026-10），铜价是施耐德成本端的直接变量。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 六、施耐德位置 -->
+      <section>
+        <div class="sec-head"><span class="sec-no">06</span><h2>施耐德位置</h2><span class="sec-note">收尾结论</span></div>
+        <div class="position">
+          <div class="pos-grid">
+            <div class="pos-item">
+              <h3>位置</h3>
+              <p>上游“带电外壳”——供电（UPS / 配电 / 母线）+ 液冷（Motivair）+ 预制模块 + EcoStruxure 软件，包住机柜内每一颗芯片的运行环境。</p>
+            </div>
+            <div class="pos-item">
+              <h3>赚哪部分钱</h3>
+              <p>设施端 30–40% 的机柜外投资中，电气加制冷占设施建设成本约 65%；赚设备 + 系统集成 + 软件服务的钱。能源管理业务 2026 年上半年调整后 EBITA margin 22.4%，高于集团 19.3%。</p>
+            </div>
+            <div class="pos-item">
+              <h3>传导链条</h3>
+              <p>上游 GPU 出货与机柜密度（单柜 120kW → 液冷必选）决定高功率配电与液冷需求；下游云厂商 capex 与电网接入决定订单节奏；铜价是成本端变量。</p>
+            </div>
+            <div class="pos-item">
+              <h3>数字锚点</h3>
+              <div class="anchors">
+                <span class="anchor"><b class="num">三位数增长</b><br />Q3 2026 数据中心需求</span>
+                <span class="anchor"><b class="num">25,362</b> 百万欧元 <b class="num">+18%</b><br />2025 年底订单积压</span>
+                <span class="anchor"><b class="num">+12–14% / +18–21%</b><br />FY26 指引（两度上调）：收入 / 调整后 EBITA</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap footer-in">
+        <h2>数据来源</h2>
+        <ol>
+          <li><b>中商产业研究院</b>《2026 年中国数据中心产业链图谱及投资布局分析》（2026-01/02）：中国数据中心市场 2024 年 2,773 亿元（+26.68%）、2025 年约 3,180 亿元、2026 年预计 3,621 亿元；智算中心 2025 年约 1,356 亿元、2026 年预计 1,763 亿元（+30%）；服务器 2024 年 2,492.1 亿元（+41.3%）、2026 年预计 3,738.2 亿元；全球数据中心关键数字基础设施 2025 年约 460 亿美元、2026 年预计 538 亿美元；中国液冷数据中心 2024 年 110.1 亿元、2025 年 177 亿元、2027 年预计 310.8 亿元；机架 2025 年末 93.8 万个；下游结构 互联网 60% / 金融 20% / 政府机关 10% / 制造业 3%（2024）。</li>
+          <li><b>IEA</b>《Energy and AI》（2025-04）及 2026 年更新：全球数据中心用电 2024 年约 415 TWh（约占全球用电 1.5%）、2025 年约 485 TWh（+17%）、2030 年约 950 TWh（约 3%）；AI 数据中心用电 2025 年约 155 TWh（+50%）、2030 年约 465 TWh。</li>
+          <li><b>伯恩斯坦研报</b>（2026-10，经雪球整理）：1GW AI 数据中心 350–400 亿美元；机柜内 60–70%、机柜外 30–40%；电费 13 亿美元/年（3.3–3.8% capex）、折旧 66 亿美元/年（16.7–19.1% capex）。</li>
+          <li><b>国信证券</b>（2026-08-30）：AIDC 每 MW 投资 3,500–4,500 万美元；服务器 55–60%、网络约 13%、建筑与设施约 30%。</li>
+          <li><b>JLL / Turner &amp; Townsend / Cushman &amp; Wakefield 综合</b>（经 datacenterplaybook 整理）：设施建设成本 电气 43%、制冷 22%、土建 18%、消防安防装修 10%、设计费与应急 7%。</li>
+          <li><b>TrendForce</b>（经行业媒体引用）：全球 AI 数据中心液冷渗透率 2024 年 14% → 2025 年 33% → 2026 年 40%。</li>
+          <li><b>国家发展改革委等</b>《数据中心绿色低碳发展专项行动计划》（发改环资〔2024〕970 号）：2025 年底全国平均 PUE 降至 1.5 以下、新建大型不高于 1.25、枢纽节点不高于 1.2、枢纽节点新建数据中心绿电占比超过 80%。</li>
+          <li><b>国家数据局</b>：八大枢纽节点集群平均 PUE 约 1.3、最先进 1.041（2025-03）；全国智算规模截至 2025 年底约 159 万 PFlops、全球第二（2026-03）。</li>
+          <li><b>Schneider Electric 官方</b>（se.com）：Q3 2026 收入 11,460 百万欧元（+16.9% 有机增长，2026-10-16）；H1 2026 收入 21,226 百万欧元、调整后 EBITA margin 19.3%（能源管理 22.4%）；FY2025 收入 40,152 百万欧元、margin 18.7%；2025 年底积压 25,362 百万欧元（+18%）；FY26 指引收入 +12–14%、调整后 EBITA +18–21%；Motivair 液冷收购 2025 年 2 月完成；Q3 2026 数据中心需求三位数增长。</li>
+          <li><b>华泰证券</b>《海外电力设备 3Q26 回顾》（2026-11-16）：配网新增订单同比 +40–43%；施耐德 / ABB / 伊顿数据中心订单三位数增长；伊顿 Boyd 液冷 2026 年收入指引 19 亿美元、2027 年预计 27 亿美元；ABB Infinitus 直流供电、固态变压器 2027 年下半年开放下单。</li>
+          <li><b>瑞银</b>（2026-10）：AIDC 及相关电力需求或贡献 2030 年全球铜需求增长的 15–20%。</li>
+        </ol>
+        <p class="foot-note">产业图谱 · 试点第 001 期 · 2026-12-03。数字均为已发布来源的原文口径，预测值标注为预计。</p>
+      </div>
+    </footer>
+  </body>
+</html>
