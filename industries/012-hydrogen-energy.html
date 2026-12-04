@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>氢能产业图谱 · 产业图谱 012</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Archivo:wght@600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --green: #3dcd58;
+        --green-deep: #0f7a2c;
+        --green-ink: #0b6b27;
+        --green-soft: #e7f9ec;
+        --bg: #f2f3f1;
+        --card: #ffffff;
+        --ink: #1c1f1c;
+        --muted: #5c665e;
+        --faint: #8a938b;
+        --line: #dde2dc;
+        --dark: #171a17;
+        --dark-2: #22261f;
+        --bar-grey: #9aa39b;
+        --bar-mid: #c9cfc8;
+        --risk: #c2410c;
+        --risk-soft: #fdf1e7;
+        --shadow: 0 1px 2px rgba(20, 30, 20, .05), 0 4px 14px rgba(20, 30, 20, .05);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --green-ink: #4fe073;
+          --green-soft: #14301c;
+          --bg: #101210;
+          --card: #1a1d1a;
+          --ink: #ecefec;
+          --muted: #a7b0a7;
+          --faint: #7d877d;
+          --line: #2c322c;
+          --bar-grey: #6d766d;
+          --bar-mid: #454c45;
+          --risk: #fb923c;
+          --risk-soft: #33200f;
+          --shadow: 0 1px 2px rgba(0,0,0,.4), 0 4px 14px rgba(0,0,0,.3);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+        font-size: 15px;
+        line-height: 1.65;
+      }
+      .num { font-family: "Archivo", "Noto Sans SC", sans-serif; font-variant-numeric: tabular-nums; letter-spacing: .01em; }
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- Header ---------- */
+      header {
+        background: var(--dark);
+        color: #f2f4f2;
+        border-bottom: 4px solid var(--green);
+      }
+      .header-in { padding: 30px 0 26px; }
+      .kicker {
+        font-family: "Archivo", sans-serif;
+        font-size: 12px; font-weight: 700;
+        letter-spacing: .28em;
+        color: var(--green);
+        margin: 0 0 12px;
+      }
+      h1 { font-size: clamp(28px, 5vw, 42px); font-weight: 900; line-height: 1.2; margin: 0 0 10px; letter-spacing: .01em; }
+      .header-sub { margin: 0; color: #b9c2b9; font-size: 14px; max-width: 720px; }
+      .header-meta { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+      .chip {
+        font-size: 12px; color: #d7ddd7;
+        border: 1px solid #3a403a; border-radius: 999px;
+        padding: 4px 12px; white-space: nowrap;
+      }
+      .chip b { color: var(--green); font-weight: 700; }
+
+      /* ---------- KPI strip ---------- */
+      .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 22px 0 6px; }
+      .kpi {
+        background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--green);
+        border-radius: 6px; padding: 16px 18px 14px; box-shadow: var(--shadow);
+      }
+      .kpi .v { font-size: clamp(24px, 3vw, 32px); font-weight: 800; line-height: 1.15; }
+      .kpi .v small { font-size: 14px; font-weight: 700; color: var(--muted); }
+      .kpi .v .up { color: var(--green-ink); font-size: 16px; font-weight: 800; }
+      .kpi .l { margin-top: 6px; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+
+      /* ---------- Sections ---------- */
+      section { margin: 34px 0 0; }
+      .sec-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px; }
+      .sec-no {
+        font-family: "Archivo", sans-serif; font-weight: 800; font-size: 13px;
+        background: var(--green); color: #0c2412;
+        padding: 3px 9px; border-radius: 4px; letter-spacing: .08em;
+      }
+      h2 { font-size: 21px; font-weight: 900; margin: 0; }
+      .sec-note { font-size: 12.5px; color: var(--faint); margin-left: auto; text-align: right; }
+      .card {
+        background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+        box-shadow: var(--shadow); padding: 20px 22px;
+      }
+      .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+      .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+      .def { font-size: 16px; line-height: 1.8; margin: 0 0 16px; }
+      .def b { color: var(--green-ink); }
+      .term h3 { margin: 0 0 6px; font-size: 15px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+      .term h3 .tag { font-family: "Archivo", sans-serif; font-size: 11px; font-weight: 700; color: var(--green-ink); background: var(--green-soft); border-radius: 4px; padding: 2px 7px; letter-spacing: .06em; }
+      .term p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.7; }
+      .term .big { font-size: 22px; font-weight: 800; color: var(--ink); }
+
+      /* ---------- Chain diagram ---------- */
+      .chain { display: grid; grid-template-columns: 1.25fr 34px 1fr 34px 1fr; align-items: stretch; }
+      .stage { display: flex; flex-direction: column; gap: 10px; }
+      .stage-title {
+        font-weight: 900; font-size: 14px; letter-spacing: .12em;
+        display: flex; align-items: center; gap: 8px; margin-bottom: 2px;
+      }
+      .stage-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+      .node {
+        border: 1px solid var(--line); border-radius: 6px; padding: 10px 13px;
+        background: var(--card); flex: 1;
+      }
+      .node h4 { margin: 0 0 3px; font-size: 14px; font-weight: 800; }
+      .node p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+      .node.se { border-color: var(--green); background: var(--green-soft); border-width: 1.5px; }
+      .node.se h4 { color: var(--green-ink); }
+      .se-badge {
+        display: inline-block; font-size: 11px; font-weight: 700; color: #0c2412;
+        background: var(--green); border-radius: 4px; padding: 1px 7px; margin-left: 6px; vertical-align: 2px;
+      }
+      .arrow { display: flex; align-items: center; justify-content: center; color: var(--green); }
+      .arrow svg { width: 26px; height: 26px; }
+      .share { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 10px; align-items: center; margin-top: 6px; font-size: 12.5px; }
+      .share .bar { height: 8px; border-radius: 4px; background: var(--green); min-width: 4px; }
+      .share .bar.g2 { background: #57a773; } .share .bar.g3 { background: #8fb996; } .share .bar.g4 { background: #c3d6c6; }
+      .share .sv { font-weight: 800; }
+
+      /* ---------- Charts ---------- */
+      .chart-title { font-size: 14px; font-weight: 800; margin: 0 0 4px; }
+      .chart-title .src { font-weight: 500; font-size: 12px; color: var(--faint); }
+      .chart-sub { font-size: 12.5px; color: var(--muted); margin: 0 0 12px; }
+      figure { margin: 0; }
+      svg text { font-family: "Noto Sans SC", "PingFang SC", sans-serif; }
+      .hbar-row { display: grid; grid-template-columns: 118px 1fr 74px; gap: 10px; align-items: center; padding: 5px 0; font-size: 13px; }
+      .hbar-row .name { font-weight: 500; }
+      .hbar-track { height: 20px; background: var(--bg); border-radius: 4px; position: relative; overflow: hidden; }
+      .hbar-fill { position: absolute; inset: 0 auto 0 0; border-radius: 4px; }
+      .hbar-fill.range::after {
+        content: ""; position: absolute; top: 0; bottom: 0; right: 0;
+        width: var(--rw, 10%); background: repeating-linear-gradient(45deg, rgba(255,255,255,.45) 0 5px, transparent 5px 10px);
+      }
+      .hbar-row .val { font-weight: 800; text-align: right; }
+      .hbar-row.hl .name { color: var(--green-ink); font-weight: 800; }
+      .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted); margin-top: 10px; }
+      .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+
+      .verdict {
+        margin-top: 14px; background: var(--dark); color: #eef2ee; border-radius: 8px;
+        padding: 22px 24px; border-left: 5px solid var(--green);
+      }
+      .verdict .vrow { display: flex; flex-wrap: wrap; gap: 18px 44px; margin-bottom: 14px; }
+      .verdict .stat .v { font-size: 26px; font-weight: 800; color: #fff; }
+      .verdict .stat .v em { font-style: normal; color: var(--green); font-size: 15px; font-weight: 700; }
+      .verdict .stat .l { font-size: 12.5px; color: #aeb8ae; }
+      .verdict .punch { font-size: clamp(19px, 3vw, 25px); font-weight: 900; margin: 0; line-height: 1.45; }
+      .verdict .punch span { color: var(--green); }
+      .meaning { margin-top: 14px; font-size: 14px; line-height: 1.8; background: var(--green-soft); border-radius: 8px; padding: 16px 20px; }
+      .meaning b { color: var(--green-ink); }
+
+      /* ---------- Competition ---------- */
+      .comp { display: flex; flex-direction: column; }
+      .comp-row {
+        display: grid; grid-template-columns: 150px 1fr; gap: 6px 18px;
+        padding: 13px 16px; border-bottom: 1px solid var(--line); align-items: baseline;
+      }
+      .comp-row:last-child { border-bottom: none; }
+      .comp-row .co { font-weight: 900; font-size: 15.5px; }
+      .comp-row .co small { display: block; font-weight: 500; font-size: 12px; color: var(--muted); margin-top: 2px; }
+      .comp-row p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.65; }
+      .comp-row p b { color: var(--ink); font-weight: 700; }
+      .comp-row.first { background: var(--green-soft); border-radius: 6px; border-bottom-color: transparent; }
+      .comp-row.first .co { color: var(--green-ink); }
+
+      /* ---------- Drivers & risks ---------- */
+      .dr h3 { margin: 0 0 10px; font-size: 15px; font-weight: 900; display: flex; align-items: center; gap: 8px; }
+      .dr ul { list-style: none; margin: 0; padding: 0; }
+      .dr li { padding: 10px 0 10px 22px; position: relative; font-size: 13.5px; line-height: 1.7; color: var(--muted); border-top: 1px dashed var(--line); }
+      .dr li:first-of-type { border-top: none; padding-top: 2px; }
+      .dr li b { color: var(--ink); }
+      .dr li::before { content: ""; position: absolute; left: 2px; top: 17px; width: 8px; height: 8px; border-radius: 2px; background: var(--green); }
+      .dr li:first-of-type::before { top: 9px; }
+      .dr.risk li::before { background: var(--risk); border-radius: 50%; }
+      .dr.risk { background: var(--card); }
+      .src-inline { color: var(--faint); font-size: 12px; }
+
+      /* ---------- Schneider position ---------- */
+      .position { border: 1.5px solid var(--green); border-radius: 8px; background: var(--card); box-shadow: var(--shadow); padding: 22px 24px; }
+      .pos-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; }
+      .pos-item h3 { margin: 0 0 5px; font-size: 13px; font-weight: 900; color: var(--green-ink); letter-spacing: .06em; }
+      .pos-item p { margin: 0; font-size: 14px; line-height: 1.75; }
+      .pos-item .anchors { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+      .anchor { background: var(--green-soft); border-radius: 6px; padding: 8px 12px; font-size: 12.5px; line-height: 1.5; }
+      .anchor b { font-size: 15px; }
+
+      /* ---------- Footer ---------- */
+      footer { margin-top: 44px; background: var(--dark); color: #c6cec6; }
+      .footer-in { padding: 28px 0 34px; }
+      footer h2 { color: #fff; font-size: 15px; margin-bottom: 12px; }
+      footer ol { margin: 0; padding-left: 20px; font-size: 12px; line-height: 1.75; color: #9aa79a; }
+      footer ol li { margin-bottom: 7px; }
+      footer ol b { color: #d5dcd5; font-weight: 700; }
+      .foot-note { margin-top: 18px; padding-top: 14px; border-top: 1px solid #333833; font-size: 12px; color: #7e8a7e; }
+
+      /* ---------- Responsive ---------- */
+      @media (max-width: 900px) {
+        .kpis { grid-template-columns: 1fr 1fr; }
+        .grid-3 { grid-template-columns: 1fr; }
+        .grid-2, .pos-grid { grid-template-columns: 1fr; }
+        .chain { grid-template-columns: 1fr; }
+        .arrow { transform: rotate(90deg); padding: 2px 0; }
+        .comp-row { grid-template-columns: 1fr; gap: 2px; }
+        .sec-note { display: none; }
+        .hbar-row { grid-template-columns: 96px 1fr 64px; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap header-in">
+        <p class="kicker">NOMI · FINANCE DAILY — 产业图谱 · 012</p>
+        <h1>氢能产业图谱</h1>
+        <p class="header-sub">从制氢、储运、加氢到用氢，一页看清氢能的钱花在哪里、绿氢为什么还贵，以及施耐德站在链上的哪个位置。</p>
+        <div class="header-meta">
+          <span class="chip">栏目 <b>产业图谱</b></span>
+          <span class="chip">期号 <b>第 012 期</b></span>
+          <span class="chip">日期 <b>2026-12-04</b></span>
+          <span class="chip">视角 <b>成本结构 × 产业链</b></span>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <!-- KPI strip -->
+      <div class="kpis">
+        <div class="kpi">
+          <div class="v num">3,650<small> 万吨</small></div>
+          <div class="l">中国氢气产量 · 2024 年，全球最大产氢国</div>
+        </div>
+        <div class="kpi">
+          <div class="v num">&lt;1<small>%</small></div>
+          <div class="l">全球氢气中低排放占比 · 2024 年（IEA）</div>
+        </div>
+        <div class="kpi">
+          <div class="v num">22–25<small> 元/kg</small></div>
+          <div class="l">中国绿氢成本，灰氢 10–15 元/kg，约贵一倍</div>
+        </div>
+        <div class="kpi">
+          <div class="v num">574<small> 座</small></div>
+          <div class="l">中国已建成加氢站 · 2025 年底，燃料电池汽车累计销售近 4 万辆</div>
+        </div>
+      </div>
+
+      <!-- 一、名词解释 -->
+      <section>
+        <div class="sec-head"><span class="sec-no">01</span><h2>名词解释</h2><span class="sec-note">先把概念说清，再看链与钱</span></div>
+        <div class="card">
+          <p class="def"><b>氢能</b>：以氢气为载体的二次能源，本身不含碳，烧氢只排水。氢的价值不在“新”，而在<b>替</b>——替代炼化、合成氨、钢铁里烧掉的化石能源，替代柴油重卡里的油。按制取方式分三色：<b>灰氢</b>（煤 / 天然气制氢）、<b>蓝氢</b>（化石制氢 + 碳捕集）、<b>绿氢</b>（可再生能源电解水制氢，近零碳）。今天的氢，九成以上还是灰氢。</p>
+          <div class="grid-3">
+            <div class="term">
+              <h3>灰氢 / 蓝氢 / 绿氢 <span class="tag">按碳排分色</span></h3>
+              <p>灰氢最便宜，<span class="big num">10–15 元/kg</span>；绿氢最干净，也最贵，<span class="big num">22–25 元/kg</span>。蓝氢居中，成本里碳捕集占三成左右。</p>
+            </div>
+            <div class="term">
+              <h3>电解槽 <span class="tag">ALK / PEM / SOEC</span></h3>
+              <p>用电把水拆成氢和氧的设备。制 1 kg 绿氢耗电约 <span class="big num">50 kWh</span>——电价就是氢价。碱性（ALK）最成熟便宜，PEM 响应快，SOEC 效率最高但最不成熟。</p>
+            </div>
+            <div class="term">
+              <h3>燃料电池 <span class="tag">氢变回电</span></h3>
+              <p>氢与氧反应发电，只排水。氢燃料电池汽车累计销售近 <span class="big num">4 万辆</span>，全国已建成加氢站 <span class="big num">574 座</span>（2025 年底）。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 二、产业链图 -->
+      <section>
+        <div class="sec-head"><span class="sec-no">02</span><h2>产业链图</h2><span class="sec-note">绿色节点 = 施耐德所在环节</span></div>
+        <div class="card">
+          <div class="chain">
+            <div class="stage">
+              <div class="stage-title">上游 · 制氢与装备</div>
+              <div class="node"><h4>可再生能源</h4><p>风电 · 光伏 —— 绿氢的电从这里来</p></div>
+              <div class="node"><h4>电解槽</h4><p>阳光氢能 · 隆基氢能 · 明阳智能 · 考克利尔竞立</p></div>
+              <div class="node"><h4>化石能源制氢</h4><p>煤制氢 · 天然气重整：中石化 · 中石油</p></div>
+              <div class="node se"><h4>电气与自动化 ★<span class="se-badge">施耐德位置</span></h4><p>EcoStruxure Power &amp; Process：供电 + 工艺自动化</p></div>
+              <div class="node"><h4>储运装备</h4><p>高压气瓶 · 液氢 · 输氢管道</p></div>
+            </div>
+            <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12h15m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="stage">
+              <div class="stage-title">中游 · 储运与加注</div>
+              <div class="node"><h4>制氢厂</h4><p>中石化库车绿氢项目 2 万吨/年（2023 年投产）</p></div>
+              <div class="node"><h4>加氢站</h4><p>全国已建成 574 座，日加氢能力超 360 吨</p></div>
+              <div class="node"><h4>绿氨 / 绿醇合成</h4><p>氢的化工载体，便于储运与出口</p></div>
+              <div class="node"><h4>氢能管网与长管拖车</h4><p>高压气态为主，液氢与管道在起步</p></div>
+            </div>
+            <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12h15m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="stage">
+              <div class="stage-title">下游 · 用氢</div>
+              <div class="node">
+                <h4>需求结构（2024）</h4>
+                <div class="share">
+                  <span>合成氨</span><span class="bar" style="width:55%"></span><span class="sv num">26%</span>
+                  <span>石油炼化</span><span class="bar g2" style="width:34%"></span><span class="sv num">16%</span>
+                  <span>煤化工</span><span class="bar g3" style="width:23%"></span><span class="sv num">11%</span>
+                  <span>其他</span><span class="bar g4" style="width:100%"></span><span class="sv num">47%</span>
+                </div>
+                <p style="margin-top:8px">中国氢能联盟统计（经学术论文引用）；其他为推算</p>
+              </div>
+              <div class="node"><h4>交通</h4><p>燃料电池汽车累计销售近 4 万辆，以重卡、公交为主</p></div>
+              <div class="node"><h4>氢冶金与发电</h4><p>钢铁脱碳 · 氢燃气轮机 · 分布式供能</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 三、成本结构 -->
+      <section>
+        <div class="sec-head"><span class="sec-no">03</span><h2>成本结构</h2><span class="sec-note">钱的大头在哪里，决定了定价权在哪里</span></div>
+
+        <div class="grid-2">
+          <div class="card">
+            <p class="chart-title">图 A · 中国氢成本：绿氢约贵一倍 <span class="src">《2026年中国氢能产业发展白皮书》（经行业媒体整理）</span></p>
+            <p class="chart-sub">灰氢 10–15 元/kg，绿氢 22–25 元/kg；平价目标 10 元/kg，2030 年终端氢价目标低于 25 元/kg。</p>
+            <div class="hbar-row"><span class="name">灰氢</span><span class="hbar-track"><span class="hbar-fill range" style="width:60%;background:var(--bar-grey);--rw:33%"></span></span><span class="val num">10–15 元/kg</span></div>
+            <div class="hbar-row hl"><span class="name">绿氢</span><span class="hbar-track"><span class="hbar-fill range" style="width:100%;background:#3dcd58;--rw:12%"></span></span><span class="val num">22–25 元/kg</span></div>
+            <div class="hbar-row"><span class="name">平价目标</span><span class="hbar-track"><span class="hbar-fill" style="width:40%;background:var(--bar-grey)"></span></span><span class="val num">10 元/kg</span></div>
+            <div class="legend"><span><i style="background:#3dcd58"></i>绿氢</span><span><i style="background:#9aa39b"></i>灰氢 / 目标</span><span>斜纹为区间上沿</span></div>
+          </div>
+
+          <div class="card">
+            <p class="chart-title">图 B · 绿氢平准化成本构成 <span class="src">STR Energy；光伏制氢经济性报告</span></p>
+            <p class="chart-sub">电费是绝对大头：占绿氢总成本约 65–75%，电解槽设备摊销其次。</p>
+            <div class="hbar-row hl"><span class="name">电力</span><span class="hbar-track"><span class="hbar-fill range" style="width:100%;background:#3dcd58;--rw:13%"></span></span><span class="val num">65–75%</span></div>
+            <div class="hbar-row"><span class="name">电解槽设备摊销</span><span class="hbar-track"><span class="hbar-fill range" style="width:33%;background:var(--bar-grey);--rw:40%"></span></span><span class="val num">15–25%</span></div>
+            <div class="hbar-row"><span class="name">运维及其他</span><span class="hbar-track"><span class="hbar-fill range" style="width:20%;background:var(--bar-grey);--rw:33%"></span></span><span class="val num">10–15%</span></div>
+            <div class="legend"><span>条形按区间上限绘制，斜纹为区间跨度；三项中点合计约 100%</span></div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:14px">
+          <p class="chart-title">图 C · 电解槽成本：中国仅为海外约三分之一到二分之一 <span class="src">IEA《全球氢能评论（2025）》</span></p>
+          <p class="chart-sub">中国电解槽制造成本 600–1,200 美元/kW，海外 2,000–2,600 美元/kW；中国占全球电解槽装机约 60%。</p>
+          <div class="grid-2">
+            <div>
+              <div class="hbar-row hl"><span class="name">中国</span><span class="hbar-track"><span class="hbar-fill range" style="width:46%;background:#3dcd58;--rw:50%"></span></span><span class="val num">600–1,200 $/kW</span></div>
+              <div class="hbar-row"><span class="name">中国以外</span><span class="hbar-track"><span class="hbar-fill range" style="width:100%;background:var(--bar-grey);--rw:23%"></span></span><span class="val num">2,000–2,600 $/kW</span></div>
+              <p class="chart-sub" style="margin-top:8px">条形按区间上限绘制，斜纹为区间跨度。</p>
+            </div>
+            <div>
+              <div class="hbar-row"><span class="name">全球电解槽装机</span><span class="hbar-track"><span class="hbar-fill" style="width:5%;background:var(--bar-grey)"></span></span><span class="val num">约 2 GW</span></div>
+              <div class="hbar-row"><span class="name">全球制造产能</span><span class="hbar-track"><span class="hbar-fill" style="width:100%;background:#3d3f3d"></span></span><span class="val num">约 38 GW/年</span></div>
+              <p class="chart-sub" style="margin-top:8px">2024 年：制造产能约 38 GW/年，而当年底全球装机仅约 2 GW；2030 年制造产能规划 186 GW/年。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="verdict">
+          <div class="vrow">
+            <div class="stat"><div class="v num">60–80% <em>电费占比</em></div><div class="l">电力占绿氢运营成本的比重</div></div>
+            <div class="stat"><div class="v num">约 50 kWh <em>/ kg</em></div><div class="l">实际系统制 1 kg 绿氢耗电</div></div>
+            <div class="stat"><div class="v num">37 Mtpa</div><div class="l">2030 年低排放氢项目管线（上年预计 49 Mtpa）</div></div>
+          </div>
+          <p class="punch">电最贵，设备不贵；<span>绿氢的命门是电价，不是电解槽。</span></p>
+        </div>
+
+        <p class="meaning"><b>成本结构含义：</b>电费占绿氢成本六到八成，按约 50 kWh/kg 推算，电价每降 0.1 元，氢成本降约 5 元；电解槽中国成本仅为海外约三分之一到二分之一，设备降价空间已不大。绿氢平价的关键在便宜绿电与高利用小时数，电气与自动化节电直接降成本。</p>
+      </section>
+
+      <!-- 四、竞争格局 -->
+      <section>
+        <div class="sec-head"><span class="sec-no">04</span><h2>竞争格局</h2><span class="sec-note">主要玩家 · 一行定位 + 一个事实</span></div>
+        <div class="card" style="padding:8px 6px">
+          <div class="comp">
+            <div class="comp-row first">
+              <div class="co">施耐德电气<small>上游 · 电气 + 自动化</small></div>
+              <p><b>EcoStruxure Power &amp; Process</b> 覆盖绿氢厂供电与工艺自动化；与微软、h2e POWER 合作印度首个全自主 SOEC 系统，<b>节电 up to 10%</b>；Wilo H2Powerplant 合作示范。</p>
+            </div>
+            <div class="comp-row">
+              <div class="co">阳光氢能<small>电解槽</small></div>
+              <p>2026 年上半年中国电解槽订单份额 <b>35%</b>，断层第一，约等于第二名（青骐骥 15%）的 2.3 倍 <span class="src-inline">（S&amp;P Global）</span>。</p>
+            </div>
+            <div class="comp-row">
+              <div class="co">中国石化<small>制氢 + 加氢网络</small></div>
+              <p>库车绿氢项目 <b>2 万吨/年</b>（2023 年投产，全球最大绿氢项目之一）；国内最大加氢站网络运营方之一。</p>
+            </div>
+            <div class="comp-row">
+              <div class="co">thyssenkrupp nucera<small>碱性电解槽</small></div>
+              <p>全球碱性电解槽龙头；2025 财年绿氢业务收入 <b>4.59 亿欧元</b>，同比下滑 12%。</p>
+            </div>
+            <div class="comp-row">
+              <div class="co">Bloom Energy<small>SOEC 燃料电池 + 电解槽</small></div>
+              <p>美国固态氧化物路线代表；2025 年收入 <b>20.2 亿美元（+37%）</b>，氢能上市公司中规模最大。</p>
+            </div>
+            <div class="comp-row">
+              <div class="co">Plug Power<small>PEM 电解槽 + 液氢</small></div>
+              <p>2025 年收入 <b>7.1 亿美元（+13%）</b>，电解槽发货超 <b>300 MW</b>，同时自产自销液氢。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 五、驱动与风险 -->
+      <section>
+        <div class="sec-head"><span class="sec-no">05</span><h2>驱动与风险</h2></div>
+        <div class="grid-2">
+          <div class="card dr">
+            <h3><span style="color:var(--green-ink)">▲</span> 三大驱动</h3>
+            <ul>
+              <li><b>政策定调。</b>2026 年《政府工作报告》首提“未来能源”；氢能综合应用试点启动，2030 年目标燃料电池汽车 10 万辆、终端氢价低于 25 元/kg <span class="src-inline">（工信部等三部门 2026-03）</span>。</li>
+              <li><b>成本曲线下行。</b>中国电解槽成本仅为海外约三分之一到二分之一；2023–2025 年中国能建电解槽集采价累计降约 30% <span class="src-inline">（经行业媒体整理）</span>。</li>
+              <li><b>需求后置放量。</b>中国氢能联盟预计 2060 年中国氢能需求 1.3 亿吨，占终端能源消费 20%；近期需求仍由工业主导，交通与电力是增量。</li>
+            </ul>
+          </div>
+          <div class="card dr risk">
+            <h3><span style="color:var(--risk)">●</span> 三大风险</h3>
+            <ul>
+              <li><b>成本缺口。</b>绿氢 22–25 元/kg 对灰氢 10–15 元/kg，价差约一倍；IEA 把 2030 年低排放氢项目管线从 49 Mtpa 下调至 37 Mtpa。</li>
+              <li><b>储运瓶颈。</b>储运成本约 8.5–9 元/kg，500 公里时跃升至 20 元以上，氢到终端用户手里还要再加一段钱 <span class="src-inline">（经行业媒体整理）</span>。</li>
+              <li><b>产能过剩。</b>全球电解槽制造产能约 38 GW/年（2024 年），而当年底全球装机仅约 2 GW，设备商先进入整合期 <span class="src-inline">（IEA）</span>。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 六、施耐德位置 -->
+      <section>
+        <div class="sec-head"><span class="sec-no">06</span><h2>施耐德位置</h2><span class="sec-note">收尾结论</span></div>
+        <div class="position">
+          <div class="pos-grid">
+            <div class="pos-item">
+              <h3>位置</h3>
+              <p>绿氢厂的“供电 + 自动化”底座——EcoStruxure Power &amp; Process 把可再生能源供电、电解槽工艺与用氢单元统一管起来，卖的是让绿氢厂跑得稳、耗电少的系统。</p>
+            </div>
+            <div class="pos-item">
+              <h3>赚哪部分钱</h3>
+              <p>电气设备 + 自动化软件 + 服务的钱。电费占绿氢成本六到八成，自动化节电直接降成本，这是电气商在氢能链上最硬的价值主张。</p>
+            </div>
+            <div class="pos-item">
+              <h3>传导链条</h3>
+              <p>风光装机 → 电解槽招标 → 绿氢项目最终投资决定 → 电气与自动化订单；项目管线收缩先压设备商订单，电气订单跟在项目落地之后。</p>
+            </div>
+            <div class="pos-item">
+              <h3>数字锚点</h3>
+              <div class="anchors">
+                <span class="anchor"><b class="num">节电 up to 10%</b><br />h2e POWER SOEC 自主控制合作</span>
+                <span class="anchor"><b class="num">最高降 15%</b><br />电—工艺一体化可降项目资本成本</span>
+                <span class="anchor"><b class="num">10 吨/年</b><br />Wilo H2Powerplant 示范项目绿氢产量</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap footer-in">
+        <h2>数据来源</h2>
+        <ol>
+          <li><b>IEA</b>《全球氢能评论（2025）》：全球氢需求 2024 年近 100 Mt，低排放占比不足 1%；全球电解槽装机 2024 年底约 2 GW，中国占约 60%；电解槽制造成本中国 600–1,200 美元/kW、海外 2,000–2,600 美元/kW；全球电解槽制造产能约 38 GW/年、2030 年规划 186 GW/年；2030 年低排放氢项目管线 37 Mtpa（上年预计 49 Mtpa），已获最终投资决定 4.2 Mtpa。</li>
+          <li><b>中国氢能联盟</b>（经 IEA 与行业媒体引用）：中国 2024 年氢气产量约 3,650 万吨，全球最大产氢国；2060 年中国氢能需求预计 1.3 亿吨，占终端能源消费 20%。</li>
+          <li><b>国家发展改革委、国家能源局</b>《氢能产业发展中长期规划（2021-2035年）》（2022-03）：2025 年目标燃料电池汽车保有量约 5 万辆、可再生能源制氢 10–20 万吨/年、CO2 减排 100–200 万吨/年；2030 年形成较为完备的清洁能源制氢及应用体系。</li>
+          <li><b>工业和信息化部等三部门</b>氢能综合应用试点通函（2026-03-16，新华社）：2025 年底燃料电池汽车累计销售近 4 万辆、已建成加氢站 574 座、日加氢能力超 360 吨；2030 年目标燃料电池汽车 10 万辆、终端氢价低于 25 元/kg、优势地区 15 元/kg。</li>
+          <li><b>《2026年中国氢能产业发展白皮书》</b>（经行业媒体整理）：绿氢成本 22–25 元/kg、灰氢 10–15 元/kg、平价目标 10 元/kg。</li>
+          <li><b>Renewable and Sustainable Energy Reviews</b>（2026 年第 229 卷）：电力约占绿氢运营成本 60–80%；碱性电解槽初始投资 500–1,200 美元/kW、PEM 1,000–2,000 美元/kW。</li>
+          <li><b>STR Energy</b>《Green Hydrogen Economics》：实际系统制 1 kg 绿氢耗电 50–55 kWh，电力占平准化成本约 65–75%。</li>
+          <li><b>《2026光伏制氢项目经济性测算报告》</b>（经人人文库）：LCOH 构成电力 60–75%、电解槽 CAPEX 15–25%、运维及其他 10–15%。</li>
+          <li><b>S&amp;P Global</b>《Quarterly Power-to-X 报告（2026年第二季度）》（经行业媒体）：2026 年上半年中国电解槽订单约 1,062 MW，同比下滑约 29%；阳光氢能订单份额 35% 第一，第二名青骐骥 15%，TOP10 合计约 91%。</li>
+          <li><b>中国氢能联盟统计</b>（经《气候变化研究进展》论文引用）：2024 年中国工业用氢结构合成氨 26%、石油炼化 16%、煤化工 11%，其他为推算（100% − 前三项）。</li>
+          <li><b>Schneider Electric 官方</b>（blog.se.com 2023-03；EcoStruxure Power &amp; Process 白皮书）：绿氢厂“供电—核心生产—用氢”三段架构；电—工艺一体化可降低项目资本成本最高 15%。</li>
+          <li><b>行业媒体</b>（industrialautomationindia；fuelcellsworks）：施耐德 × 微软 × h2e POWER 印度首个全自主 SOEC 系统，节电 up to 10%；Wilo H2Powerplant（多特蒙德）年产绿氢 10 吨，EcoStruxure Microgrid Advisor 与 Automation Expert。</li>
+          <li><b>世界能源网</b>（引述彭博）：中石化库车绿氢项目 2 万吨/年，2023 年中投产，全球最大绿氢项目之一。</li>
+          <li><b>Cleantech Journal</b>（公司年报整理）：thyssenkrupp nucera 2025 财年绿氢业务收入 4.59 亿欧元（约 5.19 亿美元）；Bloom Energy 2025 年收入 20.2 亿美元（+37%）；Plug Power 2025 年收入 7.1 亿美元（+13%），电解槽发货超 300 MW。</li>
+        </ol>
+        <p class="foot-note">产业图谱 · 第 012 期 · 2026-12-04。数字均为已发布来源的原文口径，预测值标注为预计；推算值已在图中注明。</p>
+      </div>
+    </footer>
+  </body>
+</html>
