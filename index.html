@@ -150,14 +150,6 @@
   .maRow{display:flex;gap:10px;align-items:baseline;justify-content:space-between;padding:7px 0;border-top:1px solid #f0f1f3;font-size:14px}
   .maRow:first-of-type{border-top:0}
   .maName{font-weight:700}
-  .guessBtns{display:flex;gap:12px;margin:10px 0}
-  .guessBtns button{flex:1;font-size:16px;font-weight:700;padding:12px;border-radius:10px;cursor:pointer}
-  #guessUp{border:2px solid #d23c3c;color:#d23c3c;background:#fff}
-  #guessDown{border:2px solid #1d9e4b;color:#1d9e4b;background:#fff}
-  #guessUp.picked{background:#d23c3c;color:#fff}
-  #guessDown.picked{background:#1d9e4b;color:#fff}
-  .guessBtns button:disabled{opacity:.55;cursor:default}
-  .guessResult{font-size:14px;margin-top:4px}
   .themeBtn{font-size:13px;padding:6px 12px}
   html.light header{background:#e9f5ec;color:#22252a}
   html.light header .sub{color:#555}
@@ -230,11 +222,6 @@
 
 
 
-  <div class="section" id="guessSection"><h2>明日铜价竞猜</h2>
-    <p class="tag">凭直觉选一个方向，选择只保存在本机浏览器，不上传、不计分。</p>
-    <div class="guessBtns"><button type="button" id="guessUp">↑ 看涨</button><button type="button" id="guessDown">↓ 看跌</button></div>
-    <p id="guessResult" class="guessResult" aria-live="polite"></p>
-  </div>
 
   <footer id="footerBox"></footer>
 </div>
@@ -778,34 +765,6 @@ function render(){
   countUp();
 }
 render();
-// 明日铜价竞猜：选择只保存在本机浏览器，不上传、不计分。
-const GUESS_KEY = 'fd-guess';
-function guessDate(){ return ED[ED.length - 1].date; }
-function loadGuess(){
-  try{
-    const g = JSON.parse(localStorage.getItem(GUESS_KEY) || 'null');
-    if(g && g.date === guessDate()) return g.choice;
-  }catch(err){}
-  return null;
-}
-function renderGuess(){
-  const choice = loadGuess();
-  const up = document.getElementById('guessUp');
-  const down = document.getElementById('guessDown');
-  const res = document.getElementById('guessResult');
-  if(!up || !down || !res) return;
-  up.disabled = !!choice; down.disabled = !!choice;
-  up.classList.toggle('picked', choice === 'up');
-  down.classList.toggle('picked', choice === 'down');
-  res.textContent = choice ? '已记录：' + (choice === 'up' ? '看涨' : '看跌') + '。明日价格见日报。' : '';
-}
-function saveGuess(c){
-  try{ localStorage.setItem(GUESS_KEY, JSON.stringify({date: guessDate(), choice: c})); }catch(err){}
-  renderGuess();
-}
-document.getElementById('guessUp').onclick = () => saveGuess('up');
-document.getElementById('guessDown').onclick = () => saveGuess('down');
-renderGuess();
 // 深/浅色切换：默认深色工业风，选择保存在本机浏览器。
 function applyTheme(){
   const light = document.documentElement.classList.contains('light');
