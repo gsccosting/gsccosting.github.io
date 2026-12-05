@@ -211,9 +211,6 @@
 
   <div class="section"><h2>今日解读</h2>
     <div class="cfo"><h2>市场解读</h2><div id="cfoBox"></div></div>
-    <h3 class="subhead">纳指分析</h3>
-    <div id="nasdaqBox"></div>
-    <div id="pmiBox" style="display:none"></div>
   </div>
 
   <div class="section"><h2>前瞻与风险</h2><div id="riskBox"></div><div id="countdownBox"></div><div id="timeline"></div></div>
@@ -785,10 +782,7 @@ function render(){
   document.getElementById('cfoBox').innerHTML = interpretationHTML(e)
     || (e.cfo || []).map((line, i) =>
     line ? '<p><b>' + ['真相','行业','影响'][i] + '：</b>' + esc(line) + '</p>' : '').join('');
-  document.getElementById('nasdaqBox').innerHTML = '<p>' + esc(e.nasdaqAnalysis || '—') + '</p>';
-  const pmiBox = document.getElementById('pmiBox');
-  if(e.pmiOrMacro){ pmiBox.style.display = ''; pmiBox.innerHTML = '<h3 class="subhead">宏观 / PMI</h3><p>' + esc(e.pmiOrMacro) + '</p>'; }
-  else { pmiBox.style.display = 'none'; pmiBox.innerHTML = ''; }
+  // Nasdaq/macro prose blocks removed 2026-12-05: redundant with interpretation pill rows; fields stay in archive for the Daily.
   const rl = e.riskLamps || {};
   document.getElementById('riskBox').innerHTML =
     lampHTML('白银', rl.silver) + lampHTML('铜', rl.copper)
