@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>新能源汽车产业图谱 · 产业图谱 013</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Archivo:wght@600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --green: #3dcd58;
+        --green-deep: #0f7a2c;
+        --green-ink: #0b6b27;
+        --green-soft: #e7f9ec;
+        --bg: #f2f3f1;
+        --card: #ffffff;
+        --ink: #1c1f1c;
+        --muted: #5c665e;
+        --faint: #8a938b;
+        --line: #dde2dc;
+        --dark: #171a17;
+        --dark-2: #22261f;
+        --bar-grey: #9aa39b;
+        --bar-mid: #c9cfc8;
+        --risk: #c2410c;
+        --risk-soft: #fdf1e7;
+        --shadow: 0 1px 2px rgba(20, 30, 20, .05), 0 4px 14px rgba(20, 30, 20, .05);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --green-ink: #4fe073;
+          --green-soft: #14301c;
+          --bg: #101210;
+          --card: #1a1d1a;
+          --ink: #ecefec;
+          --muted: #a7b0a7;
+          --faint: #7d877d;
+          --line: #2c322c;
+          --bar-grey: #6d766d;
+          --bar-mid: #454c45;
+          --risk: #fb923c;
+          --risk-soft: #33200f;
+          --shadow: 0 1px 2px rgba(0,0,0,.4), 0 4px 14px rgba(0,0,0,.3);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+        font-size: 15px;
+        line-height: 1.65;
+      }
+      .num { font-family: "Archivo", "Noto Sans SC", sans-serif; font-variant-numeric: tabular-nums; letter-spacing: .01em; }
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- Header ---------- */
+      header {
+        background: var(--dark);
+        color: #f2f4f2;
+        border-bottom: 4px solid var(--green);
+      }
+      .header-in { padding: 30px 0 26px; }
+      .kicker {
+        font-family: "Archivo", sans-serif;
+        font-size: 12px; font-weight: 700;
+        letter-spacing: .28em;
+        color: var(--green);
+        margin: 0 0 12px;
+      }
+      h1 { font-size: clamp(28px, 5vw, 42px); font-weight: 900; line-height: 1.2; margin: 0 0 10px; letter-spacing: .01em; }
+      .header-sub { margin: 0; color: #b9c2b9; font-size: 14px; max-width: 720px; }
+      .header-meta { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+      .chip {
+        font-size: 12px; color: #d7ddd7;
+        border: 1px solid #3a403a; border-radius: 999px;
+        padding: 4px 12px; white-space: nowrap;
+      }
+      .chip b { color: var(--green); font-weight: 700; }
+
+      /* ---------- KPI strip ---------- */
+      .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 22px 0 6px; }
+      .kpi {
+        background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--green);
+        border-radius: 6px; padding: 16px 18px 14px; box-shadow: var(--shadow);
+      }
+      .kpi .v { font-size: clamp(24px, 3vw, 32px); font-weight: 800; line-height: 1.15; }
+      .kpi .v small { font-size: 14px; font-weight: 700; color: var(--muted); }
+      .kpi .v .up { color: var(--green-ink); font-size: 16px; font-weight: 800; }
+      .kpi .l { margin-top: 6px; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+
+      /* ---------- Sections ---------- */
+      section { margin: 34px 0 0; }
+      .sec-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px; }
+      .sec-no {
+        font-family: "Archivo", sans-serif; font-weight: 800; font-size: 13px;
+        background: var(--green); color: #0c2412;
+        padding: 3px 9px; border-radius: 4px; letter-spacing: .08em;
+      }
+      h2 { font-size: 21px; font-weight: 900; margin: 0; }
+      .sec-note { font-size: 12.5px; color: var(--faint); margin-left: auto; text-align: right; }
+      .card {
+        background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+        box-shadow: var(--shadow); padding: 20px 22px;
+      }
+      .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+      .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+      .def { font-size: 16px; line-height: 1.8; margin: 0 0 16px; }
+      .def b { color: var(--green-ink); }
+      .term h3 { margin: 0 0 6px; font-size: 15px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+      .term h3 .tag { font-family: "Archivo", sans-serif; font-size: 11px; font-weight: 700; color: var(--green-ink); background: var(--green-soft); border-radius: 4px; padding: 2px 7px; letter-spacing: .06em; }
+      .term p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.7; }
+      .term .big { font-size: 22px; font-weight: 800; color: var(--ink); }
+
+      /* ---------- Chain diagram ---------- */
+      .chain { display: grid; grid-template-columns: 1.25fr 34px 1fr 34px 1fr; align-items: stretch; }
+      .stage { display: flex; flex-direction: column; gap: 10px; }
+      .stage-title {
+        font-weight: 900; font-size: 14px; letter-spacing: .12em;
+        display: flex; align-items: center; gap: 8px; margin-bottom: 2px;
+      }
+      .stage-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+      .node {
+        border: 1px solid var(--line); border-radius: 6px; padding: 10px 13px;
+        background: var(--card); flex: 1;
+      }
+      .node h4 { margin: 0 0 3px; font-size: 14px; font-weight: 800; }
+      .node p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+      .node.se { border-color: var(--green); background: var(--green-soft); border-width: 1.5px; }
+      .node.se h4 { color: var(--green-ink); }
+      .se-badge {
+        display: inline-block; font-size: 11px; font-weight: 700; color: #0c2412;
+        background: var(--green); border-radius: 4px; padding: 1px 7px; margin-left: 6px; vertical-align: 2px;
+      }
+      .arrow { display: flex; align-items: center; justify-content: center; color: var(--green); }
+      .arrow svg { width: 26px; height: 26px; }
+      .share { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 10px; align-items: center; margin-top: 6px; font-size: 12.5px; }
+      .share .bar { height: 8px; border-radius: 4px; background: var(--green); min-width: 4px; }
+      .share .bar.g2 { background: #57a773; } .share .bar.g3 { background: #8fb996; } .share .bar.g4 { background: #c3d6c6; }
+      .share .sv { font-weight: 800; }
+
+      /* ---------- Charts ---------- */
+      .chart-title { font-size: 14px; font-weight: 800; margin: 0 0 4px; }
+      .chart-title .src { font-weight: 500; font-size: 12px; color: var(--faint); }
+      .chart-sub { font-size: 12.5px; color: var(--muted); margin: 0 0 12px; }
+      figure { margin: 0; }
+      svg text { font-family: "Noto Sans SC", "PingFang SC", sans-serif; }
+      .hbar-row { display: grid; grid-template-columns: 118px 1fr 74px; gap: 10px; align-items: center; padding: 5px 0; font-size: 13px; }
+      .hbar-row .name { font-weight: 500; }
+      .hbar-track { height: 20px; background: var(--bg); border-radius: 4px; position: relative; overflow: hidden; }
+      .hbar-fill { position: absolute; inset: 0 auto 0 0; border-radius: 4px; }
+      .hbar-fill.range::after {
+        content: ""; position: absolute; top: 0; bottom: 0; right: 0;
+        width: var(--rw, 10%); background: repeating-linear-gradient(45deg, rgba(255,255,255,.45) 0 5px, transparent 5px 10px);
+      }
+      .hbar-row .val { font-weight: 800; text-align: right; }
+      .hbar-row.hl .name { color: var(--green-ink); font-weight: 800; }
+      .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted); margin-top: 10px; }
+      .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+
+      .verdict {
+        margin-top: 14px; background: var(--dark); color: #eef2ee; border-radius: 8px;
+        padding: 22px 24px; border-left: 5px solid var(--green);
+      }
+      .verdict .vrow { display: flex; flex-wrap: wrap; gap: 18px 44px; margin-bottom: 14px; }
+      .verdict .stat .v { font-size: 26px; font-weight: 800; color: #fff; }
+      .verdict .stat .v em { font-style: normal; color: var(--green); font-size: 15px; font-weight: 700; }
+      .verdict .stat .l { font-size: 12.5px; color: #aeb8ae; }
+      .verdict .punch { font-size: clamp(19px, 3vw, 25px); font-weight: 900; margin: 0; line-height: 1.45; }
+      .verdict .punch span { color: var(--green); }
+      .meaning { margin-top: 14px; font-size: 14px; line-height: 1.8; background: var(--green-soft); border-radius: 8px; padding: 16px 20px; }
+      .meaning b { color: var(--green-ink); }
+
+      /* ---------- Competition ---------- */
+      .comp { display: flex; flex-direction: column; }
+      .comp-row {
+        display: grid; grid-template-columns: 150px 1fr; gap: 6px 18px;
+        padding: 13px 16px; border-bottom: 1px solid var(--line); align-items: baseline;
+      }
+      .comp-row:last-child { border-bottom: none; }
+      .comp-row .co { font-weight: 900; font-size: 15.5px; }
+      .comp-row .co small { display: block; font-weight: 500; font-size: 12px; color: var(--muted); margin-top: 2px; }
+      .comp-row p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.65; }
+      .comp-row p b { color: var(--ink); font-weight: 700; }
+      .comp-row.first { background: var(--green-soft); border-radius: 6px; border-bottom-color: transparent; }
+      .comp-row.first .co { color: var(--green-ink); }
+
+      /* ---------- Drivers & risks ---------- */
+      .dr h3 { margin: 0 0 10px; font-size: 15px; font-weight: 900; display: flex; align-items: center; gap: 8px; }
+      .dr ul { list-style: none; margin: 0; padding: 0; }
+      .dr li { padding: 10px 0 10px 22px; position: relative; font-size: 13.5px; line-height: 1.7; color: var(--muted); border-top: 1px dashed var(--line); }
+      .dr li:first-of-type { border-top: none; padding-top: 2px; }
+      .dr li b { color: var(--ink); }
+      .dr li::before { content: ""; position: absolute; left: 2px; top: 17px; width: 8px; height: 8px; border-radius: 2px; background: var(--green); }
+      .dr li:first-of-type::before { top: 9px; }
+      .dr.risk li::before { background: var(--risk); border-radius: 50%; }
+      .dr.risk { background: var(--card); }
+      .src-inline { color: var(--faint); font-size: 12px; }
+
+      /* ---------- Schneider position ---------- */
+      .position { border: 1.5px solid var(--green); border-radius: 8px; background: var(--card); box-shadow: var(--shadow); padding: 22px 24px; }
+      .pos-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; }
+      .pos-item h3 { margin: 0 0 5px; font-size: 13px; font-weight: 900; color: var(--green-ink); letter-spacing: .06em; }
+      .pos-item p { margin: 0; font-size: 14px; line-height: 1.75; }
+      .pos-item .anchors { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+      .anchor { background: var(--green-soft); border-radius: 6px; padding: 8px 12px; font-size: 12.5px; line-height: 1.5; }
+      .anchor b { font-size: 15px; }
+
+      /* ---------- Footer ---------- */
+      footer { margin-top: 44px; background: var(--dark); color: #c6cec6; }
+      .footer-in { padding: 28px 0 34px; }
+      footer h2 { color: #fff; font-size: 15px; margin-bottom: 12px; }
+      footer ol { margin: 0; padding-left: 20px; font-size: 12px; line-height: 1.75; color: #9aa79a; }
+      footer ol li { margin-bottom: 7px; }
+      footer ol b { color: #d5dcd5; font-weight: 700; }
+      .foot-note { margin-top: 18px; padding-top: 14px; border-top: 1px solid #333833; font-size: 12px; color: #7e8a7e; }
+
+      /* ---------- Responsive ---------- */
+      @media (max-width: 900px) {
+        .kpis { grid-template-columns: 1fr 1fr; }
+        .grid-3 { grid-template-columns: 1fr; }
+        .grid-2, .pos-grid { grid-template-columns: 1fr; }
+        .chain { grid-template-columns: 1fr; }
+        .arrow { transform: rotate(90deg); padding: 2px 0; }
+        .comp-row { grid-template-columns: 1fr; gap: 2px; }
+        .sec-note { display: none; }
+        .hbar-row { grid-template-columns: 96px 1fr 64px; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap header-in">
+        <p class="kicker">NOMI · FINANCE DAILY — 产业图谱 · 013</p>
+        <h1>新能源汽车产业图谱</h1>
+        <p class="header-sub">从名词、产业链、成本结构到竞争格局，一页看清新能源汽车的钱花在哪里、电池为什么是定价权，以及施耐德站在链上的哪个位置。</p>
+        <div class="header-meta">
+          <span class="chip">栏目 <b>产业图谱</b></span>
+          <span class="chip">期号 <b>第 013 期</b></span>
+          <span class="chip">日期 <b>2026-12-05</b></span>
+          <span class="chip">视角 <b>成本结构 × 产业链</b></span>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <!-- KPI strip -->
+      <div class="kpis">
+        <div class="kpi">
+          <div class="v num">1,478<small> 万辆</small></div>
+          <div class="l">中国新能源汽车销量 · 2025 年 1–11 月，同比 +31.2%</div>
+        </div>
+        <div class="kpi">
+          <div class="v num">47.5<small>%</small></div>
+          <div class="l">新能源汽车占新车销量 · 2025 年 1–11 月；11 月单月 53.2%</div>
+        </div>
+        <div class="kpi">
+          <div class="v num">1,700<small> 万辆+</small></div>
+          <div class="l">全球电动车销量 · 2024 年（IEA），占全球新车销量 20% 以上</div>
+        </div>
+        <div class="kpi">
+          <div class="v num">108<small> 美元/kWh</small></div>
+          <div class="l">锂电池包均价 · 2025 年（BNEF），创纪录新低</div>
+        </div>
+      </div>
+
+      <!-- 一、名词解释 -->
+      <section>
+        <div class="sec-head"><span class="sec-no">01</span><h2>名词解释</h2><span class="sec-note">先把概念说清，再看链与钱</span></div>
+        <div class="card">
+          <p class="def"><b>新能源汽车</b>：以电驱动为主的汽车统称，工信部口径包括<b>纯电动、插电式混合动力（含增程式）与燃料电池</b>三类。核心变化不在动力形式，而在成本结构——<b>电池取代发动机成为最贵的部件</b>，软件与补能重新定义用车成本。截至 2024 年底，全国新能源汽车保有量 <b>3,140 万辆</b>，占汽车总量的 8.9%（公安部）。</p>
+          <div class="grid-3">
+            <div class="term">
+              <h3>BEV 纯电动 <span class="tag">只用电</span></h3>
+              <p>仅靠动力电池驱动，没有发动机。2024 年中国新能源汽车销量中纯电动约占 <span class="big num">60%</span>，插电混动约占 40%（中汽协数据，经 SMM 整理）。</p>
+            </div>
+            <div class="term">
+              <h3>PHEV / 增程式 <span class="tag">油电两套</span></h3>
+              <p>电池加燃油发电两套动力，可充电、可加油。插混份额从 2023 年约 30% 升至 2024 年约 <span class="big num">40%</span>，是近两年增长最快的分支。</p>
+            </div>
+            <div class="term">
+              <h3>渗透率 <span class="tag">新车占比</span></h3>
+              <p>新能源汽车销量占新车总销量。2024 年 <span class="big num">40.9%</span>，2025 年 1–11 月 47.5%，2025 年 11 月单月 53.2%（中汽协）。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 二、产业链图 -->
+      <section>
+        <div class="sec-head"><span class="sec-no">02</span><h2>产业链图</h2><span class="sec-note">绿色节点 = 施耐德所在环节</span></div>
+        <div class="card">
+          <div class="chain">
+            <div class="stage">
+              <div class="stage-title">上游 · 材料与零部件</div>
+              <div class="node"><h4>矿产与电池材料</h4><p>锂 / 镍 / 钴 / 石墨；正极、负极、隔膜、电解液</p></div>
+              <div class="node"><h4>电池材料企业</h4><p>正极：容百科技 · 当升科技 · 德方纳米；负极：璞泰来 · 贝特瑞；隔膜：恩捷股份；电解液：天赐材料</p></div>
+              <div class="node"><h4>电机与电控</h4><p>汇川技术 · 卧龙电驱 · 精进电动</p></div>
+              <div class="node"><h4>功率半导体</h4><p>英飞凌 · 斯达半导 · 比亚迪半导体</p></div>
+              <div class="node se"><h4>工厂供配电与自动化 ★<span class="se-badge">施耐德位置</span></h4><p>整车厂与电池厂的配电、自动化与能源管理</p></div>
+            </div>
+            <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12h15m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="stage">
+              <div class="stage-title">中游 · 电池与整车</div>
+              <div class="node"><h4>动力电池</h4><p>宁德时代 · 比亚迪 · LG 新能源 · 中创新航；全球装机 CATL 37.9% / BYD 17.2%</p></div>
+              <div class="node"><h4>整车制造</h4><p>比亚迪 · 特斯拉 · 吉利 · 长安 · 奇瑞 · 理想 / 零跑</p></div>
+              <div class="node"><h4>智能化</h4><p>智驾芯片与软件：英伟达 · 地平线 · 华为乾崑</p></div>
+              <div class="node"><h4>电池回收</h4><p>退役电池梯次利用与再生利用：格林美 · 邦普循环</p></div>
+            </div>
+            <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12h15m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="stage">
+              <div class="stage-title">下游 · 销售与补能</div>
+              <div class="node">
+                <h4>销量结构（2024）</h4>
+                <div class="share">
+                  <span>纯电动</span><span class="bar" style="width:100%"></span><span class="sv num">60%</span>
+                  <span>插电混动</span><span class="bar g2" style="width:67%"></span><span class="sv num">40%</span>
+                </div>
+                <p style="margin-top:8px">中汽协数据，经 SMM 整理</p>
+              </div>
+              <div class="node"><h4>出口</h4><p>2024 年 128.4 万辆（+6.7%）；2025 年 1–11 月 231.5 万辆，同比翻倍</p></div>
+              <div class="node se"><h4>充换电基础设施 ★<span class="se-badge">施耐德位置</span></h4><p>EVlink Pro AC / DC + EcoStruxure 负荷管理；全国充换电基础设施累计 1,281.8 万台（2024 年底）</p></div>
+              <div class="node"><h4>用车服务</h4><p>换电（蔚来）· 保险与二手车 · 充电运营（特来电 · 星星充电）</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 三、成本结构 -->
+      <section>
+        <div class="sec-head"><span class="sec-no">03</span><h2>成本结构</h2><span class="sec-note">钱的大头在哪里，决定了定价权在哪里</span></div>
+
+        <div class="grid-2">
+          <div class="card">
+            <p class="chart-title">图 A · 锂电池包均价走势 <span class="src">BloombergNEF 电池价格调查</span></p>
+            <p class="chart-sub">2024 年跌 20%，为 2017 年以来最大单年跌幅；纯电车型电池包 2024 年 97 美元/kWh，首次低于 100 美元。</p>
+            <div class="hbar-row"><span class="name">2020</span><span class="hbar-track"><span class="hbar-fill" style="width:93%;background:var(--bar-grey)"></span></span><span class="val num">140 $/kWh</span></div>
+            <div class="hbar-row"><span class="name">2021</span><span class="hbar-track"><span class="hbar-fill" style="width:87%;background:var(--bar-grey)"></span></span><span class="val num">132 $/kWh</span></div>
+            <div class="hbar-row"><span class="name">2022</span><span class="hbar-track"><span class="hbar-fill" style="width:100%;background:var(--bar-grey)"></span></span><span class="val num">151 $/kWh</span></div>
+            <div class="hbar-row"><span class="name">2023</span><span class="hbar-track"><span class="hbar-fill" style="width:92%;background:var(--bar-grey)"></span></span><span class="val num">139 $/kWh</span></div>
+            <div class="hbar-row hl"><span class="name">2024</span><span class="hbar-track"><span class="hbar-fill" style="width:76%;background:#3dcd58"></span></span><span class="val num">115 $/kWh</span></div>
+            <div class="hbar-row hl"><span class="name">2025</span><span class="hbar-track"><span class="hbar-fill" style="width:72%;background:#3dcd58"></span></span><span class="val num">108 $/kWh</span></div>
+            <div class="legend"><span>BNEF 预计 2026 年均价跌破 100 美元/kWh</span></div>
+          </div>
+
+          <div class="card">
+            <p class="chart-title">图 B · 电池包成本拆分 <span class="src">GGII；Visual Capitalist（2021 年数据，二手引用）</span></p>
+            <p class="chart-sub">动力电池约占整车成本 30–40%；电芯约占电池包成本 77%，正极约占电芯成本一半。</p>
+            <div class="hbar-row hl"><span class="name">动力电池 / 整车</span><span class="hbar-track"><span class="hbar-fill range" style="width:40%;background:#3dcd58;--rw:25%"></span></span><span class="val num">30–40%</span></div>
+            <div class="hbar-row"><span class="name">电芯 / 电池包</span><span class="hbar-track"><span class="hbar-fill" style="width:77%;background:#3d3f3d"></span></span><span class="val num">约 77%</span></div>
+            <p class="chart-sub" style="margin-top:10px">电芯成本内部分拆：</p>
+            <div class="hbar-row hl"><span class="name">正极</span><span class="hbar-track"><span class="hbar-fill" style="width:100%;background:#3dcd58"></span></span><span class="val num">约 51%</span></div>
+            <div class="hbar-row"><span class="name">制造与折旧</span><span class="hbar-track"><span class="hbar-fill" style="width:47%;background:var(--bar-grey)"></span></span><span class="val num">约 24%</span></div>
+            <div class="hbar-row"><span class="name">负极</span><span class="hbar-track"><span class="hbar-fill" style="width:24%;background:var(--bar-grey)"></span></span><span class="val num">约 12%</span></div>
+            <div class="hbar-row"><span class="name">隔膜</span><span class="hbar-track"><span class="hbar-fill" style="width:14%;background:var(--bar-grey)"></span></span><span class="val num">约 7%</span></div>
+            <div class="hbar-row"><span class="name">电解液</span><span class="hbar-track"><span class="hbar-fill" style="width:8%;background:var(--bar-grey)"></span></span><span class="val num">约 4%</span></div>
+            <div class="legend"><span>电芯内各项合计因四舍五入略超 100%，其余约 3% 为其他材料</span></div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:14px">
+          <p class="chart-title">图 C · 动力电池装机格局 <span class="src">SNE Research 2024；中国汽车动力电池产业创新联盟 2024</span></p>
+          <p class="chart-sub">全球装机 894.4 GWh（+27.2%）；中国装车 548.4 GWh（+41.5%），其中磷酸铁锂 409.0 GWh，占 74.6%。</p>
+          <div class="grid-2">
+            <div>
+              <div class="hbar-row hl"><span class="name">宁德时代</span><span class="hbar-track"><span class="hbar-fill" style="width:100%;background:#3dcd58"></span></span><span class="val num">37.9%</span></div>
+              <div class="hbar-row"><span class="name">比亚迪</span><span class="hbar-track"><span class="hbar-fill" style="width:45%;background:var(--bar-grey)"></span></span><span class="val num">17.2%</span></div>
+              <div class="hbar-row"><span class="name">LG 新能源</span><span class="hbar-track"><span class="hbar-fill" style="width:28%;background:var(--bar-grey)"></span></span><span class="val num">10.8%</span></div>
+              <div class="hbar-row"><span class="name">中创新航</span><span class="hbar-track"><span class="hbar-fill" style="width:12%;background:var(--bar-grey)"></span></span><span class="val num">4.4%</span></div>
+              <div class="hbar-row"><span class="name">SK On</span><span class="hbar-track"><span class="hbar-fill" style="width:12%;background:var(--bar-grey)"></span></span><span class="val num">4.4%</span></div>
+              <div class="hbar-row"><span class="name">松下</span><span class="hbar-track"><span class="hbar-fill" style="width:10%;background:var(--bar-grey)"></span></span><span class="val num">3.9%</span></div>
+              <p class="chart-sub" style="margin-top:8px">2024 年全球动力电池装机份额（前六合计 78.6%）。</p>
+            </div>
+            <div>
+              <div class="hbar-row hl"><span class="name">磷酸铁锂</span><span class="hbar-track"><span class="hbar-fill" style="width:100%;background:#3dcd58"></span></span><span class="val num">74.6%</span></div>
+              <div class="hbar-row"><span class="name">三元锂</span><span class="hbar-track"><span class="hbar-fill" style="width:34%;background:var(--bar-grey)"></span></span><span class="val num">25.3%</span></div>
+              <div class="hbar-row"><span class="name">国内 CATL</span><span class="hbar-track"><span class="hbar-fill" style="width:60%;background:var(--bar-grey)"></span></span><span class="val num">45.08%</span></div>
+              <div class="hbar-row"><span class="name">国内 BYD</span><span class="hbar-track"><span class="hbar-fill" style="width:33%;background:var(--bar-grey)"></span></span><span class="val num">24.74%</span></div>
+              <p class="chart-sub" style="margin-top:8px">2024 年中国装车结构：磷酸铁锂 409.0 GWh、三元 139.0 GWh；国内装车前二合计近 70%。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="verdict">
+          <div class="vrow">
+            <div class="stat"><div class="v num">30–40% <em>整车成本</em></div><div class="l">动力电池占整车成本的比重</div></div>
+            <div class="stat"><div class="v num">108 美元/kWh <em>包均价</em></div><div class="l">2025 年，同比 -8%，创纪录新低</div></div>
+            <div class="stat"><div class="v num">1,096.8 GWh</div><div class="l">2024 年中国动力电池产量，约为装车量的 2 倍</div></div>
+          </div>
+          <p class="punch">电池最贵，也降得最快；<span>谁握住电池成本，谁握住定价权。</span></p>
+        </div>
+
+        <p class="meaning"><b>成本结构含义：</b>动力电池占整车成本三到四成，电芯又占电池包成本约 77%，正极占电芯成本约一半——成本竞争的焦点在正极材料与电池制造效率。电池包均价从 2023 年 139 美元跌至 2025 年 108 美元，叠加购置税减免与以旧换新补贴，油电同价正在从高端车型向主流价位扩散；但 2024 年中国动力电池产量约为装车量的两倍，产能过剩先压电池价格，再压整车毛利。</p>
+      </section>
+
+      <!-- 四、竞争格局 -->
+      <section>
+        <div class="sec-head"><span class="sec-no">04</span><h2>竞争格局</h2><span class="sec-note">主要玩家 · 一行定位 + 一个事实</span></div>
+        <div class="card" style="padding:8px 6px">
+          <div class="comp">
+            <div class="comp-row first">
+              <div class="co">施耐德电气<small>上游工厂 + 下游充电</small></div>
+              <p><b>EcoStruxure for eMobility</b>：EVlink Pro AC / DC（60 / 180 / 320kW）与新一代 EVlink Pro DC 720（最高 720kW，可同时充 12 辆）；<b>EV Charging Expert 负荷管理，最多管理 250 个充电站</b>；雷诺 Guyancourt 园区案例。</p>
+            </div>
+            <div class="comp-row">
+              <div class="co">比亚迪<small>整车 + 电池垂直整合</small></div>
+              <p>2024 年新能源汽车销量 <b>427 万辆（+41.1%）</b>，全球第一；2025 年 1–11 月 412.2 万辆（-1.4%），其中海外 168.6 万辆（+84.7%）。</p>
+            </div>
+            <div class="comp-row">
+              <div class="co">特斯拉<small>纯电动</small></div>
+              <p>2025 年 1–11 月中国批发销量 <b>75.5 万辆（-8.3%）</b> <span class="src-inline">（CnEVPost）</span>；上海超级工厂是其全球最大出口基地之一。</p>
+            </div>
+            <div class="comp-row">
+              <div class="co">吉利汽车<small>整车</small></div>
+              <p>2024 年销量 <b>217.7 万辆（+32%）</b>，其中新能源 88.8 万辆，接近翻倍。</p>
+            </div>
+            <div class="comp-row">
+              <div class="co">长安汽车<small>整车</small></div>
+              <p>2024 年销量 <b>268 万辆</b>，其中新能源超 73 万辆（+50%）。</p>
+            </div>
+            <div class="comp-row">
+              <div class="co">宁德时代<small>动力电池</small></div>
+              <p>2024 年全球动力电池装机 <b>339.3 GWh，份额 37.9%</b>，全球第一；国内装车份额 45.08%。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 五、驱动与风险 -->
+      <section>
+        <div class="sec-head"><span class="sec-no">05</span><h2>驱动与风险</h2></div>
+        <div class="grid-2">
+          <div class="card dr">
+            <h3><span style="color:var(--green-ink)">▲</span> 三大驱动</h3>
+            <ul>
+              <li><b>政策接力。</b>购置税 2024–2025 年免征（每辆上限 3 万元），2026–2027 年减半（上限 1.5 万元）；2025 年以旧换新：报废旧车买新能源补贴 2 万元，置换买新能源最高 1.5 万元。</li>
+              <li><b>电池降价推平价。</b>电池包均价 2023 年 139 美元 → 2025 年 108 美元/kWh；BNEF 预计 2026 年均价跌破 100 美元/kWh，油电同价的临界点。</li>
+              <li><b>出口第二曲线。</b>2025 年 1–11 月新能源汽车出口 231.5 万辆，同比翻倍；11 月单月 30 万辆，同比 2.6 倍；2024 年中国电动汽车占全球电动汽车出口 40% <span class="src-inline">（IEA）</span>。</li>
+            </ul>
+          </div>
+          <div class="card dr risk">
+            <h3><span style="color:var(--risk)">●</span> 三大风险</h3>
+            <ul>
+              <li><b>关税墙。</b>美国对中国产电动车加征 100% 关税（2024-09-27 起）；欧盟反补贴税 17.0%–35.3%（叠加 10% 基础关税，比亚迪合计 27.0%、上汽 45.3%），仅针对纯电动。</li>
+              <li><b>价格战与产能过剩。</b>2024 年中国动力电池产量 1,096.8 GWh，约为装车量 548.4 GWh 的两倍；比亚迪 2025 年 1–11 月累计销量同比 -1.4%，国内承压、增长靠海外。</li>
+              <li><b>补贴退坡。</b>购置税自 2026 年起减半征收；以旧换新为年度政策，2026 年补贴力度待定，政策窗口收窄。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 六、施耐德位置 -->
+      <section>
+        <div class="sec-head"><span class="sec-no">06</span><h2>施耐德位置</h2><span class="sec-note">收尾结论</span></div>
+        <div class="position">
+          <div class="pos-grid">
+            <div class="pos-item">
+              <h3>位置</h3>
+              <p>链的两头——上游整车厂与电池厂的供配电与自动化，下游充电基础设施的配电、充电桩与负荷管理，端到端“从配电柜到充电枪”。</p>
+            </div>
+            <div class="pos-item">
+              <h3>赚哪部分钱</h3>
+              <p>充电硬件（EVlink Pro AC / DC）+ 负荷管理软件（EV Charging Expert）+ 工厂配电与自动化服务的钱。充电基础设施的配电与能源管理是施耐德的主场。</p>
+            </div>
+            <div class="pos-item">
+              <h3>传导链条</h3>
+              <p>新能源汽车销量 → 充电桩建设与电网扩容 → 配电设备与负荷管理需求；整车厂与电池厂扩产 → 工厂供配电与自动化订单；铜价是成本端变量。</p>
+            </div>
+            <div class="pos-item">
+              <h3>数字锚点</h3>
+              <div class="anchors">
+                <span class="anchor"><b class="num">最高 720kW</b><br />EVlink Pro DC 720，可同时充 12 辆</span>
+                <span class="anchor"><b class="num">250 个</b><br />EV Charging Expert 最多管理充电站数</span>
+                <span class="anchor"><b class="num">端到端</b><br />EcoStruxure for eMobility：配电柜到充电桩</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap footer-in">
+        <h2>数据来源</h2>
+        <ol>
+          <li><b>中国汽车工业协会（中汽协）</b>信息发布会（2025-12-11）：2024 年新能源汽车产销 1,288.8 / 1,286.6 万辆（+34.4% / +35.5%），占新车销量 40.9%；2025 年 1–11 月产销 1,490.7 / 1,478 万辆（+31.4% / +31.2%），占新车销量 47.5%；11 月销量 182.3 万辆，占比 53.2%；2025 年 1–11 月出口 231.5 万辆，同比翻倍；11 月出口 30 万辆，同比 2.6 倍。</li>
+          <li><b>IEA</b>《Global EV Outlook 2025》：2024 年全球电动车销量超 1,700 万辆，占全球新车销量 20% 以上；中国超 1,100 万辆，约占全球三分之二；2025 年预计超 2,000 万辆、占比超 25%；2030 年占比超 40%；2024 年中国电动汽车占全球电动汽车出口 40%。</li>
+          <li><b>BloombergNEF</b> 电池价格调查：2024 年锂电池包均价 115 美元/kWh（-20%，2017 年以来最大单年跌幅），纯电车型电池包 97 美元/kWh，首次低于 100 美元；2025 年均价 108 美元/kWh（-8%），纯电 99 美元/kWh；预计 2026 年均价跌破 100 美元/kWh。</li>
+          <li><b>SNE Research</b>（经 CnEVPost）：2024 年全球动力电池装车 894.4 GWh（+27.2%）；宁德时代 339.3 GWh、37.9%，比亚迪 153.7 GWh、17.2%，LG 新能源 10.8%，中创新航 4.4%，SK On 4.4%，松下 3.9%。</li>
+          <li><b>中国汽车动力电池产业创新联盟</b>（经 CnEVPost / SMM）：2024 年中国动力电池产量 1,096.8 GWh（+41%），装车量 548.4 GWh（+41.5%）；磷酸铁锂 409.0 GWh（74.6%），三元 139.0 GWh（25.3%）；国内装车宁德时代 45.08%、比亚迪 24.74%。</li>
+          <li><b>公安部</b>（2025-01-17）：2024 年底全国新能源汽车保有量 3,140 万辆，占汽车总量的 8.9%；纯电动 2,209 万辆，占 70.34%；2024 年新注册 1,125 万辆（+51.49%）。</li>
+          <li><b>财政部 / 税务总局 / 工业和信息化部</b>公告 2023 年第 10 号：2024–2025 年免征车辆购置税（每辆新能源乘用车免税额不超过 3 万元），2026–2027 年减半征收（减税额不超过 1.5 万元）。</li>
+          <li><b>商务部等 8 部门</b>《关于做好 2025 年汽车以旧换新工作的通知》（商办消费函〔2025〕8 号）：报废更新买新能源补贴 2 万元；置换更新买新能源最高 1.5 万元。</li>
+          <li><b>比亚迪产销快报</b>（2025-12-01，经 CnEVPost / 行业媒体）：2024 年新能源汽车销量 427 万辆（+41.1%）；2025 年 1–11 月 412.2 万辆（-1.4%），其中海外 168.6 万辆（+84.7%）；11 月 50.0 万辆。</li>
+          <li><b>GGII；Visual Capitalist</b>（二手引用）：动力电池约占整车成本 30–40%（GGII）；电芯约占电池包成本 77%，电芯成本中正极约 51%、制造与折旧 24%、负极 12%、隔膜 7%、电解液 4%、其他约 3%（Visual Capitalist，2021 年数据；合计因四舍五入）。</li>
+          <li><b>欧盟委员会实施条例 (EU) 2024/2754；美国贸易代表办公室 Section 301</b>：欧盟自 2024-10-30 起对中国产纯电动汽车加征反补贴税，比亚迪 17.0%、吉利 18.8%、上汽 35.3%（叠加 10% 基础关税）；美国自 2024-09-27 起对中国产电动车加征 100% 关税。</li>
+          <li><b>Schneider Electric 官方</b>（se.com）：EcoStruxure for eMobility 端到端方案；EVlink Pro AC / DC（60 / 180 / 320kW）；EV Charging Expert 最多管理 250 个充电站；雷诺 Guyancourt 园区案例；EVlink Pro DC 720 最高 720kW、可同时充 12 辆（2026 年 2 月发布）。</li>
+          <li><b>其他车企 2024 年销量</b>（经行业媒体整理）：吉利 217.7 万辆（+32%）、新能源 88.8 万辆；长安 268 万辆、新能源超 73 万辆（+50%）；特斯拉 2025 年 1–11 月中国批发 75.5 万辆（-8.3%，CnEVPost）。</li>
+          <li><b>SMM 分析</b>：2024 年新能源汽车销量结构中纯电动约 60%、插电混动约 40%。</li>
+          <li><b>《电力系统自动化》期刊专栏前言</b>：截至 2024 年底，全国充换电基础设施累计总量 1,281.8 万台；预计到 2030 年，我国电动汽车保有量将达到 1 亿辆。</li>
+        </ol>
+        <p class="foot-note">产业图谱 · 第 013 期 · 2026-12-05。数字均为已发布来源的原文口径，预测值标注为预计；二手引用已在脚注注明。</p>
+      </div>
+    </footer>
+  </body>
+</html>
