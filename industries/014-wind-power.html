@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>风电产业图谱 · 产业图谱 014</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Archivo:wght@600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --green: #3dcd58;
+        --green-deep: #0f7a2c;
+        --green-ink: #0b6b27;
+        --green-soft: #e7f9ec;
+        --bg: #f2f3f1;
+        --card: #ffffff;
+        --ink: #1c1f1c;
+        --muted: #5c665e;
+        --faint: #8a938b;
+        --line: #dde2dc;
+        --dark: #171a17;
+        --dark-2: #22261f;
+        --bar-grey: #9aa39b;
+        --bar-mid: #c9cfc8;
+        --risk: #c2410c;
+        --risk-soft: #fdf1e7;
+        --shadow: 0 1px 2px rgba(20, 30, 20, .05), 0 4px 14px rgba(20, 30, 20, .05);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --green-ink: #4fe073;
+          --green-soft: #14301c;
+          --bg: #101210;
+          --card: #1a1d1a;
+          --ink: #ecefec;
+          --muted: #a7b0a7;
+          --faint: #7d877d;
+          --line: #2c322c;
+          --bar-grey: #6d766d;
+          --bar-mid: #454c45;
+          --risk: #fb923c;
+          --risk-soft: #33200f;
+          --shadow: 0 1px 2px rgba(0,0,0,.4), 0 4px 14px rgba(0,0,0,.3);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+        font-size: 15px;
+        line-height: 1.65;
+      }
+      .num { font-family: "Archivo", "Noto Sans SC", sans-serif; font-variant-numeric: tabular-nums; letter-spacing: .01em; }
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- Header ---------- */
+      header {
+        background: var(--dark);
+        color: #f2f4f2;
+        border-bottom: 4px solid var(--green);
+      }
+      .header-in { padding: 30px 0 26px; }
+      .kicker {
+        font-family: "Archivo", sans-serif;
+        font-size: 12px; font-weight: 700;
+        letter-spacing: .28em;
+        color: var(--green);
+        margin: 0 0 12px;
+      }
+      h1 { font-size: clamp(28px, 5vw, 42px); font-weight: 900; line-height: 1.2; margin: 0 0 10px; letter-spacing: .01em; }
+      .header-sub { margin: 0; color: #b9c2b9; font-size: 14px; max-width: 720px; }
+      .header-meta { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+      .chip {
+        font-size: 12px; color: #d7ddd7;
+        border: 1px solid #3a403a; border-radius: 999px;
+        padding: 4px 12px; white-space: nowrap;
+      }
+      .chip b { color: var(--green); font-weight: 700; }
+
+      /* ---------- KPI strip ---------- */
+      .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 22px 0 6px; }
+      .kpi {
+        background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--green);
+        border-radius: 6px; padding: 16px 18px 14px; box-shadow: var(--shadow);
+      }
+      .kpi .v { font-size: clamp(24px, 3vw, 32px); font-weight: 800; line-height: 1.15; }
+      .kpi .v small { font-size: 14px; font-weight: 700; color: var(--muted); }
+      .kpi .v .up { color: var(--green-ink); font-size: 16px; font-weight: 800; }
+      .kpi .l { margin-top: 6px; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+
+      /* ---------- Sections ---------- */
+      section { margin: 34px 0 0; }
+      .sec-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px; }
+      .sec-no {
+        font-family: "Archivo", sans-serif; font-weight: 800; font-size: 13px;
+        background: var(--green); color: #0c2412;
+        padding: 3px 9px; border-radius: 4px; letter-spacing: .08em;
+      }
+      h2 { font-size: 21px; font-weight: 900; margin: 0; }
+      .sec-note { font-size: 12.5px; color: var(--faint); margin-left: auto; text-align: right; }
+      .card {
+        background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+        box-shadow: var(--shadow); padding: 20px 22px;
+      }
+      .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+      .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+      .def { font-size: 16px; line-height: 1.8; margin: 0 0 16px; }
+      .def b { color: var(--green-ink); }
+      .term h3 { margin: 0 0 6px; font-size: 15px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+      .term h3 .tag { font-family: "Archivo", sans-serif; font-size: 11px; font-weight: 700; color: var(--green-ink); background: var(--green-soft); border-radius: 4px; padding: 2px 7px; letter-spacing: .06em; }
+      .term p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.7; }
+      .term .big { font-size: 22px; font-weight: 800; color: var(--ink); }
+
+      /* ---------- Chain diagram ---------- */
+      .chain { display: grid; grid-template-columns: 1.25fr 34px 1fr 34px 1fr; align-items: stretch; }
+      .stage { display: flex; flex-direction: column; gap: 10px; }
+      .stage-title {
+        font-weight: 900; font-size: 14px; letter-spacing: .12em;
+        display: flex; align-items: center; gap: 8px; margin-bottom: 2px;
+      }
+      .stage-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+      .node {
+        border: 1px solid var(--line); border-radius: 6px; padding: 10px 13px;
+        background: var(--card); flex: 1;
+      }
+      .node h4 { margin: 0 0 3px; font-size: 14px; font-weight: 800; }
+      .node p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+      .node.se { border-color: var(--green); background: var(--green-soft); border-width: 1.5px; }
+      .node.se h4 { color: var(--green-ink); }
+      .se-badge {
+        display: inline-block; font-size: 11px; font-weight: 700; color: #0c2412;
+        background: var(--green); border-radius: 4px; padding: 1px 7px; margin-left: 6px; vertical-align: 2px;
+      }
+      .arrow { display: flex; align-items: center; justify-content: center; color: var(--green); }
+      .arrow svg { width: 26px; height: 26px; }
+      .share { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 10px; align-items: center; margin-top: 6px; font-size: 12.5px; }
+      .share .bar { height: 8px; border-radius: 4px; background: var(--green); min-width: 4px; }
+      .share .bar.g2 { background: #57a773; } .share .bar.g3 { background: #8fb996; } .share .bar.g4 { background: #c3d6c6; }
+      .share .sv { font-weight: 800; }
+
+      /* ---------- Charts ---------- */
+      .chart-title { font-size: 14px; font-weight: 800; margin: 0 0 4px; }
+      .chart-title .src { font-weight: 500; font-size: 12px; color: var(--faint); }
+      .chart-sub { font-size: 12.5px; color: var(--muted); margin: 0 0 12px; }
+      figure { margin: 0; }
+      svg text { font-family: "Noto Sans SC", "PingFang SC", sans-serif; }
+      .hbar-row { display: grid; grid-template-columns: 118px 1fr 74px; gap: 10px; align-items: center; padding: 5px 0; font-size: 13px; }
+      .hbar-row .name { font-weight: 500; }
+      .hbar-track { height: 20px; background: var(--bg); border-radius: 4px; position: relative; overflow: hidden; }
+      .hbar-fill { position: absolute; inset: 0 auto 0 0; border-radius: 4px; }
+      .hbar-fill.range::after {
+        content: ""; position: absolute; top: 0; bottom: 0; right: 0;
+        width: var(--rw, 10%); background: repeating-linear-gradient(45deg, rgba(255,255,255,.45) 0 5px, transparent 5px 10px);
+      }
+      .hbar-row .val { font-weight: 800; text-align: right; }
+      .hbar-row.hl .name { color: var(--green-ink); font-weight: 800; }
+      .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted); margin-top: 10px; }
+      .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+
+      .verdict {
+        margin-top: 14px; background: var(--dark); color: #eef2ee; border-radius: 8px;
+        padding: 22px 24px; border-left: 5px solid var(--green);
+      }
+      .verdict .vrow { display: flex; flex-wrap: wrap; gap: 18px 44px; margin-bottom: 14px; }
+      .verdict .stat .v { font-size: 26px; font-weight: 800; color: #fff; }
+      .verdict .stat .v em { font-style: normal; color: var(--green); font-size: 15px; font-weight: 700; }
+      .verdict .stat .l { font-size: 12.5px; color: #aeb8ae; }
+      .verdict .punch { font-size: clamp(19px, 3vw, 25px); font-weight: 900; margin: 0; line-height: 1.45; }
+      .verdict .punch span { color: var(--green); }
+      .meaning { margin-top: 14px; font-size: 14px; line-height: 1.8; background: var(--green-soft); border-radius: 8px; padding: 16px 20px; }
+      .meaning b { color: var(--green-ink); }
+
+      /* ---------- Competition ---------- */
+      .comp { display: flex; flex-direction: column; }
+      .comp-row {
+        display: grid; grid-template-columns: 150px 1fr; gap: 6px 18px;
+        padding: 13px 16px; border-bottom: 1px solid var(--line); align-items: baseline;
+      }
+      .comp-row:last-child { border-bottom: none; }
+      .comp-row .co { font-weight: 900; font-size: 15.5px; }
+      .comp-row .co small { display: block; font-weight: 500; font-size: 12px; color: var(--muted); margin-top: 2px; }
+      .comp-row p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.65; }
+      .comp-row p b { color: var(--ink); font-weight: 700; }
+      .comp-row.first { background: var(--green-soft); border-radius: 6px; border-bottom-color: transparent; }
+      .comp-row.first .co { color: var(--green-ink); }
+
+      /* ---------- Drivers & risks ---------- */
+      .dr h3 { margin: 0 0 10px; font-size: 15px; font-weight: 900; display: flex; align-items: center; gap: 8px; }
+      .dr ul { list-style: none; margin: 0; padding: 0; }
+      .dr li { padding: 10px 0 10px 22px; position: relative; font-size: 13.5px; line-height: 1.7; color: var(--muted); border-top: 1px dashed var(--line); }
+      .dr li:first-of-type { border-top: none; padding-top: 2px; }
+      .dr li b { color: var(--ink); }
+      .dr li::before { content: ""; position: absolute; left: 2px; top: 17px; width: 8px; height: 8px; border-radius: 2px; background: var(--green); }
+      .dr li:first-of-type::before { top: 9px; }
+      .dr.risk li::before { background: var(--risk); border-radius: 50%; }
+      .dr.risk { background: var(--card); }
+      .src-inline { color: var(--faint); font-size: 12px; }
+
+      /* ---------- Schneider position ---------- */
+      .position { border: 1.5px solid var(--green); border-radius: 8px; background: var(--card); box-shadow: var(--shadow); padding: 22px 24px; }
+      .pos-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; }
+      .pos-item h3 { margin: 0 0 5px; font-size: 13px; font-weight: 900; color: var(--green-ink); letter-spacing: .06em; }
+      .pos-item p { margin: 0; font-size: 14px; line-height: 1.75; }
+      .pos-item .anchors { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+      .anchor { background: var(--green-soft); border-radius: 6px; padding: 8px 12px; font-size: 12.5px; line-height: 1.5; }
+      .anchor b { font-size: 15px; }
+
+      /* ---------- Footer ---------- */
+      footer { margin-top: 44px; background: var(--dark); color: #c6cec6; }
+      .footer-in { padding: 28px 0 34px; }
+      footer h2 { color: #fff; font-size: 15px; margin-bottom: 12px; }
+      footer ol { margin: 0; padding-left: 20px; font-size: 12px; line-height: 1.75; color: #9aa79a; }
+      footer ol li { margin-bottom: 7px; }
+      footer ol b { color: #d5dcd5; font-weight: 700; }
+      .foot-note { margin-top: 18px; padding-top: 14px; border-top: 1px solid #333833; font-size: 12px; color: #7e8a7e; }
+
+      /* ---------- Responsive ---------- */
+      @media (max-width: 900px) {
+        .kpis { grid-template-columns: 1fr 1fr; }
+        .grid-3 { grid-template-columns: 1fr; }
+        .grid-2, .pos-grid { grid-template-columns: 1fr; }
+        .chain { grid-template-columns: 1fr; }
+        .arrow { transform: rotate(90deg); padding: 2px 0; }
+        .comp-row { grid-template-columns: 1fr; gap: 2px; }
+        .sec-note { display: none; }
+        .hbar-row { grid-template-columns: 96px 1fr 64px; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap header-in">
+        <p class="kicker">NOMI · FINANCE DAILY — 产业图谱 · 014</p>
+        <h1>风电产业图谱</h1>
+        <p class="header-sub">从名词、产业链、成本结构到竞争格局，一页看清风电的钱花在哪里、风机为什么越卖越便宜，以及施耐德站在链上的哪个位置。</p>
+        <div class="header-meta">
+          <span class="chip">栏目 <b>产业图谱</b></span>
+          <span class="chip">期号 <b>第 014 期</b></span>
+          <span class="chip">日期 <b>2026-12-06</b></span>
+          <span class="chip">视角 <b>成本结构 × 产业链</b></span>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <!-- KPI strip -->
+      <div class="kpis">
+        <div class="kpi">
+          <div class="v num">120.5<small> GW</small> <span class="up">+51%</span></div>
+          <div class="l">中国风电新增装机 · 2025 年，占全球新增 73%</div>
+        </div>
+        <div class="kpi">
+          <div class="v num">640.5<small> GW</small></div>
+          <div class="l">中国累计风电装机 · 2025 年底，约占全球累计一半</div>
+        </div>
+        <div class="kpi">
+          <div class="v num">1.13<small> 万亿千瓦时</small> <span class="up">+13%</span></div>
+          <div class="l">中国风电发电量 · 2025 年</div>
+        </div>
+        <div class="kpi">
+          <div class="v num">27<small> 美元/MWh</small></div>
+          <div class="l">中国陆上风电度电成本 · 2025 年，全球最低（IRENA）</div>
+        </div>
+      </div>
+
+      <!-- 一、名词解释 -->
+      <section>
+        <div class="sec-head"><span class="sec-no">01</span><h2>名词解释</h2><span class="sec-note">先把概念说清，再看链与钱</span></div>
+        <div class="card">
+          <p class="def"><b>风电</b>：用风力发电机组把风的动能转化为电能。一座风电场由数十台风机、集电线路与升压站组成，发的电经升压后并入电网。风电是波动性电源——有风才有电，发电量取决于风速与满发小时数，<b>消纳与电价决定真实收益</b>。2024 年中国风电发电量 <b>996.8 TWh</b>，占全国发电量 <b>10.1%</b>，是仅次于火电、水电的第三大电源（CWEA）。</p>
+          <div class="grid-3">
+            <div class="term">
+              <h3>满发小时数 <span class="tag">利用小时</span></h3>
+              <p>年发电量除以装机容量。2024 年全国风电平均 <span class="big num">2,133 小时</span>，相当于一年 8,760 小时里满发约四分之一的时间。</p>
+            </div>
+            <div class="term">
+              <h3>陆上 / 海上风电 <span class="tag">两条路线</span></h3>
+              <p>陆上在陆地建场，造价低、建设快；海上风速高且稳定、单机更大，但造价与运维成本显著更高。中国海上累计 <span class="big num">43.6GW</span>（2024 年底），全球第一。</p>
+            </div>
+            <div class="term">
+              <h3>双馈 / 直驱 <span class="tag">传动路线</span></h3>
+              <p>双馈用多级齿轮箱把叶轮转速升至 1,000–1,800 转/分，变流器只处理约 30% 的功率；直驱省掉齿轮箱，发电机由叶轮直接驱动，<span class="big num">可靠性更高、稀土用量更大</span>。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 二、产业链图 -->
+      <section>
+        <div class="sec-head"><span class="sec-no">02</span><h2>产业链图</h2><span class="sec-note">绿色节点 = 施耐德所在环节</span></div>
+        <div class="card">
+          <div class="chain">
+            <div class="stage">
+              <div class="stage-title">上游 · 材料与零部件</div>
+              <div class="node"><h4>原材料</h4><p>钢材 / 玻纤与碳纤 / 稀土永磁 / 铜</p></div>
+              <div class="node"><h4>叶片与塔筒</h4><p>叶片：中材科技 · 时代新材；塔筒：天顺风能 · 泰胜风能</p></div>
+              <div class="node"><h4>传动与发电部件</h4><p>齿轮箱：南高齿；主轴与轴承：新强联；变流器：阳光电源 · 禾望电气</p></div>
+              <div class="node"><h4>海缆</h4><p>东方电缆 · 中天科技 · 亨通光电</p></div>
+              <div class="node se"><h4>风机内电气 ★<span class="se-badge">施耐德位置</span></h4><p>变频器（变桨 / 偏航）· UPS · 保护继电器</p></div>
+            </div>
+            <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12h15m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="stage">
+              <div class="stage-title">中游 · 整机与风电场</div>
+              <div class="node"><h4>整机制造</h4><p>金风科技 · 远景能源 · 明阳智能 · 运达股份 · 三一重能；维斯塔斯 · 西门子歌美飒</p></div>
+              <div class="node"><h4>风电场开发建设</h4><p>国家能源集团 · 华能 · 大唐 · 华电 · 国电投 · 三峡</p></div>
+              <div class="node se"><h4>风场集电与升压 ★<span class="se-badge">施耐德位置</span></h4><p>24 / 36kV 中压开关设备 · 变压器 · SCADA</p></div>
+              <div class="node"><h4>安装与运维</h4><p>吊装、基础施工、海上安装船；风电场运维与技改</p></div>
+            </div>
+            <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12h15m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="stage">
+              <div class="stage-title">下游 · 并网与用电</div>
+              <div class="node">
+                <h4>风电发电量占比（2024）</h4>
+                <div class="share">
+                  <span>风电</span><span class="bar" style="width:100%"></span><span class="sv num">10.1%</span>
+                </div>
+                <p style="margin-top:8px">占全国发电量，第三大电源（CWEA）</p>
+              </div>
+              <div class="node"><h4>并网与电力市场</h4><p>电网调度 · 电力现货市场 · 136 号文后新能源全面入市</p></div>
+              <div class="node"><h4>绿电交易</h4><p>绿证 · 绿电交易 · 绿电直供（数据中心、工业用户）</p></div>
+              <div class="node"><h4>消纳</h4><p>2024 年弃风率 4.1%，同比回升 1.4 个百分点</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 三、成本结构 -->
+      <section>
+        <div class="sec-head"><span class="sec-no">03</span><h2>成本结构</h2><span class="sec-note">钱的大头在哪里，决定了定价权在哪里</span></div>
+
+        <div class="grid-2">
+          <div class="card">
+            <p class="chart-title">图 A · 陆上风电场单位投资构成 <span class="src">中国华能造价指标（第七版，2025-04）</span></p>
+            <p class="chart-sub">典型 130MW 平原项目，静态投资 2,917 元/kW（动态 2,946 元/kW）；同批典型项目 2,900–3,300 元/kW。</p>
+            <div class="hbar-row hl"><span class="name">风机塔筒设备</span><span class="hbar-track"><span class="hbar-fill" style="width:100%;background:#3dcd58"></span></span><span class="val num">60.1%</span></div>
+            <div class="hbar-row"><span class="name">建筑工程及其他</span><span class="hbar-track"><span class="hbar-fill" style="width:31%;background:var(--bar-grey)"></span></span><span class="val num">18.5%</span></div>
+            <div class="hbar-row"><span class="name">安装工程</span><span class="hbar-track"><span class="hbar-fill" style="width:18%;background:var(--bar-grey)"></span></span><span class="val num">10.8%</span></div>
+            <div class="hbar-row"><span class="name">其他设备购置</span><span class="hbar-track"><span class="hbar-fill" style="width:18%;background:var(--bar-grey)"></span></span><span class="val num">10.6%</span></div>
+            <div class="legend"><span>风机塔筒 1,752 元/kW；其他设备（箱变 135 + 升压变配电 78 + 控制保护 70 + 其他 27）310 元/kW；安装工程 314 元/kW；建筑工程及其他 541 元/kW 为总投资扣除设备与安装后的汇总口径</span></div>
+          </div>
+
+          <div class="card">
+            <p class="chart-title">图 B · 风机整机内部成本拆分 <span class="src">GWEC 2009 年结构数据，二手引用</span></p>
+            <p class="chart-sub">仅作整机内部成本结构参考；直驱机型无齿轮箱，发电机占比更高。</p>
+            <div class="hbar-row hl"><span class="name">塔筒</span><span class="hbar-track"><span class="hbar-fill" style="width:99%;background:#3dcd58"></span></span><span class="val num">26.3%</span></div>
+            <div class="hbar-row"><span class="name">其余部件</span><span class="hbar-track"><span class="hbar-fill" style="width:100%;background:var(--bar-grey)"></span></span><span class="val num">26.6%</span></div>
+            <div class="hbar-row hl"><span class="name">叶片</span><span class="hbar-track"><span class="hbar-fill" style="width:84%;background:#3dcd58"></span></span><span class="val num">22.2%</span></div>
+            <div class="hbar-row"><span class="name">齿轮箱</span><span class="hbar-track"><span class="hbar-fill" style="width:49%;background:var(--bar-grey)"></span></span><span class="val num">12.9%</span></div>
+            <div class="hbar-row"><span class="name">变流器+变压器+发电机</span><span class="hbar-track"><span class="hbar-fill" style="width:45%;background:var(--bar-grey)"></span></span><span class="val num">12.0%</span></div>
+            <div class="legend"><span>塔筒与叶片合计约一半，是整机成本最重的两块；其余部件含主机架、变桨、主轴、轴承、机舱罩等</span></div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:14px">
+          <p class="chart-title">图 C · 度电成本与风机价格 <span class="src">IRENA 2025；行业招标数据整理</span></p>
+          <p class="chart-sub">左：中国陆上风电度电成本全球最低；右：风机中标价较 2020 年高点跌超六成后企稳回升。</p>
+          <div class="grid-2">
+            <div>
+              <p class="chart-title" style="font-size:13px">度电成本（LCOE，美元/MWh，2025 年）</p>
+              <div class="hbar-row hl"><span class="name">中国陆上</span><span class="hbar-track"><span class="hbar-fill" style="width:19%;background:#3dcd58"></span></span><span class="val num">27</span></div>
+              <div class="hbar-row"><span class="name">全球陆上</span><span class="hbar-track"><span class="hbar-fill" style="width:23%;background:var(--bar-grey)"></span></span><span class="val num">33</span></div>
+              <div class="hbar-row"><span class="name">中国海上</span><span class="hbar-track"><span class="hbar-fill" style="width:35%;background:var(--bar-grey)"></span></span><span class="val num">49</span></div>
+              <div class="hbar-row"><span class="name">全球海上</span><span class="hbar-track"><span class="hbar-fill" style="width:55%;background:var(--bar-grey)"></span></span><span class="val num">78</span></div>
+              <div class="hbar-row"><span class="name">美国海上</span><span class="hbar-track"><span class="hbar-fill" style="width:100%;background:var(--bar-grey)"></span></span><span class="val num">141</span></div>
+            </div>
+            <div>
+              <p class="chart-title" style="font-size:13px">陆上风机中标均价（不含塔筒，元/kW）</p>
+              <div class="hbar-row"><span class="name">2020 年高点</span><span class="hbar-track"><span class="hbar-fill" style="width:100%;background:var(--bar-grey)"></span></span><span class="val num">约 4,000</span></div>
+              <div class="hbar-row hl"><span class="name">2024 年上半年</span><span class="hbar-track"><span class="hbar-fill" style="width:35%;background:#3dcd58"></span></span><span class="val num">1,382</span></div>
+              <div class="hbar-row hl"><span class="name">2025 年 1–6 月</span><span class="hbar-track"><span class="hbar-fill" style="width:37%;background:#3dcd58"></span></span><span class="val num">1,496</span></div>
+              <p class="chart-sub" style="margin-top:8px">2024 年上半年跌至历史低位，2025 年上半年同比 +8%、含塔筒均价 2,096 元/kW（+21%），价格企稳回升。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="verdict">
+          <div class="vrow">
+            <div class="stat"><div class="v num">60.1% <em>风电场投资</em></div><div class="l">风机塔筒占静态投资的比重</div></div>
+            <div class="stat"><div class="v num">27 美元/MWh <em>度电成本</em></div><div class="l">中国陆上风电，全球最低</div></div>
+            <div class="stat"><div class="v num">1,382 元/kW <em>中标均价</em></div><div class="l">2024 年上半年风机价格历史低位</div></div>
+          </div>
+          <p class="punch">度电成本全球最低，<span>难的是把电卖出去。</span></p>
+        </div>
+
+        <p class="meaning"><b>成本结构含义：</b>风机塔筒占风电场投资约六成，风机价格战直接压低整机商毛利、也压低风电场造价；陆上风电 27 美元/MWh 的度电成本是全球最便宜的新增电源之一。但风电的价值实现不在发电侧而在消纳侧——2024 年弃风率 4.1% 且同比回升 1.4 个百分点，136 号文后新能源全面入市，电价波动与消纳能力决定项目真实收益；施耐德赚的是风场电气与并网环节的钱，订单跟着装机量与电网投资走。</p>
+      </section>
+
+      <!-- 四、竞争格局 -->
+      <section>
+        <div class="sec-head"><span class="sec-no">04</span><h2>竞争格局</h2><span class="sec-note">主要玩家 · 一行定位 + 一个事实</span></div>
+        <div class="card" style="padding:8px 6px">
+          <div class="comp">
+            <div class="comp-row first">
+              <div class="co">施耐德电气<small>风机内电气 + 风场集电</small></div>
+              <p><b>EcoStruxure for Wind</b>：中压开关设备（24 / 36kV）、变压器、变频器与 UPS、保护继电器、EcoStruxure Geo SCADA；<b>30+ 年风电经验，40+ 座海上风场</b>采用其设备与系统。</p>
+            </div>
+            <div class="comp-row">
+              <div class="co">金风科技<small>整机 · 全球第一</small></div>
+              <p>2024 年新增装机 <b>19.3GW，全球第一</b>（BNEF）；Wood Mackenzie 口径 20GW，连续三年全球第一。</p>
+            </div>
+            <div class="comp-row">
+              <div class="co">远景能源<small>整机 · 全球第二</small></div>
+              <p>2024 年新增装机 <b>14.5GW，全球第二</b>（BNEF）；中国企业首次包揽全球前三中的一席。</p>
+            </div>
+            <div class="comp-row">
+              <div class="co">运达股份<small>整机 · 全球第三</small></div>
+              <p>2024 年新增装机 <b>12.5GW，全球第三</b>（BNEF）。</p>
+            </div>
+            <div class="comp-row">
+              <div class="co">明阳智能<small>整机 · 全球第四</small></div>
+              <p>2024 年新增装机 <b>12.2GW，全球第四</b>（BNEF）；海上风电出货领先，跻身全球海上前五。</p>
+            </div>
+            <div class="comp-row">
+              <div class="co">维斯塔斯<small>整机 · 丹麦</small></div>
+              <p>2024 年新增装机 <b>10GW，全球第五</b>；中国以外市场第一（BNEF / Wood Mackenzie）。</p>
+            </div>
+            <div class="comp-row">
+              <div class="co">西门子歌美飒<small>整机 · 海上龙头</small></div>
+              <p>2024 年重夺<b>海上风电全球第一</b>；中国以外海上市场约四分之三的机组由其供应（BNEF）。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 五、驱动与风险 -->
+      <section>
+        <div class="sec-head"><span class="sec-no">05</span><h2>驱动与风险</h2></div>
+        <div class="grid-2">
+          <div class="card dr">
+            <h3><span style="color:var(--green-ink)">▲</span> 三大驱动</h3>
+            <ul>
+              <li><b>装机高增。</b>2025 年中国新增风电 120GW（+51%），全球新增 165GW（+40%），双双创纪录；GWEC 预计 2026–2030 年全球年均新增 194GW。</li>
+              <li><b>政策接力。</b>136 号文推动新能源全面入市并建立差价结算机制；2024 年三部门启动千乡万村驭风行动，分布式风电打开乡村市场。</li>
+              <li><b>成本下降。</b>风机中标价较 2020 年高点跌超六成；中国陆上 LCOE 27 美元/MWh 全球最低；中国海上 49 美元/MWh，约为美国海上的三分之一。</li>
+            </ul>
+          </div>
+          <div class="card dr risk">
+            <h3><span style="color:var(--risk)">●</span> 三大风险</h3>
+            <ul>
+              <li><b>消纳与弃风。</b>2024 年弃风率 4.1%，同比回升 1.4 个百分点（CWEA）；2025 年全国风电平均利用率 94%（国家能源局）。</li>
+              <li><b>全面入市的价格波动。</b>136 号文终结固定上网电价，存量衔接、增量竞价，电价随市场波动，项目收益不确定性上升。</li>
+              <li><b>价格战与内卷。</b>风机中标价跌至 1,382 元/kW 历史低位，整机商风机制造毛利率承压（2024 年金风 5.05%、明阳 -0.46%）；12 家整机商 2024 年签署自律公约，整治“内卷式”竞争。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 六、施耐德位置 -->
+      <section>
+        <div class="sec-head"><span class="sec-no">06</span><h2>施耐德位置</h2><span class="sec-note">收尾结论</span></div>
+        <div class="position">
+          <div class="pos-grid">
+            <div class="pos-item">
+              <h3>位置</h3>
+              <p>风机内电气 + 风场集电与升压 + SCADA 监控，“从风机到电网的电气链”——风发的每一度电，都要经过中压开关设备与变压器才能并网。</p>
+            </div>
+            <div class="pos-item">
+              <h3>赚哪部分钱</h3>
+              <p>中压开关设备与变压器、变频器与 UPS、保护继电器、EcoStruxure Geo SCADA 与 AVEVA 统一运营中心的钱；海上风场电气价值量更高。</p>
+            </div>
+            <div class="pos-item">
+              <h3>传导链条</h3>
+              <p>装机量 → 风机出货与风场建设 → 中压电气与 SCADA 需求；海上占比提升与深远海开发 → 耐腐蚀中压设备与长距离海缆集电需求；铜价是变压器与电缆的成本端变量。</p>
+            </div>
+            <div class="pos-item">
+              <h3>数字锚点</h3>
+              <div class="anchors">
+                <span class="anchor"><b class="num">30+ 年</b><br />风电行业经验</span>
+                <span class="anchor"><b class="num">40+ 座</b><br />海上风场采用其设备与系统</span>
+                <span class="anchor"><b class="num">24 / 36kV</b><br />风场集电电压等级</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap footer-in">
+        <h2>数据来源</h2>
+        <ol>
+          <li><b>国家能源局</b> 2025 年电力工业统计数据（经远东资信整理）：2025 年风电新增装机 120GW（+51%）、累计 640GW；风电发电量 1.13 万亿千瓦时（+13%）；全国风电平均利用率 94%。</li>
+          <li><b>GWEC</b>《Global Wind Report 2026》（2026-04，经 Reuters / eco-business 报道）：2025 年全球风电新增 165GW（+40%）、累计 1,299GW；中国新增 120.5GW、累计 640.5GW，占全球新增 73%；中国海上新增 6.6GW；预计 2026–2030 年全球新增 969GW，年均 194GW。</li>
+          <li><b>中国风能协会（CWEA）</b>《2024 年度报告》（IEA Wind TCP）：2024 年新增吊装 87.25GW、在运累计 561.5GW、海上累计 43.6GW、并网累计 520GW；发电量 996.8 TWh（+12.5%），占全国发电量 10.1%；平均满发小时 2,133 小时；弃风率 4.1%（+1.4 个百分点）；2024 年最大陆上单机 12.5MW、海上 18MW；2024 年三部门启动千乡万村驭风行动。</li>
+          <li><b>IRENA</b>《Renewable Power Generation Costs in 2025》（2026-07）：2025 年全球陆上风电 LCOE 33 美元/MWh、海上 78 美元/MWh；中国陆上 27 美元/MWh（全球最低）、海上 49 美元/MWh；美国海上 141 美元/MWh。</li>
+          <li><b>BloombergNEF</b>《2024 Global Wind Turbine Market Shares》（2025-03）：2024 年全球新增风机 121.6GW；金风 19.3GW 全球第一，远景 14.5GW、运达 12.5GW、明阳 12.2GW、维斯塔斯 10GW，前四均为中国企业；西门子歌美飒重夺海上风电全球第一，中国以外海上市场约四分之三机组由其供应；中国海上新增 6.1GW。</li>
+          <li><b>Wood Mackenzie</b> 2024 年全球风机制造商市场份额报告（经 Energy Connects）：金风 20GW 连续三年全球第一，金风 / 远景 / 明阳包揽全球前三，中国企业首次实现；中国市场新增超 80GW，占全球 60% 以上；全球新机加权平均单机容量同比 +18%。</li>
+          <li><b>中国华能</b>《陆上风电项目造价指标（第七版）》（2025-04）：典型 130MW 平原项目静态投资 2,917 元/kW、动态 2,946 元/kW，风机塔筒设备费 1,752 元/kW，设备购置费 2,062 元/kW；6.25MW 机组 1,500 元/kW、7.15MW 机组 1,400 元/kW、8MW 机组 1,300 元/kW。</li>
+          <li><b>GWEC 2009 年整机成本结构</b>（经学术文献引用，二手引用、仅作结构参考）：塔筒 26.3%、叶片 22.2%、齿轮箱 12.9%、变流器 5.0%、变压器 3.6%、发电机 3.4%。</li>
+          <li><b>风机招标价格与整机商毛利率</b>（行业招标数据整理，三个皮匠报告 2026，二手引用）：2020 年风机投标价格高点约 4,000 元/kW；2024 年上半年陆上风机（不含塔筒）中标均价 1,382 元/kW；2025 年 1–6 月 1,496 元/kW（+8%）、含塔筒 2,096 元/kW（+21%）；2024 年风机制造毛利率金风 5.05%、明阳 -0.46%、三一 10.99%、运达 6.08%；2024 年风能展期间 12 家整机商签署《中国风电行业维护市场公平竞争环境自律公约》。</li>
+          <li><b>国家发展改革委、国家能源局</b>《关于深化新能源上网电价市场化改革 促进新能源高质量发展的通知》（发改价格〔2025〕136 号，2025-01-27）：新能源上网电量原则上全部进入电力市场，上网电价通过市场交易形成；建立差价结算机制，存量项目衔接现行政策、增量项目机制电价竞价形成。</li>
+          <li><b>Schneider Electric 官方</b>（se.com）风电解决方案：30+ 年风电行业经验；40+ 座海上风场采用其中压开关设备、SCADA 与保护系统；风场集电电压 24 / 36kV；EcoStruxure Geo SCADA Expert；AVEVA Unified Operations Center。</li>
+        </ol>
+        <p class="foot-note">产业图谱 · 第 014 期 · 2026-12-06。数字均为已发布来源的原文口径，预测值标注为预计；二手引用已在脚注注明。</p>
+      </div>
+    </footer>
+  </body>
+</html>
