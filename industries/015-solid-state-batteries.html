@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>固态电池产业图谱 · 产业图谱 015</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Archivo:wght@600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --green: #3dcd58;
+        --green-deep: #0f7a2c;
+        --green-ink: #0b6b27;
+        --green-soft: #e7f9ec;
+        --bg: #f2f3f1;
+        --card: #ffffff;
+        --ink: #1c1f1c;
+        --muted: #5c665e;
+        --faint: #8a938b;
+        --line: #dde2dc;
+        --dark: #171a17;
+        --dark-2: #22261f;
+        --bar-grey: #9aa39b;
+        --bar-mid: #c9cfc8;
+        --risk: #c2410c;
+        --risk-soft: #fdf1e7;
+        --shadow: 0 1px 2px rgba(20, 30, 20, .05), 0 4px 14px rgba(20, 30, 20, .05);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --green-ink: #4fe073;
+          --green-soft: #14301c;
+          --bg: #101210;
+          --card: #1a1d1a;
+          --ink: #ecefec;
+          --muted: #a7b0a7;
+          --faint: #7d877d;
+          --line: #2c322c;
+          --bar-grey: #6d766d;
+          --bar-mid: #454c45;
+          --risk: #fb923c;
+          --risk-soft: #33200f;
+          --shadow: 0 1px 2px rgba(0,0,0,.4), 0 4px 14px rgba(0,0,0,.3);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+        font-size: 15px;
+        line-height: 1.65;
+      }
+      .num { font-family: "Archivo", "Noto Sans SC", sans-serif; font-variant-numeric: tabular-nums; letter-spacing: .01em; }
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- Header ---------- */
+      header {
+        background: var(--dark);
+        color: #f2f4f2;
+        border-bottom: 4px solid var(--green);
+      }
+      .header-in { padding: 30px 0 26px; }
+      .kicker {
+        font-family: "Archivo", sans-serif;
+        font-size: 12px; font-weight: 700;
+        letter-spacing: .28em;
+        color: var(--green);
+        margin: 0 0 12px;
+      }
+      h1 { font-size: clamp(28px, 5vw, 42px); font-weight: 900; line-height: 1.2; margin: 0 0 10px; letter-spacing: .01em; }
+      .header-sub { margin: 0; color: #b9c2b9; font-size: 14px; max-width: 720px; }
+      .header-meta { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+      .chip {
+        font-size: 12px; color: #d7ddd7;
+        border: 1px solid #3a403a; border-radius: 999px;
+        padding: 4px 12px; white-space: nowrap;
+      }
+      .chip b { color: var(--green); font-weight: 700; }
+
+      /* ---------- KPI strip ---------- */
+      .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 22px 0 6px; }
+      .kpi {
+        background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--green);
+        border-radius: 6px; padding: 16px 18px 14px; box-shadow: var(--shadow);
+      }
+      .kpi .v { font-size: clamp(24px, 3vw, 32px); font-weight: 800; line-height: 1.15; }
+      .kpi .v small { font-size: 14px; font-weight: 700; color: var(--muted); }
+      .kpi .v .up { color: var(--green-ink); font-size: 16px; font-weight: 800; }
+      .kpi .l { margin-top: 6px; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+
+      /* ---------- Sections ---------- */
+      section { margin: 34px 0 0; }
+      .sec-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px; }
+      .sec-no {
+        font-family: "Archivo", sans-serif; font-weight: 800; font-size: 13px;
+        background: var(--green); color: #0c2412;
+        padding: 3px 9px; border-radius: 4px; letter-spacing: .08em;
+      }
+      h2 { font-size: 21px; font-weight: 900; margin: 0; }
+      .sec-note { font-size: 12.5px; color: var(--faint); margin-left: auto; text-align: right; }
+      .card {
+        background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+        box-shadow: var(--shadow); padding: 20px 22px;
+      }
+      .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+      .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+      .def { font-size: 16px; line-height: 1.8; margin: 0 0 16px; }
+      .def b { color: var(--green-ink); }
+      .term h3 { margin: 0 0 6px; font-size: 15px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+      .term h3 .tag { font-family: "Archivo", sans-serif; font-size: 11px; font-weight: 700; color: var(--green-ink); background: var(--green-soft); border-radius: 4px; padding: 2px 7px; letter-spacing: .06em; }
+      .term p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.7; }
+      .term .big { font-size: 22px; font-weight: 800; color: var(--ink); }
+
+      /* ---------- Chain diagram ---------- */
+      .chain { display: grid; grid-template-columns: 1.25fr 34px 1fr 34px 1fr; align-items: stretch; }
+      .stage { display: flex; flex-direction: column; gap: 10px; }
+      .stage-title {
+        font-weight: 900; font-size: 14px; letter-spacing: .12em;
+        display: flex; align-items: center; gap: 8px; margin-bottom: 2px;
+      }
+      .stage-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+      .node {
+        border: 1px solid var(--line); border-radius: 6px; padding: 10px 13px;
+        background: var(--card); flex: 1;
+      }
+      .node h4 { margin: 0 0 3px; font-size: 14px; font-weight: 800; }
+      .node p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+      .node.se { border-color: var(--green); background: var(--green-soft); border-width: 1.5px; }
+      .node.se h4 { color: var(--green-ink); }
+      .se-badge {
+        display: inline-block; font-size: 11px; font-weight: 700; color: #0c2412;
+        background: var(--green); border-radius: 4px; padding: 1px 7px; margin-left: 6px; vertical-align: 2px;
+      }
+      .arrow { display: flex; align-items: center; justify-content: center; color: var(--green); }
+      .arrow svg { width: 26px; height: 26px; }
+      .share { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 10px; align-items: center; margin-top: 6px; font-size: 12.5px; }
+      .share .bar { height: 8px; border-radius: 4px; background: var(--green); min-width: 4px; }
+      .share .bar.g2 { background: #57a773; } .share .bar.g3 { background: #8fb996; } .share .bar.g4 { background: #c3d6c6; }
+      .share .sv { font-weight: 800; }
+
+      /* ---------- Charts ---------- */
+      .chart-title { font-size: 14px; font-weight: 800; margin: 0 0 4px; }
+      .chart-title .src { font-weight: 500; font-size: 12px; color: var(--faint); }
+      .chart-sub { font-size: 12.5px; color: var(--muted); margin: 0 0 12px; }
+      figure { margin: 0; }
+      svg text { font-family: "Noto Sans SC", "PingFang SC", sans-serif; }
+      .hbar-row { display: grid; grid-template-columns: 118px 1fr 74px; gap: 10px; align-items: center; padding: 5px 0; font-size: 13px; }
+      .hbar-row .name { font-weight: 500; }
+      .hbar-track { height: 20px; background: var(--bg); border-radius: 4px; position: relative; overflow: hidden; }
+      .hbar-fill { position: absolute; inset: 0 auto 0 0; border-radius: 4px; }
+      .hbar-fill.range::after {
+        content: ""; position: absolute; top: 0; bottom: 0; right: 0;
+        width: var(--rw, 10%); background: repeating-linear-gradient(45deg, rgba(255,255,255,.45) 0 5px, transparent 5px 10px);
+      }
+      .hbar-row .val { font-weight: 800; text-align: right; }
+      .hbar-row.hl .name { color: var(--green-ink); font-weight: 800; }
+      .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted); margin-top: 10px; }
+      .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+
+      .verdict {
+        margin-top: 14px; background: var(--dark); color: #eef2ee; border-radius: 8px;
+        padding: 22px 24px; border-left: 5px solid var(--green);
+      }
+      .verdict .vrow { display: flex; flex-wrap: wrap; gap: 18px 44px; margin-bottom: 14px; }
+      .verdict .stat .v { font-size: 26px; font-weight: 800; color: #fff; }
+      .verdict .stat .v em { font-style: normal; color: var(--green); font-size: 15px; font-weight: 700; }
+      .verdict .stat .l { font-size: 12.5px; color: #aeb8ae; }
+      .verdict .punch { font-size: clamp(19px, 3vw, 25px); font-weight: 900; margin: 0; line-height: 1.45; }
+      .verdict .punch span { color: var(--green); }
+      .meaning { margin-top: 14px; font-size: 14px; line-height: 1.8; background: var(--green-soft); border-radius: 8px; padding: 16px 20px; }
+      .meaning b { color: var(--green-ink); }
+
+      /* ---------- Competition ---------- */
+      .comp { display: flex; flex-direction: column; }
+      .comp-row {
+        display: grid; grid-template-columns: 150px 1fr; gap: 6px 18px;
+        padding: 13px 16px; border-bottom: 1px solid var(--line); align-items: baseline;
+      }
+      .comp-row:last-child { border-bottom: none; }
+      .comp-row .co { font-weight: 900; font-size: 15.5px; }
+      .comp-row .co small { display: block; font-weight: 500; font-size: 12px; color: var(--muted); margin-top: 2px; }
+      .comp-row p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.65; }
+      .comp-row p b { color: var(--ink); font-weight: 700; }
+      .comp-row.first { background: var(--green-soft); border-radius: 6px; border-bottom-color: transparent; }
+      .comp-row.first .co { color: var(--green-ink); }
+
+      /* ---------- Drivers & risks ---------- */
+      .dr h3 { margin: 0 0 10px; font-size: 15px; font-weight: 900; display: flex; align-items: center; gap: 8px; }
+      .dr ul { list-style: none; margin: 0; padding: 0; }
+      .dr li { padding: 10px 0 10px 22px; position: relative; font-size: 13.5px; line-height: 1.7; color: var(--muted); border-top: 1px dashed var(--line); }
+      .dr li:first-of-type { border-top: none; padding-top: 2px; }
+      .dr li b { color: var(--ink); }
+      .dr li::before { content: ""; position: absolute; left: 2px; top: 17px; width: 8px; height: 8px; border-radius: 2px; background: var(--green); }
+      .dr li:first-of-type::before { top: 9px; }
+      .dr.risk li::before { background: var(--risk); border-radius: 50%; }
+      .dr.risk { background: var(--card); }
+      .src-inline { color: var(--faint); font-size: 12px; }
+
+      /* ---------- Schneider position ---------- */
+      .position { border: 1.5px solid var(--green); border-radius: 8px; background: var(--card); box-shadow: var(--shadow); padding: 22px 24px; }
+      .pos-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; }
+      .pos-item h3 { margin: 0 0 5px; font-size: 13px; font-weight: 900; color: var(--green-ink); letter-spacing: .06em; }
+      .pos-item p { margin: 0; font-size: 14px; line-height: 1.75; }
+      .pos-item .anchors { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+      .anchor { background: var(--green-soft); border-radius: 6px; padding: 8px 12px; font-size: 12.5px; line-height: 1.5; }
+      .anchor b { font-size: 15px; }
+
+      /* ---------- Footer ---------- */
+      footer { margin-top: 44px; background: var(--dark); color: #c6cec6; }
+      .footer-in { padding: 28px 0 34px; }
+      footer h2 { color: #fff; font-size: 15px; margin-bottom: 12px; }
+      footer ol { margin: 0; padding-left: 20px; font-size: 12px; line-height: 1.75; color: #9aa79a; }
+      footer ol li { margin-bottom: 7px; }
+      footer ol b { color: #d5dcd5; font-weight: 700; }
+      .foot-note { margin-top: 18px; padding-top: 14px; border-top: 1px solid #333833; font-size: 12px; color: #7e8a7e; }
+
+      /* ---------- Responsive ---------- */
+      @media (max-width: 900px) {
+        .kpis { grid-template-columns: 1fr 1fr; }
+        .grid-3 { grid-template-columns: 1fr; }
+        .grid-2, .pos-grid { grid-template-columns: 1fr; }
+        .chain { grid-template-columns: 1fr; }
+        .arrow { transform: rotate(90deg); padding: 2px 0; }
+        .comp-row { grid-template-columns: 1fr; gap: 2px; }
+        .sec-note { display: none; }
+        .hbar-row { grid-template-columns: 96px 1fr 64px; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap header-in">
+        <p class="kicker">NOMI · FINANCE DAILY — 产业图谱 · 015</p>
+        <h1>固态电池产业图谱</h1>
+        <p class="header-sub">从名词、产业链、成本结构到竞争格局，一页看清固态电池的钱花在哪里、为什么还贵，以及施耐德站在链上的哪个位置。</p>
+        <div class="header-meta">
+          <span class="chip">栏目 <b>产业图谱</b></span>
+          <span class="chip">期号 <b>第 015 期</b></span>
+          <span class="chip">日期 <b>2026-12-07</b></span>
+          <span class="chip">视角 <b>成本结构 × 产业链</b></span>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <!-- KPI strip -->
+      <div class="kpis">
+        <div class="kpi">
+          <div class="v num">1,500<small> 亿元</small></div>
+          <div class="l">中国固态电池市场规模 · 2030E（中商 / 财达），2025 年约 190 亿元</div>
+        </div>
+        <div class="kpi">
+          <div class="v num">400<small> 亿美元</small></div>
+          <div class="l">全球固态电池市场 · 2030E（SNE Research），2022 年仅 2,750 万美元</div>
+        </div>
+        <div class="kpi">
+          <div class="v num">500<small> Wh/kg</small></div>
+          <div class="l">全固态目标能量密度（宁德时代送样电芯）；液态三元约 300Wh/kg</div>
+        </div>
+        <div class="kpi">
+          <div class="v num">2027</div>
+          <div class="l">宁德 / 比亚迪 / 丰田 / 三星锚定的小批量量产窗口</div>
+        </div>
+      </div>
+
+      <!-- 一、名词解释 -->
+      <section>
+        <div class="sec-head"><span class="sec-no">01</span><h2>名词解释</h2><span class="sec-note">先把概念说清，再看链与钱</span></div>
+        <div class="card">
+          <p class="def"><b>固态电池</b>：用固态电解质替代易燃液态电解液与隔膜的锂电池。电解液不再流动，热失控的源头被拿掉；同时锂金属负极得以使用，能量密度上限随之抬高。<b>半固态是过渡形态，全固态是终局形态</b>——两者不是同一条成本曲线，规模不能相加。</p>
+          <div class="grid-3">
+            <div class="term">
+              <h3>半固态 / 全固态 <span class="tag">含液量</span></h3>
+              <p>半固态保留约 <span class="big num">10%</span> 液态电解质作界面改性，2024 年已装车（蔚来 150kWh，360Wh/kg）；全固态完全无液，2026 年仍无商业化量产线。能量密度：半固态 300–400Wh/kg，全固态 400–500Wh/kg 以上。</p>
+            </div>
+            <div class="term">
+              <h3>固态电解质三路线 <span class="tag">氧化物 / 硫化物 / 聚合物</span></h3>
+              <p>硫化物室温离子电导率约 <span class="big num">10⁻² S/cm</span>，接近液态，是高性能主攻方向；氧化物最稳定，需 800–1,100℃ 高温烧结；聚合物最易加工，室温电导率低于 10⁻⁴ S/cm，只能配低压正极。</p>
+            </div>
+            <div class="term">
+              <h3>锂金属负极 <span class="tag">能量密度钥匙</span></h3>
+              <p>理论比容量 <span class="big num">3,860 mAh/g</span>，约为石墨（372 mAh/g）的 10 倍；与高镍正极搭配，是 500Wh/kg 的实现路径。枝晶生长与固固界面接触，是量产的两道拦路虎。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 二、产业链图 -->
+      <section>
+        <div class="sec-head"><span class="sec-no">02</span><h2>产业链图</h2><span class="sec-note">绿色节点 = 施耐德所在环节</span></div>
+        <div class="card">
+          <div class="chain">
+            <div class="stage">
+              <div class="stage-title">上游 · 材料与设备</div>
+              <div class="node"><h4>正极材料</h4><p>高镍三元 NCM / NCA：容百科技 · 当升科技——变化最小的环节</p></div>
+              <div class="node"><h4>固态电解质</h4><p>硫化物：天赐材料 · 厦钨新能；氧化物：赣锋锂业 · 清陶能源；聚合物</p></div>
+              <div class="node"><h4>负极</h4><p>硅碳负极：贝特瑞（供蔚来 150kWh）；锂金属负极：天齐锂业</p></div>
+              <div class="node"><h4>集流体与辅材</h4><p>铜箔遇硫化物腐蚀穿孔，须换不锈钢等新型集流体</p></div>
+              <div class="node"><h4>设备</h4><p>干法成膜 · 叠片 · 等静压 · 高压化成：先导智能 · 利元亨</p></div>
+            </div>
+            <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12h15m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="stage">
+              <div class="stage-title">中游 · 电芯与装车</div>
+              <div class="node"><h4>电芯制造</h4><p>宁德时代 · 比亚迪 · 国轩高科 · 清陶能源 · 卫蓝新能源</p></div>
+              <div class="node se"><h4>电池工厂电气与能源管理 ★<span class="se-badge">施耐德位置</span></h4><p>中压配电 · UPS · EcoStruxure 能源管理 · AVEVA MES</p></div>
+              <div class="node"><h4>装车验证</h4><p>蔚来 ET7 150kWh 半固态（2024 年量产上车，续航超 1,000km）；2027 年示范装车窗口（宁德 / 比亚迪 / 丰田）</p></div>
+            </div>
+            <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12h15m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="stage">
+              <div class="stage-title">下游 · 应用与需求</div>
+              <div class="node">
+                <h4>动力电池装车（2024）</h4>
+                <div class="share">
+                  <span>磷酸铁锂</span><span class="bar" style="width:100%"></span><span class="sv num">409GWh</span>
+                  <span>三元</span><span class="bar g2" style="width:34%"></span><span class="sv num">139GWh</span>
+                  <span>半固态出货</span><span class="bar g3" style="width:2%"></span><span class="sv num">约 7GWh</span>
+                </div>
+                <p style="margin-top:8px">全年装车 548.4GWh（+41.5%）；半固态出货仅占装车量约 1.3%（GGII）</p>
+              </div>
+              <div class="node"><h4>新能源汽车</h4><p>高端车型先行：长续航是第一卖点，2027 年示范装车</p></div>
+              <div class="node"><h4>储能与低空</h4><p>高能量密度适配 eVTOL 与高端储能，成本下来后才放量</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 三、成本结构 -->
+      <section>
+        <div class="sec-head"><span class="sec-no">03</span><h2>成本结构</h2><span class="sec-note">钱的大头在哪里，决定了定价权在哪里</span></div>
+
+        <div class="grid-2">
+          <div class="card">
+            <p class="chart-title">图 A · 全固态电池材料成本拆分 <span class="src">行业测算（经行业媒体引用，二手引用）</span></p>
+            <p class="chart-sub">液态电池里电解液只占电芯质量约 10–15%、成本占比低；全固态电解质占电芯质量 20–30%，用量大、单价高、良率低。</p>
+            <div class="hbar-row hl"><span class="name">固态电解质</span><span class="hbar-track"><span class="hbar-fill" style="width:100%;background:#3dcd58"></span></span><span class="val num">77.8%</span></div>
+            <div class="hbar-row"><span class="name">负极</span><span class="hbar-track"><span class="hbar-fill" style="width:11%;background:var(--bar-grey)"></span></span><span class="val num">8.2%</span></div>
+            <div class="hbar-row"><span class="name">正极</span><span class="hbar-track"><span class="hbar-fill" style="width:9%;background:var(--bar-grey)"></span></span><span class="val num">7.0%</span></div>
+            <div class="hbar-row"><span class="name">其他（集流体等）</span><span class="hbar-track"><span class="hbar-fill" style="width:9%;background:var(--bar-grey)"></span></span><span class="val num">约 7%</span></div>
+            <div class="legend"><span>电解质一家占近八成；正极变化最小，只占 7%。其余约 7% 按 100% 倒推</span></div>
+          </div>
+
+          <div class="card">
+            <p class="chart-title">图 B · 硫化锂单项成本 vs 整颗电芯 <span class="src">高能时代环评（经诺辉研究引用）；行业媒体整理</span></p>
+            <p class="chart-sub">1GWh 硫化物全固态需硫化锂 430–470 吨，硫化锂 2026 年 9 月约 130 万元/吨；单这一项就比整颗铁锂电芯还贵。</p>
+            <div class="hbar-row"><span class="name">磷酸铁锂电芯</span><span class="hbar-track"><span class="hbar-fill" style="width:16%;background:var(--bar-grey)"></span></span><span class="val num">约 350 元/kWh</span></div>
+            <div class="hbar-row hl"><span class="name">硫化锂单项</span><span class="hbar-track"><span class="hbar-fill range" style="width:28%;background:#3dcd58;--rw:9%"></span></span><span class="val num">559–611 元/kWh</span></div>
+            <div class="hbar-row hl"><span class="name">全固态电芯</span><span class="hbar-track"><span class="hbar-fill range" style="width:100%;background:#3dcd58;--rw:27%"></span></span><span class="val num">1,600–2,200 元/kWh</span></div>
+            <div class="legend"><span>铁锂电芯 0.35 元/Wh（2026 年）；全固态电芯 1.6–2.2 元/Wh，约为铁锂 3–5 倍</span></div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:14px">
+          <p class="chart-title">图 C · 能量密度阶梯 <span class="src">企业披露值 + 行业公开数据整理</span></p>
+          <p class="chart-sub">左：能量密度（Wh/kg）。右：电芯成本（元/Wh）。JST 测算全固态制造成本约为传统液态电池的 4–25 倍。</p>
+          <div class="grid-2">
+            <div>
+              <div class="hbar-row"><span class="name">液态磷酸铁锂</span><span class="hbar-track"><span class="hbar-fill range" style="width:40%;background:var(--bar-grey);--rw:20%"></span></span><span class="val num">160–200</span></div>
+              <div class="hbar-row"><span class="name">液态三元</span><span class="hbar-track"><span class="hbar-fill range" style="width:60%;background:var(--bar-grey);--rw:13%"></span></span><span class="val num">260–300</span></div>
+              <div class="hbar-row hl"><span class="name">半固态（蔚来 360）</span><span class="hbar-track"><span class="hbar-fill range" style="width:80%;background:#3dcd58;--rw:25%"></span></span><span class="val num">300–400</span></div>
+              <div class="hbar-row hl"><span class="name">全固态（宁德 500）</span><span class="hbar-track"><span class="hbar-fill range" style="width:100%;background:#3dcd58;--rw:20%"></span></span><span class="val num">400–500</span></div>
+            </div>
+            <div>
+              <div class="hbar-row"><span class="name">磷酸铁锂电芯</span><span class="hbar-track"><span class="hbar-fill" style="width:16%;background:var(--bar-grey)"></span></span><span class="val num">约 0.35</span></div>
+              <div class="hbar-row hl"><span class="name">全固态电芯</span><span class="hbar-track"><span class="hbar-fill range" style="width:100%;background:#3dcd58;--rw:27%"></span></span><span class="val num">1.6–2.2</span></div>
+              <p class="chart-sub" style="margin-top:8px">硫化物电解质原料成本长期预计 11.85 万元/吨，当前售价数千万元/吨（金龙资本 / 国金证券，经行业媒体引用）。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="verdict">
+          <div class="vrow">
+            <div class="stat"><div class="v num">77.8% <em>材料成本</em></div><div class="l">固态电解质占全固态材料成本的比重</div></div>
+            <div class="stat"><div class="v num">559–611 元/kWh <em>硫化锂单项</em></div><div class="l">已超过整颗磷酸铁锂电芯的价格</div></div>
+            <div class="stat"><div class="v num">3–5 倍 <em>电芯成本</em></div><div class="l">全固态电芯约为磷酸铁锂电芯的倍数</div></div>
+          </div>
+          <p class="punch">电解质吃掉近八成材料成本，<span>固态电池先是一场材料降本战，再是电芯制造战。</span></p>
+        </div>
+
+        <p class="meaning"><b>成本结构含义：</b>全固态的贵，八成在材料而不在电芯设计——硫化锂一个价格就能解释近四成的成本差距（诺辉研究）。降本三条线：硫化锂规模化（当前约 130 万元/吨）、良率从中试 60–70% 爬过 90%、干法成膜与等静压设备成熟。在成本下来之前，固态电池只进高端车型；施耐德赚的是产线投资环节的钱，订单跟着 GWh 级产线走，不跟着电芯价格走。</p>
+      </section>
+
+      <!-- 四、竞争格局 -->
+      <section>
+        <div class="sec-head"><span class="sec-no">04</span><h2>竞争格局</h2><span class="sec-note">设施端主要玩家 · 一行定位 + 一个事实</span></div>
+        <div class="card" style="padding:8px 6px">
+          <div class="comp">
+            <div class="comp-row first">
+              <div class="co">施耐德电气<small>电池工厂电气与能源管理</small></div>
+              <p><b>EcoStruxure Power for EV Battery Manufacturing Plants</b> 参考设计（se.com，2024-05）：从电极生产到电芯 finishing 的端到端数字化方案；<b>Q3 2022 低碳电池 gigafactory 客户案例</b>。</p>
+            </div>
+            <div class="comp-row">
+              <div class="co">宁德时代<small>电芯 · 硫化物路线</small></div>
+              <p><b>500Wh/kg 电芯向车企送样</b>；曾毓群自评全固态成熟度 4/9（满分 9），冲刺 2027 年小批量生产。</p>
+            </div>
+            <div class="comp-row">
+              <div class="co">丰田<small>车企 · 硫化物路线</small></div>
+              <p>硫化物路线 <b>1,300 余项核心专利</b>（经行业媒体引用）；量产目标 2027–2028 年，已三次推迟；合作方出光兴产电解质工厂 2027 年底完工。</p>
+            </div>
+            <div class="comp-row">
+              <div class="co">三星 SDI<small>电芯 · 硫化物路线</small></div>
+              <p>锚定 <b>2027 年下半年</b>量产；硫化物全固态中试线已投运。</p>
+            </div>
+            <div class="comp-row">
+              <div class="co">比亚迪<small>电芯 · 硫化物路线</small></div>
+              <p>坪山 <b>2GWh 中试线</b>投产、璧山 20GWh 在建；硫化物全固态单体 <b>400Wh/kg</b>，2027 年示范装车。</p>
+            </div>
+            <div class="comp-row">
+              <div class="co">国轩高科<small>电芯 · 硫化物路线</small></div>
+              <p>金石全固态 <b>400Wh/kg</b>，0.2GWh 中试线良率 <b>90% 以上</b>、已装车路测；启动 2GWh 固态量产线。</p>
+            </div>
+            <div class="comp-row">
+              <div class="co">卫蓝新能源 · 清陶能源<small>半固态先行者</small></div>
+              <p>卫蓝半固态已产业化，估值 <b>185 亿元</b>，2025 年末开启 IPO 辅导；清陶 <b>10GWh 半固态产线</b>，供货智己 L6（经行业媒体报道）。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 五、驱动与风险 -->
+      <section>
+        <div class="sec-head"><span class="sec-no">05</span><h2>驱动与风险</h2></div>
+        <div class="grid-2">
+          <div class="card dr">
+            <h3><span style="color:var(--green-ink)">▲</span> 三大驱动</h3>
+            <ul>
+              <li><b>能量密度天花板。</b>液态三元约 300Wh/kg 见顶，全固态 400–500Wh/kg；蔚来 150kWh 半固态 ET7 续航超 1,000km，长续航是高端车型第一卖点。</li>
+              <li><b>安全国标落地。</b>推荐性国标《固态锂离子电池和电池组安全技术规范》2026-11-23 立项，12 月 10 日启动会；标准先行，淘汰“假固态”。</li>
+              <li><b>2027 量产窗口。</b>宁德、比亚迪、国轩、丰田、三星的量产口径集中在 2027–2028 年；固态电解质市场空间 2030E 达 250 亿元 <span class="src-inline">（经行业报告引用）</span>。</li>
+            </ul>
+          </div>
+          <div class="card dr risk">
+            <h3><span style="color:var(--risk)">●</span> 三大风险</h3>
+            <ul>
+              <li><b>成本。</b>全固态电芯 1.6–2.2 元/Wh，约为铁锂 3–5 倍；硫化锂约 130 万元/吨，单项即 559–611 元/kWh。</li>
+              <li><b>良率与工艺。</b>中试线良率多在 60–70%，须跨过 90% 生命线；硫化物遇水释放硫化氢，产线须在干燥惰性气氛下运行，干房与加压是系统工程。</li>
+              <li><b>量产一再推迟。</b>丰田量产三次推迟至 2028 年；2026 年已投产的吉瓦时级全固态产线，没有一条是商业化量产线 <span class="src-inline">（诺辉研究）</span>。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 六、施耐德位置 -->
+      <section>
+        <div class="sec-head"><span class="sec-no">06</span><h2>施耐德位置</h2><span class="sec-note">收尾结论</span></div>
+        <div class="position">
+          <div class="pos-grid">
+            <div class="pos-item">
+              <h3>位置</h3>
+              <p>电芯制造环节的“工厂电气底座”——中压配电、UPS、能源管理、自动化与数字化，包住从电极生产到电芯 finishing 的整条产线。</p>
+            </div>
+            <div class="pos-item">
+              <h3>赚哪部分钱</h3>
+              <p>gigafactory 建设与运营的电气设备 + 能源管理软件与服务的钱；化成、干房除湿等高耗能环节的能效优化是增量。</p>
+            </div>
+            <div class="pos-item">
+              <h3>传导链条</h3>
+              <p>2027 年小批量窗口兑现 → GWh 级产线投资 → 工厂电气与能源管理订单；硫化锂降本 → 全固态成本下行 → 装车放量 → 产线扩建；铜、锂价格是电解质与集流体的成本端变量。</p>
+            </div>
+            <div class="pos-item">
+              <h3>数字锚点</h3>
+              <div class="anchors">
+                <span class="anchor"><b class="num">2024-05</b><br />EcoStruxure Power for EV Battery Manufacturing Plants 参考设计（se.com）</span>
+                <span class="anchor"><b class="num">Q3 2022</b><br />低碳电池 gigafactory 客户案例（se.com）</span>
+                <span class="anchor"><b class="num">250 亿元</b><br />固态电解质市场空间 2030E（经行业报告引用）</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap footer-in">
+        <h2>数据来源</h2>
+        <ol>
+          <li><b>中商产业研究院</b>（经财达证券引用）：中国固态电池市场规模 2022 年 15 亿元、2024 年 90 亿元、2025 年约 190 亿元，2027E 预计 480 亿元、2030E 升至 1,500 亿元（含半固态与全固态）；固态电解质市场空间 2030E 预计 250 亿元。</li>
+          <li><b>SNE Research</b>（经数位时代引用）：全球固态电池市场规模 2022 年 2,750 万美元，2030E 预计 400 亿美元，年均复合增速约 180%。</li>
+          <li><b>中国汽车动力电池产业创新联盟</b>：2024 年中国动力电池累计装车量 548.4GWh（+41.5%），其中三元 139.0GWh、磷酸铁锂 409.0GWh；累计销量 791.3GWh（+28.4%）。</li>
+          <li><b>高工产业研究院（GGII）</b>（经上海证券报引用）：2024 年半固态电池出货 7GWh 级；预计 2027 年以后半固态与全固态出货进入高速发展通道，2035 年出货有望超过 300GWh。</li>
+          <li><b>蔚来 / CnEVPost</b>：150kWh 半固态电池包 2024 年 4 月 3 日首包下线，电芯能量密度 360Wh/kg，续航超 1,000km；电芯来自卫蓝新能源。</li>
+          <li><b>宁德时代 / 丰田 / 三星 SDI / 比亚迪 / 国轩高科量产口径</b>（经行业媒体与券商整理，二手引用）：宁德时代 500Wh/kg 电芯送样、成熟度自评 4/9、冲刺 2027 年小批量生产；丰田硫化物路线 1,300 余项核心专利、量产目标 2027–2028 年（已三次推迟）、出光兴产电解质工厂 2027 年底完工；三星 SDI 锚定 2027 年下半年；比亚迪坪山 2GWh 中试线投产、璧山 20GWh 在建、硫化物全固态单体 400Wh/kg、2027 年示范装车；国轩高科金石全固态 400Wh/kg、0.2GWh 中试线良率 90% 以上、已装车路测、启动 2GWh 固态量产线。</li>
+          <li><b>卫蓝新能源 / 清陶能源</b>（经行业媒体报道，二手引用）：卫蓝半固态已产业化，估值 185 亿元，2025 年末开启 IPO 辅导；清陶 10GWh 半固态产线，供货智己 L6。</li>
+          <li><b>诺辉研究</b>《固态电池——行业认知研究报告》：2026 年已投产的吉瓦时级全固态产线没有一条是商业化量产线；全固态与液态的成本差八成在材料；硫化锂 2026 年 9 月约 130 万元/吨，1GWh 硫化物全固态需硫化锂 430–470 吨（高能时代环评）；铁锂电芯 0.35 元/Wh（2026 年）；电解液占液态电芯质量约 10–15%，全固态电解质占电芯质量 20–30%。</li>
+          <li><b>行业测算</b>（经行业媒体引用，二手引用）：全固态电池材料成本 电解质 77.8%、负极 8.2%、正极 7.0%；全固态电芯 1.6–2.2 元/Wh，约为磷酸铁锂 3–5 倍；中试线良率多在 60–70%，须跨过 90% 生命线；硫化物遇水释放硫化氢。</li>
+          <li><b>金龙资本 / 国金证券</b>（经行业媒体引用，二手引用）：聚合物电解质原料成本 1–2 万元/吨；氧化物约 2 万元/吨；硫化物长期原料成本预计 11.85 万元/吨，当前售价数千万元/吨。</li>
+          <li><b>JST 日本科学技术振兴机构</b>《全固态锂离子电池成本评价》：全固态制造成本 61–356 日元/Wh，约为传统液态电池（14 日元/Wh）的 4–25 倍，主因是固态电解质价格高、用量大、制造工艺成本高。</li>
+          <li><b>工信部</b>：推荐性国标《固态锂离子电池和电池组安全技术规范》2026-11-23 立项（计划号 20264539-T-339，项目周期 15 个月），标准启动会定于 12 月 10 日召开。</li>
+          <li><b>Schneider Electric 官方</b>（se.com）：EcoStruxure Power for EV Battery Manufacturing Plants 参考设计（2024-05，ESXP2RG001EN）；EV 电池制造解决方案页（从电极生产到电芯 finishing 的端到端数字化方案）；Q3 2022 业绩演示低碳电池 gigafactory 客户案例。</li>
+        </ol>
+        <p class="foot-note">产业图谱 · 第 015 期 · 2026-12-07。数字均为已发布来源的原文口径，预测值标注为预计；二手引用已在脚注注明。</p>
+      </div>
+    </footer>
+  </body>
+</html>
