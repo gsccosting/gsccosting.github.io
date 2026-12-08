@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>工业软件产业图谱 · 产业图谱 016</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Archivo:wght@600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --green: #3dcd58;
+        --green-deep: #0f7a2c;
+        --green-ink: #0b6b27;
+        --green-soft: #e7f9ec;
+        --bg: #f2f3f1;
+        --card: #ffffff;
+        --ink: #1c1f1c;
+        --muted: #5c665e;
+        --faint: #8a938b;
+        --line: #dde2dc;
+        --dark: #171a17;
+        --dark-2: #22261f;
+        --bar-grey: #9aa39b;
+        --bar-mid: #c9cfc8;
+        --risk: #c2410c;
+        --risk-soft: #fdf1e7;
+        --shadow: 0 1px 2px rgba(20, 30, 20, .05), 0 4px 14px rgba(20, 30, 20, .05);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --green-ink: #4fe073;
+          --green-soft: #14301c;
+          --bg: #101210;
+          --card: #1a1d1a;
+          --ink: #ecefec;
+          --muted: #a7b0a7;
+          --faint: #7d877d;
+          --line: #2c322c;
+          --bar-grey: #6d766d;
+          --bar-mid: #454c45;
+          --risk: #fb923c;
+          --risk-soft: #33200f;
+          --shadow: 0 1px 2px rgba(0,0,0,.4), 0 4px 14px rgba(0,0,0,.3);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+        font-size: 15px;
+        line-height: 1.65;
+      }
+      .num { font-family: "Archivo", "Noto Sans SC", sans-serif; font-variant-numeric: tabular-nums; letter-spacing: .01em; }
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- Header ---------- */
+      header {
+        background: var(--dark);
+        color: #f2f4f2;
+        border-bottom: 4px solid var(--green);
+      }
+      .header-in { padding: 30px 0 26px; }
+      .kicker {
+        font-family: "Archivo", sans-serif;
+        font-size: 12px; font-weight: 700;
+        letter-spacing: .28em;
+        color: var(--green);
+        margin: 0 0 12px;
+      }
+      h1 { font-size: clamp(28px, 5vw, 42px); font-weight: 900; line-height: 1.2; margin: 0 0 10px; letter-spacing: .01em; }
+      .header-sub { margin: 0; color: #b9c2b9; font-size: 14px; max-width: 720px; }
+      .header-meta { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+      .chip {
+        font-size: 12px; color: #d7ddd7;
+        border: 1px solid #3a403a; border-radius: 999px;
+        padding: 4px 12px; white-space: nowrap;
+      }
+      .chip b { color: var(--green); font-weight: 700; }
+
+      /* ---------- KPI strip ---------- */
+      .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 22px 0 6px; }
+      .kpi {
+        background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--green);
+        border-radius: 6px; padding: 16px 18px 14px; box-shadow: var(--shadow);
+      }
+      .kpi .v { font-size: clamp(24px, 3vw, 32px); font-weight: 800; line-height: 1.15; }
+      .kpi .v small { font-size: 14px; font-weight: 700; color: var(--muted); }
+      .kpi .v .up { color: var(--green-ink); font-size: 16px; font-weight: 800; }
+      .kpi .l { margin-top: 6px; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+
+      /* ---------- Sections ---------- */
+      section { margin: 34px 0 0; }
+      .sec-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px; }
+      .sec-no {
+        font-family: "Archivo", sans-serif; font-weight: 800; font-size: 13px;
+        background: var(--green); color: #0c2412;
+        padding: 3px 9px; border-radius: 4px; letter-spacing: .08em;
+      }
+      h2 { font-size: 21px; font-weight: 900; margin: 0; }
+      .sec-note { font-size: 12.5px; color: var(--faint); margin-left: auto; text-align: right; }
+      .card {
+        background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+        box-shadow: var(--shadow); padding: 20px 22px;
+      }
+      .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+      .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+      .def { font-size: 16px; line-height: 1.8; margin: 0 0 16px; }
+      .def b { color: var(--green-ink); }
+      .term h3 { margin: 0 0 6px; font-size: 15px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+      .term h3 .tag { font-family: "Archivo", sans-serif; font-size: 11px; font-weight: 700; color: var(--green-ink); background: var(--green-soft); border-radius: 4px; padding: 2px 7px; letter-spacing: .06em; }
+      .term p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.7; }
+      .term .big { font-size: 22px; font-weight: 800; color: var(--ink); }
+
+      /* ---------- Chain diagram ---------- */
+      .chain { display: grid; grid-template-columns: 1.25fr 34px 1fr 34px 1fr; align-items: stretch; }
+      .stage { display: flex; flex-direction: column; gap: 10px; }
+      .stage-title {
+        font-weight: 900; font-size: 14px; letter-spacing: .12em;
+        display: flex; align-items: center; gap: 8px; margin-bottom: 2px;
+      }
+      .stage-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+      .node {
+        border: 1px solid var(--line); border-radius: 6px; padding: 10px 13px;
+        background: var(--card); flex: 1;
+      }
+      .node h4 { margin: 0 0 3px; font-size: 14px; font-weight: 800; }
+      .node p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+      .node.se { border-color: var(--green); background: var(--green-soft); border-width: 1.5px; }
+      .node.se h4 { color: var(--green-ink); }
+      .se-badge {
+        display: inline-block; font-size: 11px; font-weight: 700; color: #0c2412;
+        background: var(--green); border-radius: 4px; padding: 1px 7px; margin-left: 6px; vertical-align: 2px;
+      }
+      .arrow { display: flex; align-items: center; justify-content: center; color: var(--green); }
+      .arrow svg { width: 26px; height: 26px; }
+      .share { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 10px; align-items: center; margin-top: 6px; font-size: 12.5px; }
+      .share .bar { height: 8px; border-radius: 4px; background: var(--green); min-width: 4px; }
+      .share .bar.g2 { background: #57a773; } .share .bar.g3 { background: #8fb996; } .share .bar.g4 { background: #c3d6c6; }
+      .share .sv { font-weight: 800; }
+
+      /* ---------- Charts ---------- */
+      .chart-title { font-size: 14px; font-weight: 800; margin: 0 0 4px; }
+      .chart-title .src { font-weight: 500; font-size: 12px; color: var(--faint); }
+      .chart-sub { font-size: 12.5px; color: var(--muted); margin: 0 0 12px; }
+      figure { margin: 0; }
+      svg text { font-family: "Noto Sans SC", "PingFang SC", sans-serif; }
+      .hbar-row { display: grid; grid-template-columns: 118px 1fr 74px; gap: 10px; align-items: center; padding: 5px 0; font-size: 13px; }
+      .hbar-row .name { font-weight: 500; }
+      .hbar-track { height: 20px; background: var(--bg); border-radius: 4px; position: relative; overflow: hidden; }
+      .hbar-fill { position: absolute; inset: 0 auto 0 0; border-radius: 4px; }
+      .hbar-fill.range::after {
+        content: ""; position: absolute; top: 0; bottom: 0; right: 0;
+        width: var(--rw, 10%); background: repeating-linear-gradient(45deg, rgba(255,255,255,.45) 0 5px, transparent 5px 10px);
+      }
+      .hbar-row .val { font-weight: 800; text-align: right; }
+      .hbar-row.hl .name { color: var(--green-ink); font-weight: 800; }
+      .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted); margin-top: 10px; }
+      .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+
+      .verdict {
+        margin-top: 14px; background: var(--dark); color: #eef2ee; border-radius: 8px;
+        padding: 22px 24px; border-left: 5px solid var(--green);
+      }
+      .verdict .vrow { display: flex; flex-wrap: wrap; gap: 18px 44px; margin-bottom: 14px; }
+      .verdict .stat .v { font-size: 26px; font-weight: 800; color: #fff; }
+      .verdict .stat .v em { font-style: normal; color: var(--green); font-size: 15px; font-weight: 700; }
+      .verdict .stat .l { font-size: 12.5px; color: #aeb8ae; }
+      .verdict .punch { font-size: clamp(19px, 3vw, 25px); font-weight: 900; margin: 0; line-height: 1.45; }
+      .verdict .punch span { color: var(--green); }
+      .meaning { margin-top: 14px; font-size: 14px; line-height: 1.8; background: var(--green-soft); border-radius: 8px; padding: 16px 20px; }
+      .meaning b { color: var(--green-ink); }
+
+      /* ---------- Competition ---------- */
+      .comp { display: flex; flex-direction: column; }
+      .comp-row {
+        display: grid; grid-template-columns: 150px 1fr; gap: 6px 18px;
+        padding: 13px 16px; border-bottom: 1px solid var(--line); align-items: baseline;
+      }
+      .comp-row:last-child { border-bottom: none; }
+      .comp-row .co { font-weight: 900; font-size: 15.5px; }
+      .comp-row .co small { display: block; font-weight: 500; font-size: 12px; color: var(--muted); margin-top: 2px; }
+      .comp-row p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.65; }
+      .comp-row p b { color: var(--ink); font-weight: 700; }
+      .comp-row.first { background: var(--green-soft); border-radius: 6px; border-bottom-color: transparent; }
+      .comp-row.first .co { color: var(--green-ink); }
+
+      /* ---------- Drivers & risks ---------- */
+      .dr h3 { margin: 0 0 10px; font-size: 15px; font-weight: 900; display: flex; align-items: center; gap: 8px; }
+      .dr ul { list-style: none; margin: 0; padding: 0; }
+      .dr li { padding: 10px 0 10px 22px; position: relative; font-size: 13.5px; line-height: 1.7; color: var(--muted); border-top: 1px dashed var(--line); }
+      .dr li:first-of-type { border-top: none; padding-top: 2px; }
+      .dr li b { color: var(--ink); }
+      .dr li::before { content: ""; position: absolute; left: 2px; top: 17px; width: 8px; height: 8px; border-radius: 2px; background: var(--green); }
+      .dr li:first-of-type::before { top: 9px; }
+      .dr.risk li::before { background: var(--risk); border-radius: 50%; }
+      .dr.risk { background: var(--card); }
+      .src-inline { color: var(--faint); font-size: 12px; }
+
+      /* ---------- Schneider position ---------- */
+      .position { border: 1.5px solid var(--green); border-radius: 8px; background: var(--card); box-shadow: var(--shadow); padding: 22px 24px; }
+      .pos-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; }
+      .pos-item h3 { margin: 0 0 5px; font-size: 13px; font-weight: 900; color: var(--green-ink); letter-spacing: .06em; }
+      .pos-item p { margin: 0; font-size: 14px; line-height: 1.75; }
+      .pos-item .anchors { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+      .anchor { background: var(--green-soft); border-radius: 6px; padding: 8px 12px; font-size: 12.5px; line-height: 1.5; }
+      .anchor b { font-size: 15px; }
+
+      /* ---------- Footer ---------- */
+      footer { margin-top: 44px; background: var(--dark); color: #c6cec6; }
+      .footer-in { padding: 28px 0 34px; }
+      footer h2 { color: #fff; font-size: 15px; margin-bottom: 12px; }
+      footer ol { margin: 0; padding-left: 20px; font-size: 12px; line-height: 1.75; color: #9aa79a; }
+      footer ol li { margin-bottom: 7px; }
+      footer ol b { color: #d5dcd5; font-weight: 700; }
+      .foot-note { margin-top: 18px; padding-top: 14px; border-top: 1px solid #333833; font-size: 12px; color: #7e8a7e; }
+
+      /* ---------- Responsive ---------- */
+      @media (max-width: 900px) {
+        .kpis { grid-template-columns: 1fr 1fr; }
+        .grid-3 { grid-template-columns: 1fr; }
+        .grid-2, .pos-grid { grid-template-columns: 1fr; }
+        .chain { grid-template-columns: 1fr; }
+        .arrow { transform: rotate(90deg); padding: 2px 0; }
+        .comp-row { grid-template-columns: 1fr; gap: 2px; }
+        .sec-note { display: none; }
+        .hbar-row { grid-template-columns: 96px 1fr 64px; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap header-in">
+        <p class="kicker">NOMI · FINANCE DAILY — 产业图谱 · 016</p>
+        <h1>工业软件产业图谱</h1>
+        <p class="header-sub">从名词、产业链、成本结构到竞争格局，一页看清工业软件的钱花在哪里、谁在赚钱，以及施耐德站在链上的哪个位置。</p>
+        <div class="header-meta">
+          <span class="chip">栏目 <b>产业图谱</b></span>
+          <span class="chip">期号 <b>第 016 期</b></span>
+          <span class="chip">日期 <b>2026-12-08</b></span>
+          <span class="chip">视角 <b>成本结构 × 产业链</b></span>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <!-- KPI strip -->
+      <div class="kpis">
+        <div class="kpi">
+          <div class="v num">2,940<small> 亿元</small></div>
+          <div class="l">中国工业软件市场 · 2024 年（工信部电子五所口径），占全球约 7.6%</div>
+        </div>
+        <div class="kpi">
+          <div class="v num">3,330<small> 亿元</small> <span class="up">+13%</span></div>
+          <div class="l">中国工业软件市场 · 2025 年预计（CIC 灼识转引工信部）</div>
+        </div>
+        <div class="kpi">
+          <div class="v num">215<small> 亿美元</small></div>
+          <div class="l">全球工业软件市场 · 2024 年（MarketsandMarkets），2025–2029 年复合增速 16.7%</div>
+        </div>
+        <div class="kpi">
+          <div class="v num">226<small> 亿美元</small></div>
+          <div class="l">施耐德收购 PTC 股权价值 · 2026 年 10 月宣布，预计 2027 年 Q3 完成</div>
+        </div>
+      </div>
+
+      <!-- 一、名词解释 -->
+      <section>
+        <div class="sec-head"><span class="sec-no">01</span><h2>名词解释</h2><span class="sec-note">先把概念说清，再看链与钱</span></div>
+        <div class="card">
+          <p class="def"><b>工业软件</b>：服务于工业全流程的软件集合——从产品设计（CAD / CAE / CAM）、工艺与生产（MES / SCADA / DCS），到经营管理（ERP / SCM），再到运维服务。与通用软件的区别在三处——<b>强行业知识</b>（机理模型与工艺 Know-how）、<b>长验证周期</b>（产线停不起）、<b>高替换成本</b>（数据与流程深度绑定）。</p>
+          <div class="grid-3">
+            <div class="term">
+              <h3>CAD <span class="tag">计算机辅助设计</span></h3>
+              <p>2D / 3D 建模，工业软件的入口。2D CAD 国产已基本完成替代，<span class="big num">高端 3D CAD</span> 仍以外资为主（定性判断）。</p>
+            </div>
+            <div class="term">
+              <h3>PLM <span class="tag">产品生命周期管理</span></h3>
+              <p>设计、工艺、制造到退役的全过程数据中枢。2024 年中国市场 <span class="big num">35.1 亿元</span>，同比 +21.6%（IDC）。</p>
+            </div>
+            <div class="term">
+              <h3>MES <span class="tag">制造执行系统</span></h3>
+              <p>车间层指挥中枢，上接 ERP、下连 PLC。2024 年中国 MES 解决方案 <span class="big num">159.1 亿元</span>，其中软件 62.9 亿元（IDC）。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 二、产业链图 -->
+      <section>
+        <div class="sec-head"><span class="sec-no">02</span><h2>产业链图</h2><span class="sec-note">绿色节点 = 施耐德所在环节</span></div>
+        <div class="card">
+          <div class="chain">
+            <div class="stage">
+              <div class="stage-title">上游 · 基础与知识</div>
+              <div class="node"><h4>基础软件</h4><p>操作系统 · 数据库 · 中间件</p></div>
+              <div class="node"><h4>开发工具与平台</h4><p>开发环境 · 仿真求解器 · 工业云平台</p></div>
+              <div class="node"><h4>工业知识库</h4><p>机理模型 · 工艺库 · 标准件库</p></div>
+              <div class="node"><h4>芯片与算力</h4><p>工业芯片 · 服务器 · 算力基础设施</p></div>
+            </div>
+            <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12h15m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="stage">
+              <div class="stage-title">中游 · 工业软件产品</div>
+              <div class="node"><h4>研发设计类</h4><p>CAD / CAE / CAM / EDA / PLM —— 达索 · Autodesk · 西门子 · 中望 · 数码大方</p></div>
+              <div class="node"><h4>生产控制类</h4><p>MES / SCADA / DCS / PLC —— 西门子 · 宝信 · 鼎捷 · 黑湖</p></div>
+              <div class="node"><h4>经营管理类</h4><p>ERP / SCM / CRM —— SAP · 用友 · 金蝶</p></div>
+              <div class="node se"><h4>AVEVA 工程与运营软件 ★<span class="se-badge">施耐德位置</span></h4><p>AVEVA E3D · PI System · MES</p></div>
+              <div class="node se"><h4>EcoStruxure 工业软件 ★<span class="se-badge">施耐德位置</span></h4><p>边缘控制 + 应用与分析</p></div>
+              <div class="node se"><h4>PTC（收购中） ★<span class="se-badge">施耐德位置</span></h4><p>Creo · Windchill · ThingWorx，预计 2027 年 Q3 完成</p></div>
+            </div>
+            <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12h15m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="stage">
+              <div class="stage-title">下游 · 应用行业</div>
+              <div class="node"><h4>装备制造</h4><p>PLM 第一大细分领域（IDC）</p></div>
+              <div class="node"><h4>汽车与零部件</h4><p>整车及汽车零部件为 PLM 前三细分领域（IDC）</p></div>
+              <div class="node"><h4>高科技电子</h4><p>高科技电子及计算机通信为 PLM 前三细分领域（IDC）</p></div>
+              <div class="node"><h4>能源化工</h4><p>流程工业数字化与运维软件需求</p></div>
+              <div class="node"><h4>航空航天</h4><p>高端 3D CAD / CAE 核心应用场景</p></div>
+              <div class="node">
+                <h4>需求特征</h4>
+                <p>大型制造企业核心 ERP 模块国产替换率低于 30%（定性判断）；下游制造业 IT 支出承压，用友 2024 年收入同比 -6.6%。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 三、成本结构 -->
+      <section>
+        <div class="sec-head"><span class="sec-no">03</span><h2>成本结构</h2><span class="sec-note">钱的大头在哪里，决定了定价权在哪里</span></div>
+
+        <div class="grid-2">
+          <div class="card">
+            <p class="chart-title">图 A · 中国市场细分规模对比 <span class="src">智研咨询；IDC（经转载，二手引用）</span></p>
+            <p class="chart-sub">2024 年，亿元。各机构统计口径不同，数字不可直接相加；MES 解决方案含软件与服务。</p>
+            <div class="hbar-row hl"><span class="name">研发设计类</span><span class="hbar-track"><span class="hbar-fill" style="width:100%;background:#3dcd58"></span></span><span class="val num">350</span></div>
+            <div class="hbar-row"><span class="name">MES 解决方案</span><span class="hbar-track"><span class="hbar-fill" style="width:45%;background:var(--bar-grey)"></span></span><span class="val num">159.1</span></div>
+            <div class="hbar-row"><span class="name">MES 软件</span><span class="hbar-track"><span class="hbar-fill" style="width:18%;background:var(--bar-grey)"></span></span><span class="val num">62.9</span></div>
+            <div class="hbar-row"><span class="name">PLM 软件</span><span class="hbar-track"><span class="hbar-fill" style="width:10%;background:var(--bar-grey)"></span></span><span class="val num">35.1</span></div>
+            <div class="legend"><span><i style="background:#3dcd58"></i>研发设计类是中国最大细分，约为 MES 解决方案的 2.2 倍</span></div>
+          </div>
+
+          <div class="card">
+            <p class="chart-title">图 B · 国内厂商费用结构 <span class="src">用友 2024 年报；中望据民生证券年报点评整理</span></p>
+            <p class="chart-sub">占收入比。研发与销售合计占收入五到七成，是软件厂商最重的两项开支。</p>
+            <div class="hbar-row"><span class="name">中望研发</span><span class="hbar-track"><span class="hbar-fill" style="width:100%;background:#3dcd58"></span></span><span class="val num">约 50%</span></div>
+            <div class="hbar-row"><span class="name">中望销售</span><span class="hbar-track"><span class="hbar-fill" style="width:94%;background:#7fdc8f"></span></span><span class="val num">约 47%</span></div>
+            <div class="hbar-row"><span class="name">用友销售</span><span class="hbar-track"><span class="hbar-fill" style="width:57%;background:var(--bar-grey)"></span></span><span class="val num">28.6%</span></div>
+            <div class="hbar-row"><span class="name">用友研发</span><span class="hbar-track"><span class="hbar-fill" style="width:46%;background:var(--bar-grey)"></span></span><span class="val num">23.2%</span></div>
+            <div class="hbar-row"><span class="name">用友管理</span><span class="hbar-track"><span class="hbar-fill" style="width:27%;background:var(--bar-grey)"></span></span><span class="val num">13.3%</span></div>
+            <div class="legend"><span><i style="background:#3dcd58"></i>中望研发强度约 50%，但 2024 年归母净利润仅 0.64 亿元</span></div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:14px">
+          <p class="chart-title">图 C · 订阅化：经常性收入占比 <span class="src">各公司 FY2024 / FY2025 业绩公告；IDC</span></p>
+          <p class="chart-sub">海外龙头经常性收入占比 82–97%，中国 MES 的 SaaS 占比仅 16.0%。各家统计口径不同：达索为占软件收入，Autodesk、PTC 为占总收入，施耐德、AVEVA 为非硬件绑定软件口径。</p>
+          <div class="grid-2">
+            <div>
+              <div class="hbar-row"><span class="name">Autodesk</span><span class="hbar-track"><span class="hbar-fill" style="width:100%;background:#3d3f3d"></span></span><span class="val num">97%</span></div>
+              <div class="hbar-row"><span class="name">PTC</span><span class="hbar-track"><span class="hbar-fill" style="width:96%;background:#3d3f3d"></span></span><span class="val num">93%</span></div>
+              <div class="hbar-row hl"><span class="name">AVEVA</span><span class="hbar-track"><span class="hbar-fill" style="width:88%;background:#3dcd58"></span></span><span class="val num">约 85%</span></div>
+              <div class="hbar-row"><span class="name">达索系统</span><span class="hbar-track"><span class="hbar-fill" style="width:85%;background:var(--bar-grey)"></span></span><span class="val num">82%</span></div>
+            </div>
+            <div>
+              <div class="hbar-row hl"><span class="name">施耐德软件</span><span class="hbar-track"><span class="hbar-fill" style="width:81%;background:#3dcd58"></span></span><span class="val num">79%</span></div>
+              <div class="hbar-row"><span class="name">中国 MES SaaS</span><span class="hbar-track"><span class="hbar-fill" style="width:16%;background:var(--bar-grey)"></span></span><span class="val num">16.0%</span></div>
+              <p class="chart-sub" style="margin-top:8px">FY2025 口径：Autodesk 经常性收入占总收入 97%；达索经常性收入占软件收入 82%；施耐德非硬件绑定软件经常性收入占比 79%，AVEVA 约 85%。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="verdict">
+          <div class="vrow">
+            <div class="stat"><div class="v num">约 26% <em>国产化率</em></div><div class="l">研发设计类（东吴证券）；经营管理类约 70%</div></div>
+            <div class="stat"><div class="v num">30–39% <em>经营利润率</em></div><div class="l">达索 32.0%、PTC 39%、Autodesk 36%（非 GAAP）</div></div>
+            <div class="stat"><div class="v num">16.0%</div><div class="l">中国 MES 软件中公有云 SaaS 占比（IDC，2024）</div></div>
+          </div>
+          <p class="punch">代码不贵，研发贵；<span>软件真正的生意，是把一次性许可变成按年收的租金。</span></p>
+        </div>
+
+        <p class="meaning"><b>成本结构含义：</b>工业软件是高研发、高毛利、重销售的行业：海外龙头经营利润率 30–39%，但研发与销售费用合计占收入五到七成；中国厂商研发强度更高（中望约 50%），盈利仍薄。订阅化是分水岭——海外龙头经常性收入占比 82–97%，中国 MES 的 SaaS 占比仅 16.0%，转型空间与阵痛并存。</p>
+      </section>
+
+      <!-- 四、竞争格局 -->
+      <section>
+        <div class="sec-head"><span class="sec-no">04</span><h2>竞争格局</h2><span class="sec-note">主要玩家 · 一行定位 + 一个事实</span></div>
+        <div class="card" style="padding:8px 6px">
+          <div class="comp">
+            <div class="comp-row first">
+              <div class="co">施耐德电气<small>工程与运营软件</small></div>
+              <p><b>AVEVA（2023 年 1 月全资收购）+ 待收购的 PTC</b>；软件与服务占集团收入 19%，目标 2030 年约 25%。</p>
+            </div>
+            <div class="comp-row">
+              <div class="co">达索系统<small>研发设计 · 法国</small></div>
+              <p>CATIA / SIMULIA / ENOVIA / DELMIA：<b>FY2025 收入 62.4 亿欧元，软件收入 56.4 亿欧元</b>，非 IFRS 经营利润率 32.0%。</p>
+            </div>
+            <div class="comp-row">
+              <div class="co">西门子<small>数字化工业 · 德国</small></div>
+              <p>数字化工业 FY2024 收入 <b>185.4 亿欧元</b>；<b>2025 年 3 月完成约 100 亿美元收购 Altair</b>，补强仿真。</p>
+            </div>
+            <div class="comp-row">
+              <div class="co">PTC<small>设计与 PLM · 美国</small></div>
+              <p>Creo / Windchill / ThingWorx：FY2024 收入 <b>23.0 亿美元</b>，经常性收入占 93%，ARR 22.6 亿美元；待被施耐德收购。</p>
+            </div>
+            <div class="comp-row">
+              <div class="co">Autodesk<small>设计软件 · 美国</small></div>
+              <p>AutoCAD / Revit：FY2025 收入 <b>61.3 亿美元</b>，订阅收入 57.2 亿美元，经常性收入占 97%。</p>
+            </div>
+            <div class="comp-row">
+              <div class="co">SAP<small>经营管理 · 德国</small></div>
+              <p>ERP 龙头：FY2024 收入 <b>341.8 亿欧元</b>，云收入 171.4 亿欧元（+25%），其中 Cloud ERP Suite 141.7 亿欧元。</p>
+            </div>
+            <div class="comp-row">
+              <div class="co">用友网络<small>经营管理 · 中国</small></div>
+              <p>2024 年收入 <b>91.5 亿元（-6.6%）</b>，归母净亏损 20.61 亿元；BIP3 收入 31.4 亿元，研发占收入 23.2%。</p>
+            </div>
+            <div class="comp-row">
+              <div class="co">中望软件<small>研发设计 · 中国</small></div>
+              <p>2024 年收入 <b>8.88 亿元（+7.3%）</b>，3D CAD +29.2%，境外 +28.8%；研发费用约占收入 50%。</p>
+            </div>
+            <div class="comp-row">
+              <div class="co">宝信软件<small>生产控制 · 中国</small></div>
+              <p>2024 年收入 <b>136.4 亿元（+5.6%）</b>；<b>中国 MES 软件市场份额第一</b>（IDC）。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 五、驱动与风险 -->
+      <section>
+        <div class="sec-head"><span class="sec-no">05</span><h2>驱动与风险</h2></div>
+        <div class="grid-2">
+          <div class="card dr">
+            <h3><span style="color:var(--green-ink)">▲</span> 三大驱动</h3>
+            <ul>
+              <li><b>政策目标。</b>《“十四五”智能制造发展规划》：到 2025 年，70% 的规模以上制造业企业基本实现数字化网络化，工业软件市场满足率超过 50%，建成 500 个以上智能制造示范工厂。</li>
+              <li><b>国产替代。</b>经营管理类国产化率约 70%，研发设计类仅约 26% <span class="src-inline">（东吴证券 2026-11）</span>——短板即空间。</li>
+              <li><b>订阅转型。</b>海外龙头经常性收入占比 82–97%，中国 MES 的 SaaS 占比仅 16.0%——商业模式切换进行时。</li>
+            </ul>
+          </div>
+          <div class="card dr risk">
+            <h3><span style="color:var(--risk)">●</span> 三大风险</h3>
+            <ul>
+              <li><b>高端断层。</b>高端 3D CAD / CAE 仍以外资为主；大型制造企业核心 ERP 模块国产替换率低于 30%（定性判断）。</li>
+              <li><b>并购整合。</b>PTC 收购 226 亿美元，待 2027 年 Q3 完成交割；预计年化成本协同 2.5 亿欧元、收入协同 8 亿欧元均为预计值。</li>
+              <li><b>需求与盈利承压。</b>用友 2024 年收入 -6.6%、归母净亏损 20.61 亿元——下游制造业 IT 支出承压，国内厂商盈利仍薄。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 六、施耐德位置 -->
+      <section>
+        <div class="sec-head"><span class="sec-no">06</span><h2>施耐德位置</h2><span class="sec-note">收尾结论</span></div>
+        <div class="position">
+          <div class="pos-grid">
+            <div class="pos-item">
+              <h3>位置</h3>
+              <p>AVEVA（工程设计 + 运营软件）+ EcoStruxure + 待收购的 PTC（Creo / Windchill / ThingWorx），覆盖从设计、仿真、制造执行到运维的完整软件栈；是集团从硬件向“软件与服务”转型的核心载体。</p>
+            </div>
+            <div class="pos-item">
+              <h3>赚哪部分钱</h3>
+              <p>软件与服务占集团收入 19%，目标 2030 年约 25%；非硬件绑定软件经常性收入占比 79%，AVEVA 约 85%，AVEVA ARR +12%（FY2025）。赚订阅与服务的长期租金，不是一次性许可。</p>
+            </div>
+            <div class="pos-item">
+              <h3>传导链条</h3>
+              <p>制造业数字化投入与国产替代节奏 → 工业软件订单；PTC 交割后，设计软件与 PLM 并入，协同目标年化成本 2.5 亿欧元、收入 8 亿欧元（预计值）；软件边际成本低，收入弹性高于硬件。</p>
+            </div>
+            <div class="pos-item">
+              <h3>数字锚点</h3>
+              <div class="anchors">
+                <span class="anchor"><b class="num">226 亿美元</b><br />PTC 收购股权价值（2026-10 宣布）</span>
+                <span class="anchor"><b class="num">94.8 亿英镑</b><br />AVEVA 整体估值（2022 年收购剩余股权时）</span>
+                <span class="anchor"><b class="num">19% → 25%</b><br />软件与服务占收入比（FY2025 → 2030 年目标）</span>
+                <span class="anchor"><b class="num">62%</b><br />Digital Flywheel 占集团收入（FY2025）</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap footer-in">
+        <h2>数据来源</h2>
+        <ol>
+          <li><b>工信部电子五所</b>《中国工业软件产业发展研究报告（2025）》（经 wedoany 整理，二手引用）：中国工业软件 2024 年约 2,940 亿元，占全球约 7.6%；2023 年约 2,414 亿元（+12.3%）。</li>
+          <li><b>CIC 灼识</b>《2026 年 AI 工业软件行业报告》（转引工信部）：2025 年约 3,330 亿元，2026E 3,830 亿元、2030E 6,698 亿元（约 +15%/年）；研发设计类国产化率约 10%（与东吴证券口径存在统计差异，见来源 9）。</li>
+          <li><b>智研咨询</b>《2027-2033 年中国工业研发设计软件行业市场运营态势及发展前景研判报告》：研发设计类 2024 年约 350 亿元，较 2023 年增加约 50 亿元；全球约 550 亿美元。</li>
+          <li><b>IDC</b>《IDC China MES Market Share, 2024》（经智通财经转载，二手引用）：中国 MES 解决方案 159.1 亿元（+11.4%），其中软件 62.9 亿元（+16.3%），公有云 SaaS MES 10.5 亿元、占软件 16.0%；软件市场前三为宝信软件、黑湖科技、西门子。</li>
+          <li><b>IDC</b>（经鼎捷数智转载，二手引用）：中国 PLM 软件 2024 年 35.1 亿元（+21.6%）；装备制造、高科技电子及计算机通信、整车及汽车零部件为前三细分领域。</li>
+          <li><b>MarketsandMarkets</b>：全球工业软件市场 2024 年 215 亿美元，2025 年 243.6 亿美元，2029 年 466 亿美元，复合增速 16.7%。</li>
+          <li><b>达索系统</b> FY2024 / FY2025 业绩公告：FY2025 总收入 62.396 亿欧元（非 IFRS），软件收入 56.449 亿欧元，经常性收入占软件收入 82%，非 IFRS 经营利润率 32.0%；FY2024 软件收入 56.133 亿欧元，利润率 31.9%。</li>
+          <li><b>西门子</b> FY2024 年报：集团收入 759 亿欧元，数字化工业收入 185.4 亿欧元，利润率 18.9%；2025 年 3 月 26 日完成 Altair 收购，企业价值约 100 亿美元（西门子官网新闻）。</li>
+          <li><b>东吴证券</b>《AI+制造：国产替代与具身智能的共振时刻》（2026-11）：经营管理类国产化率约 70%、生产控制类约 52%、嵌入式约 58%、研发设计类约 26%；与 CIC 灼识口径（研发设计类约 10%）存在统计差异，页面采用东吴证券口径。</li>
+          <li><b>PTC</b> FY2024 业绩公告（SEC 8-K）：总收入 22.98 亿美元，经常性收入 21.34 亿美元（占 93%），ARR 22.55 亿美元，非 GAAP 经营利润率 39%。</li>
+          <li><b>Autodesk</b> FY2025 业绩公告（SEC）：总收入 61.31 亿美元，订阅收入 57.17 亿美元，经常性收入占 97%，非 GAAP 经营利润率 36%。</li>
+          <li><b>SAP</b> 2024 综合报告：总收入 341.76 亿欧元，云收入 171.41 亿欧元（+25%），其中 Cloud ERP Suite 141.66 亿欧元（+33%）。</li>
+          <li><b>用友网络</b> 2024 年报：收入 91.53 亿元（-6.57%），归母净亏损 20.61 亿元；研发费用 21.22 亿元（占收入 23.2%）、销售费用 26.22 亿元（28.6%）、管理费用 12.21 亿元（13.3%）；BIP3 收入 31.4 亿元。</li>
+          <li><b>中望软件</b> 2024 年报（经民生证券年报点评整理，二手引用）：收入 8.88 亿元（+7.31%），归母净利润 0.64 亿元；2D CAD 4.82 亿元、3D CAD 2.42 亿元（+29.21%）；研发费用约 4.46 亿元（约占收入 50%）、销售费用约 4.14 亿元（约 47%）；境外 2.02 亿元（+28.77%）。</li>
+          <li><b>宝信软件</b> 2024 年报摘要：收入 136.44 亿元（+5.64%），归母净利润 22.65 亿元。</li>
+          <li><b>Schneider Electric 官方</b>（se.com）FY2025 业绩公告（2026-02-26）：收入 401.52 亿欧元（+8.9% 有机），调整后 EBITA 75.20 亿欧元（利润率 18.7%）；能源管理 331.30 亿欧元、工业自动化 70.22 亿欧元；软件与服务占收入 19%（目标 2030 年约 25%）；Digital Flywheel 占收入 62%；非硬件绑定软件经常性收入占比 79%，AVEVA 约 85%，AVEVA ARR +12%。</li>
+          <li><b>Schneider Electric 官方</b>（se.com）公告：2022 年 9 月 21 日同意收购 AVEVA 剩余股权、整体估值约 94.8 亿英镑；2023 年 1 月 18 日完成收购、实现全资控股；AVEVA FY2022（最后上市财年，截至 2022-03-31）法定收入 11.853 亿英镑，ARR 7.687 亿英镑。</li>
+          <li><b>施耐德收购 PTC 公告</b>（2026-10-05，经行业媒体报道）：每股 205 美元现金，股权价值约 226 亿美元、企业价值约 237 亿美元，预计 2027 年第三季度完成交割；预计年化成本协同约 2.5 亿欧元、收入协同约 8 亿欧元。</li>
+          <li><b>工信部等八部门</b>《“十四五”智能制造发展规划》（2021-12-28）：到 2025 年，70% 的规模以上制造业企业基本实现数字化网络化，建成 500 个以上智能制造示范工厂，智能制造装备和工业软件市场满足率分别超过 70% 和 50%，培育 150 家以上智能制造系统解决方案供应商，建成 120 个以上工业互联网平台。</li>
+        </ol>
+        <p class="foot-note">产业图谱 · 第 016 期 · 2026-12-08。数字均为已发布来源的原文口径，预测值标注为预计；二手引用已在脚注注明。</p>
+      </div>
+    </footer>
+  </body>
+</html>
