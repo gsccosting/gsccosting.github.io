@@ -1,0 +1,140 @@
+{
+ "benchmark": "LBMA Gold Price, afternoon (PM) fix, ICE Benchmark Administration, USD per troy ounce",
+ "daily_update": "HOW TO ADD A NEW DAY (for the Daily run): 1) Take the new trading day's LBMA PM fix from the GoldSilver.com London Fix table (goldsilver.com/price-charts/historical-london-fix/) and cross-check it: the AM value against westmetall 'Gold London Fixing', and the PM value against at least one independent republication (SMM metal.com daily fix line, Bernama, or the next-day goldprice.com 'up x% vs the last LBMA PM fix' arithmetic). If the two sources disagree, do NOT add the value — leave the day out and note the reason. 2) Append {\"date\": \"YYYY-MM-DD\", \"usd\": value} to this file's values array in chronological order (trading days only; weekends have no fix). 3) The new date's USD/CNY parity must already be in build_index.py FX_SERIES (the Daily's normal FX update adds it); if it is missing, the build prints a WARNING and skips the date — never guess a parity. 4) Run python3 build_index.py, then python3 audit_index.py. The audit will fail on the pinned EXPECT constants — update EXPECT_TICKER (gold row), EXPECT_MONTH_AGO (comparison edition + gold row) and EXPECT_MA5 (gold last-5 mean) in audit_index.py, then re-run until 19/19 PASS. 5) Upload only after the audit passes.",
+ "fix_source": "LBMA Gold Price PM fix as republished in the GoldSilver.com London Fix table (full 2026 table, fetched 2026-12-05). FRED GOLDAMGBD228NLBM no longer exists: FRED removed all IBA data on 2022-01-31, so it cannot be used. LBMA's own site does not expose the history table in fetchable form.",
+ "note": "Website gold card (replaces aluminium, Robert 2026-12-05). RMB/gram = USD fix x that day's USD/CNY central parity / 31.1035; parity from the site's FX_SERIES, plus the verified 2026-11-06 row (PBC 6.7168). Dates are LBMA business days; 2026-11-07 is a Saturday (no fix) and the 2026-11-07 edition reports the 2026-11-06 session.",
+ "holiday_note_2026_year_end": "Checked 2026-12-20: LBMA gold auctions run AM-only on Thu 2026-12-24 and Thu 2026-12-31 (no PM fix either day), and not at all on Fri 2026-12-25, Mon 2026-12-28 (Boxing Day substitute) or Fri 2027-01-01. So this PM series legitimately stays at the 2026-12-23 PM fix until the 2026-12-29 PM fix, and at the 2026-12-30 PM fix until 2027-01-04. Never enter a 12-24/12-31 AM value as PM, and do not treat the gap as a freshness failure — the site gold card labels the fix date. Euronext Paris: half day 12-24 and 12-31, closed 12-25 and 01-01, open 12-28.",
+ "rmb_gram_divisor": 31.1035,
+ "unit": "USD/oz",
+ "values": [
+  {
+   "date": "2026-11-06",
+   "usd": 4049.6
+  },
+  {
+   "date": "2026-11-09",
+   "usd": 4117.0
+  },
+  {
+   "date": "2026-11-10",
+   "usd": 4050.9
+  },
+  {
+   "date": "2026-11-11",
+   "usd": 4014.0
+  },
+  {
+   "date": "2026-11-12",
+   "usd": 3870.2
+  },
+  {
+   "date": "2026-11-13",
+   "usd": 3890.85
+  },
+  {
+   "date": "2026-11-16",
+   "usd": 3878.25
+  },
+  {
+   "date": "2026-11-17",
+   "usd": 3858.1
+  },
+  {
+   "date": "2026-11-18",
+   "usd": 3759.35
+  },
+  {
+   "date": "2026-11-19",
+   "usd": 3709.5
+  },
+  {
+   "date": "2026-11-20",
+   "usd": 3569.8
+  },
+  {
+   "date": "2026-11-23",
+   "usd": 3667.55
+  },
+  {
+   "date": "2026-11-24",
+   "usd": 3623.5
+  },
+  {
+   "date": "2026-11-25",
+   "usd": 3466.35
+  },
+  {
+   "date": "2026-11-26",
+   "usd": 3578.9
+  },
+  {
+   "date": "2026-11-27",
+   "usd": 3634.5
+  },
+  {
+   "date": "2026-11-30",
+   "usd": 3653.2
+  },
+  {
+   "date": "2026-12-01",
+   "usd": 3631.7
+  },
+  {
+   "date": "2026-12-02",
+   "usd": 3656.25
+  },
+  {
+   "date": "2026-12-03",
+   "usd": 3765.05
+  },
+  {
+   "date": "2026-12-04",
+   "usd": 3725.6
+  },
+  {
+   "date": "2026-12-07",
+   "usd": 3782.95
+  },
+  {
+   "date": "2026-12-08",
+   "usd": 3787.35
+  },
+  {
+   "date": "2026-12-09",
+   "usd": 3791.4
+  },
+  {
+   "date": "2026-12-10",
+   "usd": 3743.25
+  },
+  {
+   "date": "2026-12-11",
+   "usd": 3691.5
+  },
+  {
+   "date": "2026-12-14",
+   "usd": 3681.75
+  },
+  {
+   "date": "2026-12-15",
+   "usd": 3695.7
+  },
+  {
+   "date": "2026-12-16",
+   "usd": 3634.0
+  },
+  {
+   "date": "2026-12-17",
+   "usd": 3661.25
+  },
+  {
+   "date": "2026-12-18",
+   "usd": 3628.45
+  },
+  {
+   "date": "2026-12-21",
+   "usd": 3619.1
+  }
+ ],
+ "verification": "AM column of the same table matches westmetall 'Gold London Fixing' exactly on 2026-11-30, 12-01, 12-02, 12-03, 12-04 (5/5). PM 2026-12-03 = 3,765.05 confirmed by Bernama, SMM metal.com and a jeweller post. PM 2026-12-04 = 3,725.60 confirmed arithmetically: goldprice.com spot $3,795.54 was +1.88% vs the last PM fix, 3,725.60 x 1.0188 = 3,795.64. Spot closes, futures and retail prices were NOT mixed into this series. PM 2026-12-15 = 3,695.70 confirmed by Goldinvest LBMA-Fixing table (15.12 16:00 Vienna = 15:00 London) and arithmetically by goldprice.com spot-vs-PM-fix percentages (six snapshots, all round exactly to the published %). GoldSilver/Maguire tables had not yet updated past 2026-12-14 at check time 2026-12-16 09:40 Beijing. PM 2026-12-16 = 3,634.00: MJDTA LBMA table (AM 3,653.55 / PM 3,634.00), AM matches westmetall exactly; PM confirmed arithmetically by goldprice.com spot $3,657.89 at +0.66% vs last PM fix (3634 x 1.0066 = 3657.98). GoldSilver/Maguire tables had not yet updated past 2026-12-15 at check time 2026-12-17 07:00 Beijing. PM 2026-12-17 = 3,661.25: MJDTA LBMA table (AM 3,674.65 / PM 3,661.25); confirmed arithmetically by goldprice.com spot $3,694.47 at +0.91% vs last PM fix (3661.25 x 1.0091 = 3694.57)."
+}

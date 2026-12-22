@@ -1,0 +1,111 @@
+{
+  "categories": {
+    "conn": {
+      "as_of": "2026-12-08",
+      "cadence": "monthly",
+      "last_signal": "沿用 12/8 快照：价格随铜价温和上行，供应基本稳定；12 月检查未见新的公开调价或交期信号。",
+      "source": "NextPCB 2026 元器件供应风险追踪（11/12 更新，下次更新 12 月中旬）",
+      "status": "no-new-signal"
+    },
+    "dram": {
+      "as_of": "2026-12-09",
+      "cadence": "weekly",
+      "last_signal": "TrendForce 12/9 现货周报：DDR4 1Gx8 现货 $40.80（12/8，−1.85% 周环比），DDR5 小幅回落；三星 4Q 合约价据报 +20% 环比（ETNews 经 TrendForce 12/8），服务器 DRAM 合约价仍上行；2027 Q1 合约价 +3~8% 预测不变。",
+      "source": "TrendForce 12/9 现货周报 / TrendForce 12/8（引 ETNews），经 Creative IT 转述核实",
+      "status": "updated"
+    },
+    "mcu": {
+      "as_of": "2026-11-12",
+      "cadence": "monthly-event",
+      "last_signal": "ST 2027/1/1 调价（年内第四次，TrendForce 11/12 报道）加入 NXP（11/2 发函，年内第三次）、瑞萨行列；三家调价函均已发，均未公布具体料号与幅度。",
+      "source": "TrendForce 2026-11-12 / ODK 2027 涨价函梳理（2026-12-07）",
+      "status": "no-new-signal"
+    },
+    "mlcc": {
+      "as_of": "2026-11-30",
+      "cadence": "monthly",
+      "last_signal": "TrendForce 11/30：1Q27 合约价继续上涨；AI 料短缺从 GPU 板高容值通用料扩至 CPU 供电与通信级，持续至 2027 H1；消费级订单 Q4 环比 -20~25%；交期约 40 周；2027 年日韩大厂几乎无新增产能。",
+      "source": "TrendForce 2026-11-30 MLCC 新闻稿",
+      "status": "no-new-signal"
+    },
+    "nand": {
+      "as_of": "2026-12-09",
+      "cadence": "weekly",
+      "last_signal": "TrendForce 12/9 现货周报：512Gb TLC 晶圆现货 −20.46% 至约 $10.07（12/7 周），连续第二周大跌（上周 −8.18%）；Q4 合约价 +8~13%，Q1 2027 转 0~−5% 预测不变。",
+      "source": "TrendForce 12/9 现货周报，经 Creative IT 转述核实",
+      "status": "updated"
+    },
+    "panel": {
+      "as_of": "2026-11-30",
+      "cadence": "monthly",
+      "last_signal": "Runto 11 月预测：55 英寸以上面板 12 月涨 $2~5；TrendForce 11/30 街价：21.5 英寸监视器面板 $101.5（+0.30%），34 英寸 +2.20%；10 月价格持平，Q4 三大厂同步提价沟通。",
+      "source": "TrendForce 街价 2026-11-30 / Runto 11 月预测",
+      "status": "no-new-signal"
+    },
+    "pcb": {
+      "as_of": "2026-12-05",
+      "cadence": "monthly",
+      "last_signal": "MPBxChange 12/5 PCB 材料月报：玻纤布仍紧，薄布缺口 15~20%、紧至 2027 Q2 后（Ventec 11/13）；7628 布 14.6~14.65 元/米、2116 布 20.2 元/米（11/3）；LME 铜 11 月跌近 15% 至 $12,201/吨（12/1），但板料报价未跟跌；11 月新增电子布产能 4.61 亿米/年。",
+      "source": "MPBxChange 2026-12 PCB 材料月报",
+      "status": "updated"
+    },
+    "power": {
+      "as_of": "2026-12-10",
+      "cadence": "monthly",
+      "last_signal": "涨价潮扩至电源/模拟：Semtech 12/1 已生效，Altera 2027/1/17 起，Power Integrations 2027 Q1（Chip Dispatch 12/10 报道，另见 ME News 12/10）；十余家芯片厂 10 月以来已发函，幅度多未公布。",
+      "source": "Chip Dispatch 2026-12-10 / ME News 2026-12-10",
+      "status": "updated"
+    }
+  },
+  "checked_date": "2026-12-11",
+  "index_rule": "A new monthly index point is added only when a PUBLISHED realised price change for that category is verified (e.g. TrendForce monthly contract-price actuals). Forecasts for a future quarter (e.g. DRAM 1Q27 +3~8%) are NEVER chained into the index. The Dec 2026 point (560/405/292/148/118/116/110/105) is the Demo anchor, a demonstration assumption, not a verified Dec price.",
+  "manual_fields": [
+    "BOM 权重（ELEC_BOM w）：演示假设，需内部真实 BOM 替换，公开信号无法推导。",
+    "BOM 情景涨幅（shock）：演示假设的情景带宽，公开信号只能校验方向是否一致，不能反推具体涨幅。",
+    "连接器等无公开报价的品类：无料号级公开价，只能跟铜价与交期报道，标月度更新。"
+  ],
+  "mechanism": "daily-check, weekly-monthly-event cadence per category (see electronics-README.md). No category has a reliable DAILY public price; the daily build CHECKS every day, but a category only changes when a new verified signal lands. Never extrapolate, never chain a forecast into the index.",
+  "updates": [
+    {
+      "category": "nand",
+      "date": "2026-12-08",
+      "signal": "现货晶圆价较 3 月高点跌约 40%，2027 年供需转向宽松、合约价开始回落（TrendForce 12/2 简报）",
+      "source": "TrendForce NAND Flash 市场简报 2026-12-02"
+    },
+    {
+      "category": "mlcc",
+      "date": "2026-12-08",
+      "signal": "1Q27 合约价继续上涨；短缺扩至 CPU 供电与通信级；消费级订单 Q4 环比 -20~25%；交期约 40 周（TrendForce 11/30）",
+      "source": "TrendForce MLCC 新闻稿 2026-11-30"
+    },
+    {
+      "category": "pcb",
+      "date": "2026-12-08",
+      "signal": "电子布 12 月涨价落地：7628 厚布 +1~1.5 元/米，2116 薄布 +2.5~3 元/米（中证报 12/2）",
+      "source": "中国证券报 2026-12-02"
+    },
+    {
+      "category": "mcu",
+      "date": "2026-12-08",
+      "signal": "ST 加入 2027/1/1 调价行列（年内第四次），与 NXP、瑞萨三家调价函均已发（TrendForce 11/12）",
+      "source": "TrendForce 2026-11-12"
+    },
+    {
+      "category": "panel",
+      "date": "2026-12-08",
+      "signal": "55 英寸以上面板 12 月预计涨 $2~5（Runto 11 月预测）；11/30 街价监视器面板小涨（TrendForce）",
+      "source": "Runto 2026-11 / TrendForce 街价 2026-11-30"
+    },
+    {
+      "category": "power",
+      "date": "2026-12-08",
+      "signal": "ADI 交期 60–70 周，TI 26–52–70+ 周且有推迟交付（Fusion 11 月 Greensheet）；风险等级仍为关注",
+      "source": "Fusion Worldwide Greensheet 2026-11"
+    }
+  ],
+  "checked_notes": [
+    "TrendForce DRAM 价格页 2026-12-08 11:00 更新戳已核查：可见文本为 4Q26 手机端 DRAM 持平至小涨的既有展望，与快照的常规 DRAM 合约价（Q4 +10~15%）属不同细分，不改 DRAM 行；表格本体为 JS 渲染，未读到新价。",
+    "MPBxChange PCB 月报 2026-12-05 更新戳已核查：实质内容即 12/2 电子布涨价与 11 月铜跌，已在 PCB 行内，无新增价格信号。",
+    "ODK 涨价函梳理 2026-12-07 为文章阅读日期，内容为 11/2 NXP、11/4 ST、9 月瑞萨函件，已在 MCU 行内，无新增。"
+  ]
+}
