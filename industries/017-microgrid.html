@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>微电网产业图谱 · 产业图谱 017</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Archivo:wght@600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --green: #3dcd58;
+        --green-deep: #0f7a2c;
+        --green-ink: #0b6b27;
+        --green-soft: #e7f9ec;
+        --bg: #f2f3f1;
+        --card: #ffffff;
+        --ink: #1c1f1c;
+        --muted: #5c665e;
+        --faint: #8a938b;
+        --line: #dde2dc;
+        --dark: #171a17;
+        --dark-2: #22261f;
+        --bar-grey: #9aa39b;
+        --bar-mid: #c9cfc8;
+        --risk: #c2410c;
+        --risk-soft: #fdf1e7;
+        --shadow: 0 1px 2px rgba(20, 30, 20, .05), 0 4px 14px rgba(20, 30, 20, .05);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --green-ink: #4fe073;
+          --green-soft: #14301c;
+          --bg: #101210;
+          --card: #1a1d1a;
+          --ink: #ecefec;
+          --muted: #a7b0a7;
+          --faint: #7d877d;
+          --line: #2c322c;
+          --bar-grey: #6d766d;
+          --bar-mid: #454c45;
+          --risk: #fb923c;
+          --risk-soft: #33200f;
+          --shadow: 0 1px 2px rgba(0,0,0,.4), 0 4px 14px rgba(0,0,0,.3);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+        font-size: 15px;
+        line-height: 1.65;
+      }
+      .num { font-family: "Archivo", "Noto Sans SC", sans-serif; font-variant-numeric: tabular-nums; letter-spacing: .01em; }
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- Header ---------- */
+      header {
+        background: var(--dark);
+        color: #f2f4f2;
+        border-bottom: 4px solid var(--green);
+      }
+      .header-in { padding: 30px 0 26px; }
+      .kicker {
+        font-family: "Archivo", sans-serif;
+        font-size: 12px; font-weight: 700;
+        letter-spacing: .28em;
+        color: var(--green);
+        margin: 0 0 12px;
+      }
+      h1 { font-size: clamp(28px, 5vw, 42px); font-weight: 900; line-height: 1.2; margin: 0 0 10px; letter-spacing: .01em; }
+      .header-sub { margin: 0; color: #b9c2b9; font-size: 14px; max-width: 720px; }
+      .header-meta { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+      .chip {
+        font-size: 12px; color: #d7ddd7;
+        border: 1px solid #3a403a; border-radius: 999px;
+        padding: 4px 12px; white-space: nowrap;
+      }
+      .chip b { color: var(--green); font-weight: 700; }
+
+      /* ---------- KPI strip ---------- */
+      .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 22px 0 6px; }
+      .kpi {
+        background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--green);
+        border-radius: 6px; padding: 16px 18px 14px; box-shadow: var(--shadow);
+      }
+      .kpi .v { font-size: clamp(24px, 3vw, 32px); font-weight: 800; line-height: 1.15; }
+      .kpi .v small { font-size: 14px; font-weight: 700; color: var(--muted); }
+      .kpi .v .up { color: var(--green-ink); font-size: 16px; font-weight: 800; }
+      .kpi .l { margin-top: 6px; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+
+      /* ---------- Sections ---------- */
+      section { margin: 34px 0 0; }
+      .sec-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px; }
+      .sec-no {
+        font-family: "Archivo", sans-serif; font-weight: 800; font-size: 13px;
+        background: var(--green); color: #0c2412;
+        padding: 3px 9px; border-radius: 4px; letter-spacing: .08em;
+      }
+      h2 { font-size: 21px; font-weight: 900; margin: 0; }
+      .sec-note { font-size: 12.5px; color: var(--faint); margin-left: auto; text-align: right; }
+      .card {
+        background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+        box-shadow: var(--shadow); padding: 20px 22px;
+      }
+      .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+      .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+      .def { font-size: 16px; line-height: 1.8; margin: 0 0 16px; }
+      .def b { color: var(--green-ink); }
+      .term h3 { margin: 0 0 6px; font-size: 15px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+      .term h3 .tag { font-family: "Archivo", sans-serif; font-size: 11px; font-weight: 700; color: var(--green-ink); background: var(--green-soft); border-radius: 4px; padding: 2px 7px; letter-spacing: .06em; }
+      .term p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.7; }
+      .term .big { font-size: 22px; font-weight: 800; color: var(--ink); }
+
+      /* ---------- Chain diagram ---------- */
+      .chain { display: grid; grid-template-columns: 1.25fr 34px 1fr 34px 1fr; align-items: stretch; }
+      .stage { display: flex; flex-direction: column; gap: 10px; }
+      .stage-title {
+        font-weight: 900; font-size: 14px; letter-spacing: .12em;
+        display: flex; align-items: center; gap: 8px; margin-bottom: 2px;
+      }
+      .stage-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+      .node {
+        border: 1px solid var(--line); border-radius: 6px; padding: 10px 13px;
+        background: var(--card); flex: 1;
+      }
+      .node h4 { margin: 0 0 3px; font-size: 14px; font-weight: 800; }
+      .node p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+      .node.se { border-color: var(--green); background: var(--green-soft); border-width: 1.5px; }
+      .node.se h4 { color: var(--green-ink); }
+      .se-badge {
+        display: inline-block; font-size: 11px; font-weight: 700; color: #0c2412;
+        background: var(--green); border-radius: 4px; padding: 1px 7px; margin-left: 6px; vertical-align: 2px;
+      }
+      .arrow { display: flex; align-items: center; justify-content: center; color: var(--green); }
+      .arrow svg { width: 26px; height: 26px; }
+      .share { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 10px; align-items: center; margin-top: 6px; font-size: 12.5px; }
+      .share .bar { height: 8px; border-radius: 4px; background: var(--green); min-width: 4px; }
+      .share .bar.g2 { background: #57a773; } .share .bar.g3 { background: #8fb996; } .share .bar.g4 { background: #c3d6c6; }
+      .share .sv { font-weight: 800; }
+
+      /* ---------- Charts ---------- */
+      .chart-title { font-size: 14px; font-weight: 800; margin: 0 0 4px; }
+      .chart-title .src { font-weight: 500; font-size: 12px; color: var(--faint); }
+      .chart-sub { font-size: 12.5px; color: var(--muted); margin: 0 0 12px; }
+      figure { margin: 0; }
+      svg text { font-family: "Noto Sans SC", "PingFang SC", sans-serif; }
+      .hbar-row { display: grid; grid-template-columns: 118px 1fr 74px; gap: 10px; align-items: center; padding: 5px 0; font-size: 13px; }
+      .hbar-row .name { font-weight: 500; }
+      .hbar-track { height: 20px; background: var(--bg); border-radius: 4px; position: relative; overflow: hidden; }
+      .hbar-fill { position: absolute; inset: 0 auto 0 0; border-radius: 4px; }
+      .hbar-fill.range::after {
+        content: ""; position: absolute; top: 0; bottom: 0; right: 0;
+        width: var(--rw, 10%); background: repeating-linear-gradient(45deg, rgba(255,255,255,.45) 0 5px, transparent 5px 10px);
+      }
+      .hbar-row .val { font-weight: 800; text-align: right; }
+      .hbar-row.hl .name { color: var(--green-ink); font-weight: 800; }
+      .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted); margin-top: 10px; }
+      .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+
+      .verdict {
+        margin-top: 14px; background: var(--dark); color: #eef2ee; border-radius: 8px;
+        padding: 22px 24px; border-left: 5px solid var(--green);
+      }
+      .verdict .vrow { display: flex; flex-wrap: wrap; gap: 18px 44px; margin-bottom: 14px; }
+      .verdict .stat .v { font-size: 26px; font-weight: 800; color: #fff; }
+      .verdict .stat .v em { font-style: normal; color: var(--green); font-size: 15px; font-weight: 700; }
+      .verdict .stat .l { font-size: 12.5px; color: #aeb8ae; }
+      .verdict .punch { font-size: clamp(19px, 3vw, 25px); font-weight: 900; margin: 0; line-height: 1.45; }
+      .verdict .punch span { color: var(--green); }
+      .meaning { margin-top: 14px; font-size: 14px; line-height: 1.8; background: var(--green-soft); border-radius: 8px; padding: 16px 20px; }
+      .meaning b { color: var(--green-ink); }
+
+      /* ---------- Competition ---------- */
+      .comp { display: flex; flex-direction: column; }
+      .comp-row {
+        display: grid; grid-template-columns: 150px 1fr; gap: 6px 18px;
+        padding: 13px 16px; border-bottom: 1px solid var(--line); align-items: baseline;
+      }
+      .comp-row:last-child { border-bottom: none; }
+      .comp-row .co { font-weight: 900; font-size: 15.5px; }
+      .comp-row .co small { display: block; font-weight: 500; font-size: 12px; color: var(--muted); margin-top: 2px; }
+      .comp-row p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.65; }
+      .comp-row p b { color: var(--ink); font-weight: 700; }
+      .comp-row.first { background: var(--green-soft); border-radius: 6px; border-bottom-color: transparent; }
+      .comp-row.first .co { color: var(--green-ink); }
+
+      /* ---------- Drivers & risks ---------- */
+      .dr h3 { margin: 0 0 10px; font-size: 15px; font-weight: 900; display: flex; align-items: center; gap: 8px; }
+      .dr ul { list-style: none; margin: 0; padding: 0; }
+      .dr li { padding: 10px 0 10px 22px; position: relative; font-size: 13.5px; line-height: 1.7; color: var(--muted); border-top: 1px dashed var(--line); }
+      .dr li:first-of-type { border-top: none; padding-top: 2px; }
+      .dr li b { color: var(--ink); }
+      .dr li::before { content: ""; position: absolute; left: 2px; top: 17px; width: 8px; height: 8px; border-radius: 2px; background: var(--green); }
+      .dr li:first-of-type::before { top: 9px; }
+      .dr.risk li::before { background: var(--risk); border-radius: 50%; }
+      .dr.risk { background: var(--card); }
+      .src-inline { color: var(--faint); font-size: 12px; }
+
+      /* ---------- Schneider position ---------- */
+      .position { border: 1.5px solid var(--green); border-radius: 8px; background: var(--card); box-shadow: var(--shadow); padding: 22px 24px; }
+      .pos-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; }
+      .pos-item h3 { margin: 0 0 5px; font-size: 13px; font-weight: 900; color: var(--green-ink); letter-spacing: .06em; }
+      .pos-item p { margin: 0; font-size: 14px; line-height: 1.75; }
+      .pos-item .anchors { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+      .anchor { background: var(--green-soft); border-radius: 6px; padding: 8px 12px; font-size: 12.5px; line-height: 1.5; }
+      .anchor b { font-size: 15px; }
+
+      /* ---------- Footer ---------- */
+      footer { margin-top: 44px; background: var(--dark); color: #c6cec6; }
+      .footer-in { padding: 28px 0 34px; }
+      footer h2 { color: #fff; font-size: 15px; margin-bottom: 12px; }
+      footer ol { margin: 0; padding-left: 20px; font-size: 12px; line-height: 1.75; color: #9aa79a; }
+      footer ol li { margin-bottom: 7px; }
+      footer ol b { color: #d5dcd5; font-weight: 700; }
+      .foot-note { margin-top: 18px; padding-top: 14px; border-top: 1px solid #333833; font-size: 12px; color: #7e8a7e; }
+
+      /* ---------- Responsive ---------- */
+      @media (max-width: 900px) {
+        .kpis { grid-template-columns: 1fr 1fr; }
+        .grid-3 { grid-template-columns: 1fr; }
+        .grid-2, .pos-grid { grid-template-columns: 1fr; }
+        .chain { grid-template-columns: 1fr; }
+        .arrow { transform: rotate(90deg); padding: 2px 0; }
+        .comp-row { grid-template-columns: 1fr; gap: 2px; }
+        .sec-note { display: none; }
+        .hbar-row { grid-template-columns: 96px 1fr 64px; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap header-in">
+        <p class="kicker">NOMI · FINANCE DAILY — 产业图谱 · 017</p>
+        <h1>微电网产业图谱</h1>
+        <p class="header-sub">从名词、产业链、成本结构到竞争格局，一页看清微电网的钱花在哪里、谁在赚钱，以及施耐德站在链上的哪个位置。2026 年 12 月 21 日，电力法修订草案征求意见稿把微电网写入「新型经营主体」，这一期正当其时。</p>
+        <div class="header-meta">
+          <span class="chip">栏目 <b>产业图谱</b></span>
+          <span class="chip">期号 <b>第 017 期</b></span>
+          <span class="chip">日期 <b>2026-12-22</b></span>
+          <span class="chip">视角 <b>成本结构 × 产业链</b></span>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="kpis">
+        <div class="kpi">
+          <div class="v num">434.7<small> 亿美元</small></div>
+          <div class="l">全球微电网市场 · 2025 年（MarketsandMarkets），2030 年预计 951.6 亿美元，复合增速 17.0%</div>
+        </div>
+        <div class="kpi">
+          <div class="v num">7.8 → 34.1<small> GW</small></div>
+          <div class="l">全球年新增装机 · 2025 → 2034 年（Guidehouse Research），复合增速 17.8%</div>
+        </div>
+        <div class="kpi">
+          <div class="v num">200–500<small> 万美元/MW</small></div>
+          <div class="l">微电网开发成本量级（美国能源部 2024 年援引 NREL 2018 年研究，名义值未调通胀）</div>
+        </div>
+        <div class="kpi">
+          <div class="v num">第 1 名<small> · 90.5 分</small></div>
+          <div class="l">施耐德 · Guidehouse 2025 微电网集成商榜单（愿景 91.8 / 执行 89.3）</div>
+        </div>
+      </div>
+
+      <section>
+        <div class="sec-head"><span class="sec-no">01</span><h2>名词解释</h2><span class="sec-note">先把概念说清，再看链与钱</span></div>
+        <div class="card">
+          <p class="def"><b>微电网</b>：由分布式电源（光伏 / 燃气 / 柴油）、储能、负荷和控制器组成的<b>局部电力系统</b>——平时与大电网并网运行，电网故障时切到<b>孤岛运行</b>独立供电。它卖的不是电量本身，而是<b>不停电的确定性</b>与就地消纳绿电的能力。</p>
+          <div class="grid-3">
+            <div class="term">
+              <h3>孤岛运行 <span class="tag">Islanding</span></h3>
+              <p>与主网断开后靠本地电源 + 储能 + 控制器维持电压频率。能孤岛、能黑启动、能平滑重并网，是微电网区别于普通光储系统的核心能力。</p>
+            </div>
+            <div class="term">
+              <h3>微电网控制器 <span class="tag">EMS</span></h3>
+              <p>系统的大脑：实时调度发电、储能与负荷。只占设备成本约 <span class="big num">3%</span>（NREL），却决定整套资产的利用率与收益。</p>
+            </div>
+            <div class="term">
+              <h3>与虚拟电厂的区别 <span class="tag">011 期对照</span></h3>
+              <p>微电网是<b>物理系统</b>（一处场地、一套资产）；虚拟电厂是<b>聚合调度</b>（不拥有电网）。二者常配合：微电网是虚拟电厂可调度的资源单元之一。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="sec-head"><span class="sec-no">02</span><h2>产业链图</h2><span class="sec-note">绿色节点 = 施耐德所在环节</span></div>
+        <div class="card">
+          <div class="chain">
+            <div class="stage">
+              <div class="stage-title">上游 · 设备与材料</div>
+              <div class="node"><h4>分布式电源</h4><p>光伏组件 · 燃气 / 柴油发电机 · 小型风电</p></div>
+              <div class="node"><h4>储能</h4><p>锂电池（LFP 为主）· PCS 变流器</p></div>
+              <div class="node"><h4>电气设备</h4><p>开关柜 · 变压器 · 逆变器 · 保护装置</p></div>
+              <div class="node"><h4>线缆与材料</h4><p>铜铝线缆 —— 与日报铜价直接相关</p></div>
+            </div>
+            <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12h15m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="stage">
+              <div class="stage-title">中游 · 控制与集成</div>
+              <div class="node se"><h4>微电网控制器 / EMS ★<span class="se-badge">施耐德位置</span></h4><p>EcoStruxure Microgrid Operation，控制器份额估算居首（Douglas Insights）</p></div>
+              <div class="node se"><h4>系统集成（EPC）★<span class="se-badge">施耐德位置</span></h4><p>Guidehouse 2025 集成商榜单第 1 名；EcoStruxure Microgrid Flex 预制模块化方案</p></div>
+              <div class="node se"><h4>电气成套与配电 ★<span class="se-badge">施耐德位置</span></h4><p>中低压开关柜 · 能源控制中心 · 数字化配电</p></div>
+              <div class="node"><h4>储能集成与运营</h4><p>电池集成 · 运维服务 · 能源即服务（EaaS）</p></div>
+            </div>
+            <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12h15m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="stage">
+              <div class="stage-title">下游 · 应用场景</div>
+              <div class="node"><h4>数据中心</h4><p>并网排队与供电韧性双重压力，站内供电成新选项（001 期）</p></div>
+              <div class="node"><h4>工业园区与工厂</h4><p>绿电消纳 · 峰谷套利 · 停电损失规避</p></div>
+              <div class="node"><h4>关键设施</h4><p>医院 · 机场 · 军事基地 —— 断电代价最高</p></div>
+              <div class="node"><h4>偏远与海岛</h4><p>离网供电，替代柴油发电</p></div>
+              <div class="node">
+                <h4>需求特征</h4>
+                <p>为韧性付费的客户先行：Guidehouse 指出医疗、数据中心、国防、交通等短时断电即造成重大后果的行业需求最迫切。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="sec-head"><span class="sec-no">03</span><h2>成本结构</h2><span class="sec-note">钱的大头在哪里，决定了定价权在哪里</span></div>
+
+        <div class="grid-2">
+          <div class="card">
+            <p class="chart-title">图 A · 总投资三分 <span class="src">美国能源部 Microgrid Overview（2024-01），假设项目口径</span></p>
+            <p class="chart-sub">设备与安装约占四分之三，设计工程与施工管理合计约四分之一——软成本不低，是集成商的利润池之一。</p>
+            <div class="hbar-row hl"><span class="name">设备与安装</span><span class="hbar-track"><span class="hbar-fill" style="width:100%;background:#3dcd58"></span></span><span class="val num">约 75%</span></div>
+            <div class="hbar-row"><span class="name">施工管理</span><span class="hbar-track"><span class="hbar-fill" style="width:20%;background:var(--bar-grey)"></span></span><span class="val num">约 15%</span></div>
+            <div class="hbar-row"><span class="name">设计与工程</span><span class="hbar-track"><span class="hbar-fill" style="width:13%;background:var(--bar-grey)"></span></span><span class="val num">约 10%</span></div>
+            <div class="legend"><span><i style="background:#3dcd58"></i>总成本量级 200–500 万美元/MW（NREL 2018 年研究，名义值）</span></div>
+          </div>
+
+          <div class="card">
+            <p class="chart-title">图 B · 设备成本内部分拆 <span class="src">NREL 2018 年美国项目研究（经能源部 2024 年文件转引）</span></p>
+            <p class="chart-sub">常规发电为主的历史项目口径；可再生高占比方案中储能占比显著上升。区间为项目间差异，不是误差。</p>
+            <div class="hbar-row"><span class="name">常规发电</span><span class="hbar-track"><span class="hbar-fill range" style="width:100%;--rw:29%;background:var(--bar-grey)"></span></span><span class="val num">54–76%</span></div>
+            <div class="hbar-row"><span class="name">储能</span><span class="hbar-track"><span class="hbar-fill range" style="width:20%;--rw:40%;background:#7fdc8f"></span></span><span class="val num">9–15%</span></div>
+            <div class="hbar-row"><span class="name">可再生发电</span><span class="hbar-track"><span class="hbar-fill" style="width:13%;background:#7fdc8f"></span></span><span class="val num">约 10%</span></div>
+            <div class="hbar-row"><span class="name">软成本</span><span class="hbar-track"><span class="hbar-fill range" style="width:12%;--rw:78%;background:var(--bar-grey)"></span></span><span class="val num">2–9%</span></div>
+            <div class="hbar-row hl"><span class="name">控制系统</span><span class="hbar-track"><span class="hbar-fill" style="width:4%;background:#3dcd58"></span></span><span class="val num">约 3%</span></div>
+            <div class="legend"><span><i style="background:#3dcd58"></i>控制器成本占比最小，调度价值最大——软件定价权的来源</span></div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:14px">
+          <p class="chart-title">图 C · 市场规模双口径 <span class="src">MarketsandMarkets（金额）；Guidehouse Research（装机，经 se.com 引用）</span></p>
+          <p class="chart-sub">两家机构口径不同（金额 vs 装机），增速判断却一致：约 17–18% 复合增长。不同机构的绝对值分歧较大，本页并列呈现，不取平均。</p>
+          <div class="grid-2">
+            <div>
+              <div class="hbar-row"><span class="name">全球 2025</span><span class="hbar-track"><span class="hbar-fill" style="width:46%;background:var(--bar-grey)"></span></span><span class="val num">434.7 亿$</span></div>
+              <div class="hbar-row hl"><span class="name">全球 2030E</span><span class="hbar-track"><span class="hbar-fill" style="width:100%;background:#3dcd58"></span></span><span class="val num">951.6 亿$</span></div>
+              <div class="hbar-row"><span class="name">美国 2025</span><span class="hbar-track"><span class="hbar-fill" style="width:12%;background:var(--bar-grey)"></span></span><span class="val num">113.3 亿$</span></div>
+              <div class="hbar-row"><span class="name">美国 2030E</span><span class="hbar-track"><span class="hbar-fill" style="width:26%;background:var(--bar-grey)"></span></span><span class="val num">248.2 亿$</span></div>
+            </div>
+            <div>
+              <div class="hbar-row"><span class="name">年新增 2025</span><span class="hbar-track"><span class="hbar-fill" style="width:23%;background:var(--bar-grey)"></span></span><span class="val num">7.8 GW</span></div>
+              <div class="hbar-row hl"><span class="name">年新增 2034E</span><span class="hbar-track"><span class="hbar-fill" style="width:100%;background:#3dcd58"></span></span><span class="val num">34.1 GW</span></div>
+              <p class="chart-sub" style="margin-top:8px">金额口径复合增速 17.0%（2025–2030），装机口径 17.8%（2025–2034）——两条独立曲线指向同一结论：五年翻倍量级。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="verdict">
+          <div class="vrow">
+            <div class="stat"><div class="v num">约 75% <em>设备与安装</em></div><div class="l">总投资占比（能源部假设项目口径），设计 + 施工管理约 25%</div></div>
+            <div class="stat"><div class="v num">54–76% <em>常规发电</em></div><div class="l">占设备成本（NREL 历史项目）；储能 9–15%，控制器约 3%</div></div>
+            <div class="stat"><div class="v num">17–18%</div><div class="l">市场复合增速双口径（MarketsandMarkets 金额 / Guidehouse 装机）</div></div>
+          </div>
+          <p class="punch">发电设备最贵，控制器最便宜；<span>而整套资产赚不赚钱，由那 3% 的大脑决定。</span></p>
+        </div>
+
+        <p class="meaning"><b>成本结构含义：</b>微电网的钱主要花在发电与储能硬件上（设备与安装约 75%），但差异化不在硬件——控制器只占设备成本约 3%，却决定孤岛切换、绿电消纳率与峰谷套利的全部收益。集成与工程软成本约占总投资四分之一，模块化预制（如 Microgrid Flex）压的正是这部分。铜铝线缆与开关柜是上游材料敞口，铜价上行直接抬升项目造价。</p>
+      </section>
+
+      <section>
+        <div class="sec-head"><span class="sec-no">04</span><h2>竞争格局</h2><span class="sec-note">主要玩家 · 一行定位 + 一个事实</span></div>
+        <div class="card" style="padding:8px 6px">
+          <div class="comp">
+            <div class="comp-row first">
+              <div class="co">施耐德电气<small>集成商 · 法国</small></div>
+              <p><b>Guidehouse 2025 微电网集成商榜单第 1 名，总分 90.5</b>（愿景 91.8 / 执行 89.3）；全球已部署 400+ 微电网（se.com 全球站口径）；控制器份额估算 13.1% 居首（Douglas Insights）。</p>
+            </div>
+            <div class="comp-row">
+              <div class="co">西门子<small>电气与自动化 · 德国</small></div>
+              <p>MarketsandMarkets 列为全球主要玩家之一；<b>控制器份额位列前三</b>（Douglas Insights，前三合计 34.6%）。</p>
+            </div>
+            <div class="comp-row">
+              <div class="co">PowerSecure<small>微电网专长 · 美国</small></div>
+              <p><b>控制器份额位列前三</b>（Douglas Insights）；以工商业与关键设施微电网为专长。</p>
+            </div>
+            <div class="comp-row">
+              <div class="co">ABB<small>电气化 · 瑞士</small></div>
+              <p>MarketsandMarkets 列为全球主要玩家之一，电气设备与自动化组合切入集成市场。</p>
+            </div>
+            <div class="comp-row">
+              <div class="co">伊顿 Eaton<small>电力管理 · 爱尔兰</small></div>
+              <p>MarketsandMarkets 列为全球主要玩家之一，配电与备用电源为基本盘。</p>
+            </div>
+            <div class="comp-row">
+              <div class="co">GE Vernova<small>能源设备 · 美国</small></div>
+              <p>MarketsandMarkets 列为全球主要玩家之一，发电设备 + 电网软件双线布局。</p>
+            </div>
+            <div class="comp-row">
+              <div class="co">日立能源<small>电网设备 · 瑞士</small></div>
+              <p>MarketsandMarkets 列为全球主要玩家之一，以电网级设备与系统为主。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="sec-head"><span class="sec-no">05</span><h2>驱动与风险</h2></div>
+        <div class="grid-2">
+          <div class="card dr">
+            <h3><span style="color:var(--green-ink)">▲</span> 三大驱动</h3>
+            <ul>
+              <li><b>法律身份落地（中国）。</b>2026 年 12 月 21 日国家能源局就电力法修订草案征求意见：微电网被定义为「资源聚合类新型经营主体」，配电网建设明确支撑微电网广泛接入，调度体系提出「主配微网协同」——从试点概念进入顶层法律文本。</li>
+              <li><b>韧性付费。</b>极端天气停电、电网拥堵与并网排队推高自备供电价值；数据中心、医院、机场等断电代价最高的场景先行（Guidehouse）。</li>
+              <li><b>增速双确认。</b>金额口径 17.0%、装机口径 17.8% 的复合增速（两家机构独立测算），软件分部被 MarketsandMarkets 判断为增速最高的分部。</li>
+            </ul>
+          </div>
+          <div class="card dr risk">
+            <h3><span style="color:var(--risk)">●</span> 三大风险</h3>
+            <ul>
+              <li><b>造价高、回收靠机制。</b>200–500 万美元/MW 的投资量级，回报依赖电价结构、峰谷价差与补贴；电价机制不友好时项目账算不过来。</li>
+              <li><b>口径分歧大。</b>各机构对市场规模的绝对值估计差异显著（统计边界不同），单点数字不可靠，只能看增速方向。</li>
+              <li><b>全生命周期成本。</b>储能约 10 年量级面临更换（行业指南口径，二手引用）；并网与孤岛切换标准各地不一，合规成本随市场而变。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="sec-head"><span class="sec-no">06</span><h2>施耐德位置</h2><span class="sec-note">收尾结论</span></div>
+        <div class="position">
+          <div class="pos-grid">
+            <div class="pos-item">
+              <h3>位置</h3>
+              <p>中游全栈：控制器 / EMS（EcoStruxure Microgrid Operation）+ 系统集成（Guidehouse 榜单第 1）+ 电气成套（开关柜、能源控制中心），再叠加运营服务。硬件、软件、服务成套出售，是 EcoStruxure 叙事的样板间。</p>
+            </div>
+            <div class="pos-item">
+              <h3>赚哪部分钱</h3>
+              <p>不赚发电设备的钱（占设备成本 54–76%，属发电机与光伏厂商），赚控制器软件、电气成套、集成工程与长期服务的钱——即成本结构中软成本约 25% 与控制层 3% 背后的定价权。标杆：加州 Domaine Carneros 酒庄微电网年省超 7 万美元、发电机燃油用量降 70%；纽约 JFK 一号航站楼 AlphaStruxure 微电网为美国最大机场微电网之一（se.com）。</p>
+            </div>
+            <div class="pos-item">
+              <h3>传导链条</h3>
+              <p>数据中心并网排队 + 工商业绿电考核 + 电力法修订赋予微电网经营主体身份 → 园区与关键设施微电网订单 → 控制器、开关柜与集成服务收入；铜价上行抬升线缆与成套设备成本，属成本端变量。</p>
+            </div>
+            <div class="pos-item">
+              <h3>数字锚点</h3>
+              <div class="anchors">
+                <span class="anchor"><b class="num">第 1 名 · 90.5 分</b><br />Guidehouse 2025 集成商榜单</span>
+                <span class="anchor"><b class="num">13.1%</b><br />控制器份额估算（Douglas Insights，居首）</span>
+                <span class="anchor"><b class="num">400+</b><br />全球已部署微电网（se.com 全球站）</span>
+                <span class="anchor"><b class="num">17.8%</b><br />全球年新增装机复合增速 2025–2034（Guidehouse）</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap footer-in">
+        <h2>数据来源</h2>
+        <ol>
+          <li><b>国家能源局</b>《中华人民共和国电力法（修订草案征求意见稿）》公开征求意见公告（2026-12-21 发布，征求意见至 2027-01-20），条文内容经中关村储能产业技术联盟（CNESA）整理转引（二手引用）：第二十四条支撑微电网等新型经营主体广泛接入；第三十九条主配微网协同调度；第一百二十三条将虚拟电厂、微电网定义为资源聚合类新型经营主体。草案尚在征求意见阶段，未生效。</li>
+          <li><b>MarketsandMarkets</b>《Microgrid Market — Global Forecast to 2030》：全球市场 2025 年 434.7 亿美元 → 2030 年 951.6 亿美元，复合增速 17.0%；美国 113.3 → 248.2 亿美元；软件分部增速最高；主要玩家含施耐德、西门子、GE、伊顿、ABB、日立能源等。</li>
+          <li><b>Guidehouse Research</b>（经 Schneider Electric 官方 se.com 引用，2025-10）：2025 微电网集成商榜单施耐德第 1 名，总分 90.5（愿景 91.8 / 执行 89.3）；全球年新增装机 7.8 GW（2025）→ 34.1 GW（2034），复合增速 17.8%。</li>
+          <li><b>Schneider Electric 官方</b>（se.com，2025-10-15）：全球已部署 400+ 微电网（澳新站同题新闻稿口径为 500+，本页采用全球站口径）；EcoStruxure Microgrid Flex 预制模块化方案（能源控制中心 + 储能 + 控制器）；Domaine Carneros 酒庄微电网年省超 7 万美元、发电机燃油用量降 70%；JFK 一号航站楼 AlphaStruxure（与 Carlyle 合资）为美国最大机场微电网之一。</li>
+          <li><b>美国能源部</b>《Microgrid Overview》事实表（2024-01）：假设项目总成本分拆——设备与安装约 75%、施工管理约 15%、设计与工程约 10%；开发成本 200–500 万美元/MW（援引 NREL 2018 年研究，名义值未调整通胀）。</li>
+          <li><b>NREL</b>《Phase I Microgrid Cost Study》（2018-10，经能源部 2024 年文件转引）：设备成本内部分拆——常规发电 54–76%、储能 9–15%、可再生发电约 10%、控制系统约 3%、软成本 2–9%。</li>
+          <li><b>Douglas Insights</b>《Microgrid Controller Market》（估算口径）：2025 年控制器市场约 19.7 亿美元；前三厂商（施耐德、西门子、PowerSecure）合计占 34.6%，施耐德以 13.1% 居首。其他机构对控制器市场规模的估计差异较大，本页仅采用其份额结构。</li>
+          <li><b>行业成本指南</b>（Innovus Power 微电网成本指南，二手引用）：储能更换周期约 10 年量级、更换成本约为初始电池投资的约一半——仅作量级参考。</li>
+          <li>未纳入本页：<b>中国微电网装机 / 招标的权威总量</b>（未找到可直接引用的单一权威来源）；<b>施耐德微电网单项收入</b>（年报只披露业务板块，不披露微电网单项）。两项均不作估计。</li>
+        </ol>
+        <p class="foot-note">产业图谱 · 第 017 期 · 2026-12-22。数字均为已发布来源的原文口径，预测值标注为预计；二手引用已在脚注注明。</p>
+      </div>
+    </footer>
+  </body>
+</html>
