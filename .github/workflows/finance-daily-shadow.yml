@@ -1,6 +1,6 @@
 name: finance-daily-shadow
 # SHADOW MODE (Robert 2026-12-15 rule): fetch + build + audit + compare only.
-# NEVER commits, pushes, or publishes. Minimum 3 months of shadow validation
+# NEVER commits, pushes, or publishes. Minimum 1 year of shadow validation (extended by Robert 2026-12-22)
 # before any publish switch, and only with Robert's explicit confirmation.
 on:
   schedule:
