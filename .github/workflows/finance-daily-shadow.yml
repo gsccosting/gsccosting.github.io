@@ -1,0 +1,43 @@
+name: finance-daily-shadow
+# SHADOW MODE (Robert 2026-12-15 rule): fetch + build + audit + compare only.
+# NEVER commits, pushes, or publishes. Minimum 3 months of shadow validation
+# before any publish switch, and only with Robert's explicit confirmation.
+on:
+  schedule:
+    - cron: "0 23 * * *" # 07:00 Asia/Shanghai (UTC+8, no DST)
+  workflow_dispatch: {}
+permissions:
+  contents: read
+concurrency:
+  group: finance-daily-shadow
+  cancel-in-progress: false
+jobs:
+  shadow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      TZ: Asia/Shanghai
+      FINANCE_DAILY_ARCHIVE: ${{ github.workspace }}/data/finance-daily-archive-2026.json
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch prices (SMM chain-verified, fail-closed)
+        run: python3 scripts/fetch_prices.py --out shadow-prices.json
+      - name: Build (shadow copy only)
+        run: python3 build_index.py
+      - name: Audit (must pass 21/21)
+        run: python3 audit_index.py index.html | tee shadow-audit.log
+      - name: Compare vs published edition
+        run: python3 scripts/compare_shadow.py --prices shadow-prices.json --out shadow-compare.md
+      - name: Upload shadow report (artifact only, no publish)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shadow-${{ github.run_id }}
+          path: |
+            shadow-prices.json
+            shadow-audit.log
+            shadow-compare.md
+          retention-days: 90
