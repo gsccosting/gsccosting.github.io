@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>数据中心电力 · 800V 直流产业图谱 · 产业图谱 018</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Archivo:wght@600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --green: #3dcd58;
+        --green-deep: #0f7a2c;
+        --green-ink: #0b6b27;
+        --green-soft: #e7f9ec;
+        --bg: #f2f3f1;
+        --card: #ffffff;
+        --ink: #1c1f1c;
+        --muted: #5c665e;
+        --faint: #8a938b;
+        --line: #dde2dc;
+        --dark: #171a17;
+        --dark-2: #22261f;
+        --bar-grey: #9aa39b;
+        --bar-mid: #c9cfc8;
+        --risk: #c2410c;
+        --risk-soft: #fdf1e7;
+        --shadow: 0 1px 2px rgba(20, 30, 20, .05), 0 4px 14px rgba(20, 30, 20, .05);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --green-ink: #4fe073;
+          --green-soft: #14301c;
+          --bg: #101210;
+          --card: #1a1d1a;
+          --ink: #ecefec;
+          --muted: #a7b0a7;
+          --faint: #7d877d;
+          --line: #2c322c;
+          --bar-grey: #6d766d;
+          --bar-mid: #454c45;
+          --risk: #fb923c;
+          --risk-soft: #33200f;
+          --shadow: 0 1px 2px rgba(0,0,0,.4), 0 4px 14px rgba(0,0,0,.3);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+        font-size: 15px;
+        line-height: 1.65;
+      }
+      .num { font-family: "Archivo", "Noto Sans SC", sans-serif; font-variant-numeric: tabular-nums; letter-spacing: .01em; }
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- Header ---------- */
+      header {
+        background: var(--dark);
+        color: #f2f4f2;
+        border-bottom: 4px solid var(--green);
+      }
+      .header-in { padding: 30px 0 26px; }
+      .kicker {
+        font-family: "Archivo", sans-serif;
+        font-size: 12px; font-weight: 700;
+        letter-spacing: .28em;
+        color: var(--green);
+        margin: 0 0 12px;
+      }
+      h1 { font-size: clamp(28px, 5vw, 42px); font-weight: 900; line-height: 1.2; margin: 0 0 10px; letter-spacing: .01em; }
+      .header-sub { margin: 0; color: #b9c2b9; font-size: 14px; max-width: 720px; }
+      .header-meta { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+      .chip {
+        font-size: 12px; color: #d7ddd7;
+        border: 1px solid #3a403a; border-radius: 999px;
+        padding: 4px 12px; white-space: nowrap;
+      }
+      .chip b { color: var(--green); font-weight: 700; }
+
+      /* ---------- KPI strip ---------- */
+      .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 22px 0 6px; }
+      .kpi {
+        background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--green);
+        border-radius: 6px; padding: 16px 18px 14px; box-shadow: var(--shadow);
+      }
+      .kpi .v { font-size: clamp(24px, 3vw, 32px); font-weight: 800; line-height: 1.15; }
+      .kpi .v small { font-size: 14px; font-weight: 700; color: var(--muted); }
+      .kpi .v .up { color: var(--green-ink); font-size: 16px; font-weight: 800; }
+      .kpi .l { margin-top: 6px; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+
+      /* ---------- Sections ---------- */
+      section { margin: 34px 0 0; }
+      .sec-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px; }
+      .sec-no {
+        font-family: "Archivo", sans-serif; font-weight: 800; font-size: 13px;
+        background: var(--green); color: #0c2412;
+        padding: 3px 9px; border-radius: 4px; letter-spacing: .08em;
+      }
+      h2 { font-size: 21px; font-weight: 900; margin: 0; }
+      .sec-note { font-size: 12.5px; color: var(--faint); margin-left: auto; text-align: right; }
+      .card {
+        background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+        box-shadow: var(--shadow); padding: 20px 22px;
+      }
+      .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+      .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+      .def { font-size: 16px; line-height: 1.8; margin: 0 0 16px; }
+      .def b { color: var(--green-ink); }
+      .term h3 { margin: 0 0 6px; font-size: 15px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+      .term h3 .tag { font-family: "Archivo", sans-serif; font-size: 11px; font-weight: 700; color: var(--green-ink); background: var(--green-soft); border-radius: 4px; padding: 2px 7px; letter-spacing: .06em; }
+      .term p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.7; }
+      .term .big { font-size: 22px; font-weight: 800; color: var(--ink); }
+
+      /* ---------- Chain diagram ---------- */
+      .chain { display: grid; grid-template-columns: 1.25fr 34px 1fr 34px 1fr; align-items: stretch; }
+      .stage { display: flex; flex-direction: column; gap: 10px; }
+      .stage-title {
+        font-weight: 900; font-size: 14px; letter-spacing: .12em;
+        display: flex; align-items: center; gap: 8px; margin-bottom: 2px;
+      }
+      .stage-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+      .node {
+        border: 1px solid var(--line); border-radius: 6px; padding: 10px 13px;
+        background: var(--card); flex: 1;
+      }
+      .node h4 { margin: 0 0 3px; font-size: 14px; font-weight: 800; }
+      .node p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+      .node.se { border-color: var(--green); background: var(--green-soft); border-width: 1.5px; }
+      .node.se h4 { color: var(--green-ink); }
+      .se-badge {
+        display: inline-block; font-size: 11px; font-weight: 700; color: #0c2412;
+        background: var(--green); border-radius: 4px; padding: 1px 7px; margin-left: 6px; vertical-align: 2px;
+      }
+      .arrow { display: flex; align-items: center; justify-content: center; color: var(--green); }
+      .arrow svg { width: 26px; height: 26px; }
+      .share { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 10px; align-items: center; margin-top: 6px; font-size: 12.5px; }
+      .share .bar { height: 8px; border-radius: 4px; background: var(--green); min-width: 4px; }
+      .share .bar.g2 { background: #57a773; } .share .bar.g3 { background: #8fb996; } .share .bar.g4 { background: #c3d6c6; }
+      .share .sv { font-weight: 800; }
+
+      /* ---------- Charts ---------- */
+      .chart-title { font-size: 14px; font-weight: 800; margin: 0 0 4px; }
+      .chart-title .src { font-weight: 500; font-size: 12px; color: var(--faint); }
+      .chart-sub { font-size: 12.5px; color: var(--muted); margin: 0 0 12px; }
+      figure { margin: 0; }
+      svg text { font-family: "Noto Sans SC", "PingFang SC", sans-serif; }
+      .hbar-row { display: grid; grid-template-columns: 118px 1fr 74px; gap: 10px; align-items: center; padding: 5px 0; font-size: 13px; }
+      .hbar-row .name { font-weight: 500; }
+      .hbar-track { height: 20px; background: var(--bg); border-radius: 4px; position: relative; overflow: hidden; }
+      .hbar-fill { position: absolute; inset: 0 auto 0 0; border-radius: 4px; }
+      .hbar-fill.range::after {
+        content: ""; position: absolute; top: 0; bottom: 0; right: 0;
+        width: var(--rw, 10%); background: repeating-linear-gradient(45deg, rgba(255,255,255,.45) 0 5px, transparent 5px 10px);
+      }
+      .hbar-row .val { font-weight: 800; text-align: right; }
+      .hbar-row.hl .name { color: var(--green-ink); font-weight: 800; }
+      .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted); margin-top: 10px; }
+      .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+
+      .verdict {
+        margin-top: 14px; background: var(--dark); color: #eef2ee; border-radius: 8px;
+        padding: 22px 24px; border-left: 5px solid var(--green);
+      }
+      .verdict .vrow { display: flex; flex-wrap: wrap; gap: 18px 44px; margin-bottom: 14px; }
+      .verdict .stat .v { font-size: 26px; font-weight: 800; color: #fff; }
+      .verdict .stat .v em { font-style: normal; color: var(--green); font-size: 15px; font-weight: 700; }
+      .verdict .stat .l { font-size: 12.5px; color: #aeb8ae; }
+      .verdict .punch { font-size: clamp(19px, 3vw, 25px); font-weight: 900; margin: 0; line-height: 1.45; }
+      .verdict .punch span { color: var(--green); }
+      .meaning { margin-top: 14px; font-size: 14px; line-height: 1.8; background: var(--green-soft); border-radius: 8px; padding: 16px 20px; }
+      .meaning b { color: var(--green-ink); }
+
+      /* ---------- Competition ---------- */
+      .comp { display: flex; flex-direction: column; }
+      .comp-row {
+        display: grid; grid-template-columns: 150px 1fr; gap: 6px 18px;
+        padding: 13px 16px; border-bottom: 1px solid var(--line); align-items: baseline;
+      }
+      .comp-row:last-child { border-bottom: none; }
+      .comp-row .co { font-weight: 900; font-size: 15.5px; }
+      .comp-row .co small { display: block; font-weight: 500; font-size: 12px; color: var(--muted); margin-top: 2px; }
+      .comp-row p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.65; }
+      .comp-row p b { color: var(--ink); font-weight: 700; }
+      .comp-row.first { background: var(--green-soft); border-radius: 6px; border-bottom-color: transparent; }
+      .comp-row.first .co { color: var(--green-ink); }
+
+      /* ---------- Drivers & risks ---------- */
+      .dr h3 { margin: 0 0 10px; font-size: 15px; font-weight: 900; display: flex; align-items: center; gap: 8px; }
+      .dr ul { list-style: none; margin: 0; padding: 0; }
+      .dr li { padding: 10px 0 10px 22px; position: relative; font-size: 13.5px; line-height: 1.7; color: var(--muted); border-top: 1px dashed var(--line); }
+      .dr li:first-of-type { border-top: none; padding-top: 2px; }
+      .dr li b { color: var(--ink); }
+      .dr li::before { content: ""; position: absolute; left: 2px; top: 17px; width: 8px; height: 8px; border-radius: 2px; background: var(--green); }
+      .dr li:first-of-type::before { top: 9px; }
+      .dr.risk li::before { background: var(--risk); border-radius: 50%; }
+      .dr.risk { background: var(--card); }
+      .src-inline { color: var(--faint); font-size: 12px; }
+
+      /* ---------- Schneider position ---------- */
+      .position { border: 1.5px solid var(--green); border-radius: 8px; background: var(--card); box-shadow: var(--shadow); padding: 22px 24px; }
+      .pos-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; }
+      .pos-item h3 { margin: 0 0 5px; font-size: 13px; font-weight: 900; color: var(--green-ink); letter-spacing: .06em; }
+      .pos-item p { margin: 0; font-size: 14px; line-height: 1.75; }
+      .pos-item .anchors { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+      .anchor { background: var(--green-soft); border-radius: 6px; padding: 8px 12px; font-size: 12.5px; line-height: 1.5; }
+      .anchor b { font-size: 15px; }
+
+      /* ---------- Footer ---------- */
+      footer { margin-top: 44px; background: var(--dark); color: #c6cec6; }
+      .footer-in { padding: 28px 0 34px; }
+      footer h2 { color: #fff; font-size: 15px; margin-bottom: 12px; }
+      footer ol { margin: 0; padding-left: 20px; font-size: 12px; line-height: 1.75; color: #9aa79a; }
+      footer ol li { margin-bottom: 7px; }
+      footer ol b { color: #d5dcd5; font-weight: 700; }
+      .foot-note { margin-top: 18px; padding-top: 14px; border-top: 1px solid #333833; font-size: 12px; color: #7e8a7e; }
+
+      /* ---------- Responsive ---------- */
+      @media (max-width: 900px) {
+        .kpis { grid-template-columns: 1fr 1fr; }
+        .grid-3 { grid-template-columns: 1fr; }
+        .grid-2, .pos-grid { grid-template-columns: 1fr; }
+        .chain { grid-template-columns: 1fr; }
+        .arrow { transform: rotate(90deg); padding: 2px 0; }
+        .comp-row { grid-template-columns: 1fr; gap: 2px; }
+        .sec-note { display: none; }
+        .hbar-row { grid-template-columns: 96px 1fr 64px; }
+      }
+    </style>
+  </head>
+    <body>
+    <header>
+      <div class="wrap header-in">
+        <p class="kicker">NOMI · FINANCE DAILY — 产业图谱 · 018</p>
+        <h1>数据中心电力 · 800V 直流产业图谱</h1>
+        <p class="header-sub">机柜功率从十几千瓦冲向 1 兆瓦，54V 配电的电流先撑不住。2026 年 12 月华为明确全面推进 800V 直流供电、伊顿中压固态变压器正式上市，供电架构成为算力扩容的前置条件。这一期看清：钱花在哪里、谁在赚钱、施耐德站在链上哪个位置。</p>
+        <div class="header-meta">
+          <span class="chip">栏目 <b>产业图谱</b></span>
+          <span class="chip">期号 <b>第 018 期</b></span>
+          <span class="chip">日期 <b>2026-12-23</b></span>
+          <span class="chip">视角 <b>成本结构 × 产业链</b></span>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="kpis">
+        <div class="kpi"><div class="v num">415 → 945<small> TWh</small></div><div class="l">全球数据中心用电量 · 2024 年 → 2030 年预计（IEA《Energy and AI》基准情景，约占全球用电 1.5% → 近 3%）</div></div>
+        <div class="kpi"><div class="v num">100 kW → 1 MW+</div><div class="l">800VDC 架构支持的单机柜功率范围（NVIDIA 官方，2027 年随 Kyber 机柜量产）</div></div>
+        <div class="kpi"><div class="v num">40–45%</div><div class="l">电气系统占数据中心新建总成本比重，为最大单项（行业成本基准口径，二手引用）</div></div>
+        <div class="kpi"><div class="v num">最高 45%</div><div class="l">800VDC 架构的铜用量削减幅度（Schneider Electric 官方 AI 工厂供电页口径）</div></div>
+      </div>
+
+      <section>
+        <div class="sec-head"><span class="sec-no">01</span><h2>名词解释</h2><span class="sec-note">先把概念说清，再看链与钱</span></div>
+        <div class="card">
+          <p class="def"><b>800V 直流供电（800 VDC）</b>：把交流转直流的环节前移到机房边界甚至中压侧，以 <b>800V 直流母线</b>直接送电到机柜，柜内只做最后一次降压。它解决的不是「有没有电」，而是<b>兆瓦级机柜的电怎么送进去</b>——电压太低，电流大到铜排与散热都承受不了。</p>
+          <div class="grid-3">
+            <div class="term"><h3>Sidecar 电源柜 <span class="tag">过渡形态</span></h3><p>与 GPU 机柜并排的独立电源柜：交流进、800V 直流出，转换与保护移出 IT 机柜。施耐德与维谛的当前主力形态，存量机房可局部加装。</p></div>
+            <div class="term"><h3>固态变压器 <span class="tag">SST · 终局形态</span></h3><p>用功率半导体替代工频变压器，中压交流一步变 800V 直流。伊顿 NeoCore 15kV 平台 2026 年 12 月上市，维谛 PowerNexus 为 5MW 规格。</p></div>
+            <div class="term"><h3>HVDC / 巴拿马电源 <span class="tag">国内过渡</span></h3><p>国内智算中心现行高压直流方案（240V / 336V / 800V 多档）。中信证券判断：短期 HVDC 与巴拿马电源承接过渡，长期 800VDC + SST 为终局（二手转引）。</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="sec-head"><span class="sec-no">02</span><h2>产业链图</h2><span class="sec-note">绿色节点 = 施耐德所在环节</span></div>
+        <div class="card"><div class="chain">
+          <div class="stage"><div class="stage-title">上游 · 器件与材料</div>
+            <div class="node"><h4>功率半导体</h4><p>SiC / GaN 器件 —— 英飞凌、安森美、意法半导体等（NVIDIA 生态名单）</p></div>
+            <div class="node"><h4>磁性元件与电容</h4><p>高频磁件、DC-Link 薄膜电容，SST 的核心瓶颈件</p></div>
+            <div class="node"><h4>直流保护</h4><p>固态断路器、熔断器 —— 直流无自然过零点，灭弧是难点</p></div>
+            <div class="node"><h4>铜材</h4><p>母排与线缆 —— 800V 升压直接削减铜用量，与日报铜价相关</p></div>
+          </div>
+          <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12h15m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="stage"><div class="stage-title">中游 · 供电系统</div>
+            <div class="node se"><h4>800VDC 电源柜 / Sidecar ★<span class="se-badge">施耐德位置</span></h4><p>NetShelter Power Rack 800 VDC：峰值效率 &gt;97.5%，与 NVIDIA 合作开发可支撑 1.2MW 机柜的 sidecar（se.com）</p></div>
+            <div class="node se"><h4>中低压配电与保护 ★<span class="se-badge">施耐德位置</span></h4><p>开关柜、母线槽、直流电弧闪络分析与保护配合 —— 电网到芯片的完整供电链</p></div>
+            <div class="node se"><h4>UPS 与储能平滑 ★<span class="se-badge">施耐德位置</span></h4><p>高韧性 UPS、模块化储能，应对 GPU 亚秒级功率波动</p></div>
+            <div class="node"><h4>SST 固态变压器</h4><p>伊顿 NeoCore（15kV 已上市）· 维谛 PowerNexus 5MW —— 中压直入的终局形态</p></div>
+          </div>
+          <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12h15m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="stage"><div class="stage-title">下游 · 算力需求</div>
+            <div class="node"><h4>AI 工厂 / 智算中心</h4><p>单柜 400kW–1MW+，800V 是物理必需而非可选项（se.com）</p></div>
+            <div class="node"><h4>云厂商自建园区</h4><p>谷歌、Meta、微软经 OCP 推进 ±400V 变体标准</p></div>
+            <div class="node"><h4>国内 AIDC</h4><p>华为全面推进 800V 直流方案成熟与应用（2026 年 12 月表态）</p></div>
+            <div class="node"><h4>需求特征</h4><p>供电从配套升级为前置条件：芯片决定算力上限，电力决定算力能否跑起来。</p></div>
+          </div>
+        </div></div>
+      </section>
+
+      <section>
+        <div class="sec-head"><span class="sec-no">03</span><h2>成本结构</h2><span class="sec-note">钱的大头在哪里，决定了定价权在哪里</span></div>
+        <div class="grid-2">
+          <div class="card">
+            <p class="chart-title">图 A · 数据中心新建成本分拆 <span class="src">行业成本基准（Dgtl Infra 汇总口径，二手引用）</span></p>
+            <p class="chart-sub">不含 IT 设备。电气系统是最大单项——供电架构升级动的正是这四成多的钱。</p>
+            <div class="hbar-row hl"><span class="name">电气系统</span><span class="hbar-track"><span class="hbar-fill range" style="width:100%;--rw:11%;background:#3dcd58"></span></span><span class="val num">40–45%</span></div>
+            <div class="hbar-row"><span class="name">楼宇装修</span><span class="hbar-track"><span class="hbar-fill range" style="width:56%;--rw:20%;background:var(--bar-grey)"></span></span><span class="val num">20–25%</span></div>
+            <div class="hbar-row"><span class="name">机械 / 冷却</span><span class="hbar-track"><span class="hbar-fill range" style="width:44%;--rw:25%;background:var(--bar-grey)"></span></span><span class="val num">15–20%</span></div>
+            <div class="hbar-row"><span class="name">土地与主体</span><span class="hbar-track"><span class="hbar-fill range" style="width:44%;--rw:25%;background:var(--bar-grey)"></span></span><span class="val num">15–20%</span></div>
+            <div class="legend"><span><i style="background:#3dcd58"></i>电气含发电机、UPS、配电、开关柜与变压器；区间为项目间差异</span></div>
+          </div>
+          <div class="card">
+            <p class="chart-title">图 B · 1MW 机柜的电流账 <span class="src">物理计算：电流 = 功率 ÷ 电压</span></p>
+            <p class="chart-sub">同一兆瓦，电压决定电流，电流平方决定线损与铜用量——800V 的全部逻辑在这一张图里。</p>
+            <div class="hbar-row"><span class="name">54V 配电</span><span class="hbar-track"><span class="hbar-fill" style="width:100%;background:var(--risk)"></span></span><span class="val num">≈18,519 A</span></div>
+            <div class="hbar-row"><span class="name">415V 交流*</span><span class="hbar-track"><span class="hbar-fill" style="width:14%;background:var(--bar-grey)"></span></span><span class="val num">≈1,391 A</span></div>
+            <div class="hbar-row hl"><span class="name">800V 直流</span><span class="hbar-track"><span class="hbar-fill" style="width:7%;background:#3dcd58"></span></span><span class="val num">1,250 A</span></div>
+            <div class="legend"><span>*415V 三相交流按功率因数 1 折算线电流。NVIDIA 官方：同等导体截面下 800V 母线多送 85% 功率</span></div>
+          </div>
+        </div>
+        <div class="card" style="margin-top:14px">
+          <p class="chart-title">图 C · 800V 架构的收益账 <span class="src">NVIDIA / Schneider Electric 官方口径</span></p>
+          <p class="chart-sub">厂商口径的上限值，实际收益随项目设计而变；三项指向同一方向：少转换、少铜、少占地。</p>
+          <div class="grid-2"><div>
+            <div class="hbar-row hl"><span class="name">端到端效率提升</span><span class="hbar-track"><span class="hbar-fill" style="width:11%;background:#3dcd58"></span></span><span class="val num">最高 +5%</span></div>
+            <div class="hbar-row hl"><span class="name">铜用量削减</span><span class="hbar-track"><span class="hbar-fill" style="width:100%;background:#3dcd58"></span></span><span class="val num">最高 45%</span></div>
+          </div><div>
+            <div class="hbar-row"><span class="name">同导体多送功率</span><span class="hbar-track"><span class="hbar-fill" style="width:100%;background:var(--bar-grey)"></span></span><span class="val num">+85%</span></div>
+            <div class="hbar-row"><span class="name">TCO 削减（NVIDIA）</span><span class="hbar-track"><span class="hbar-fill" style="width:35%;background:var(--bar-grey)"></span></span><span class="val num">最高 30%</span></div>
+          </div></div>
+        </div>
+        <div class="verdict">
+          <div class="vrow">
+            <div class="stat"><div class="v num">40–45% <em>电气系统</em></div><div class="l">占数据中心新建成本（不含 IT 设备），最大单项</div></div>
+            <div class="stat"><div class="v num">18,519 → 1,250 <em>安培</em></div><div class="l">1MW 机柜电流：54V 配电 → 800V 直流（物理计算）</div></div>
+            <div class="stat"><div class="v num">427 → 1,009 <em>亿元</em></div><div class="l">全球数据中心供配电设备市场 2024 → 2028 年预计（中信证券测算，二手转引）</div></div>
+          </div>
+          <p class="punch">芯片越来越贵，供电先到物理极限；<span>800V 省的不是电费小账，是兆瓦机柜能不能建成的账。</span></p>
+        </div>
+        <p class="meaning"><b>成本结构含义：</b>电气系统占新建成本四成多，是架构升级的主战场。800V 的价值不在单点效率（最高 +5%），而在铜用量最高削减 45%、同等导体多送 85% 功率——直接折算为变电容量、母排造价与机柜可用空间。价值分配随之上移：SiC 器件、高频磁件、直流保护与 SST 整机的定价权上升，传统工频变压器与低压配电的份额被压缩。铜价上行时，800V 的节铜收益同步放大。</p>
+      </section>
+
+      <section>
+        <div class="sec-head"><span class="sec-no">04</span><h2>竞争格局</h2><span class="sec-note">主要玩家 · 一行定位 + 一个事实</span></div>
+        <div class="card" style="padding:8px 6px"><div class="comp">
+          <div class="comp-row first"><div class="co">施耐德电气<small>供电系统 · 法国</small></div><p><b>NVIDIA 800 VDC 生态的供电系统合作方</b>；与 NVIDIA 合作开发可支撑 <b>1.2MW 机柜</b>的 800VDC sidecar，NetShelter Power Rack 800 VDC 峰值效率 &gt;97.5%（se.com）。</p></div>
+          <div class="comp-row"><div class="co">维谛 Vertiv<small>关键基础设施 · 美国</small></div><p>800VDC 产品组合计划 2026 年下半年上市，含 <b>5MW PowerNexus 中压 SST</b> 与 1.5MW 电源中心，三档部署路径（机柜 / Pod / 机房级）。</p></div>
+          <div class="comp-row"><div class="co">伊顿 Eaton<small>电力管理 · 爱尔兰</small></div><p><b>NeoCore 中压 SST 2026 年 12 月正式上市</b>：15kV 平台、支持 800VDC、800V 输出效率 &gt;96%、占地最高减 40%（伊顿官方）。</p></div>
+          <div class="comp-row"><div class="co">华为<small>数字能源 · 中国</small></div><p>2026 年 12 月表态<b>全面推进 800V 直流供电方案成熟与应用</b>，整合数据中心与数字能源的供配电、液冷研发（经公开报道转引）。</p></div>
+          <div class="comp-row"><div class="co">台达 / 光宝<small>电源组件 · 中国台湾</small></div><p>NVIDIA 生态名单中的电源系统组件厂商，柜内电源架与 DC-DC 转换的基本盘。</p></div>
+          <div class="comp-row"><div class="co">英飞凌等<small>功率半导体 · 欧洲 / 美国</small></div><p>SiC / GaN 器件层：英飞凌、安森美、意法半导体、纳微半导体等同在 NVIDIA 生态名单，器件决定 SST 效率上限。</p></div>
+        </div></div>
+      </section>
+
+      <section>
+        <div class="sec-head"><span class="sec-no">05</span><h2>驱动与风险</h2></div>
+        <div class="grid-2">
+          <div class="card dr"><h3><span style="color:var(--green-ink)">▲</span> 三大驱动</h3><ul>
+            <li><b>机柜功率的物理墙。</b>单柜从百千瓦迈向兆瓦级，54V 配电电流达万安培量级；施耐德官方判断 400kW–1MW 机柜「800VDC 是物理必需」。</li>
+            <li><b>双巨头同向定调。</b>NVIDIA 2027 年 Kyber 机柜量产绑定 800 VDC；华为 2026 年 12 月全面推进 800V 直流——中美两条算力路线在供电架构上收敛。</li>
+            <li><b>用电量翻倍。</b>IEA 基准情景：数据中心用电 415 TWh（2024）→ 约 945 TWh（2030），效率每提升一个百分点都是大账。</li>
+          </ul></div>
+          <div class="card dr risk"><h3><span style="color:var(--risk)">●</span> 三大风险</h3><ul>
+            <li><b>标准未完全统一。</b>800V 与 ±400V 变体并行，接口、保护与认证规范仍在成型；伊顿 NeoCore 的 UL 2877 认证是 2026 年 12 月才落地的首例。</li>
+            <li><b>存量改造贵。</b>800V 主要适配高密新建智算中心，存量机房配电与保护改造投入大，渗透节奏取决于新建占比。</li>
+            <li><b>直流保护与安全。</b>直流电弧无自然过零点，固态断路器成本与可靠性、运维人员技能都是规模化前置条件。</li>
+          </ul></div>
+        </div>
+      </section>
+
+      <section>
+        <div class="sec-head"><span class="sec-no">06</span><h2>施耐德位置</h2><span class="sec-note">收尾结论</span></div>
+        <div class="position"><div class="pos-grid">
+          <div class="pos-item"><h3>位置</h3><p>中游系统层全栈：800VDC 电源柜（sidecar）+ 中低压配电与保护 + UPS / 储能平滑 + 液冷协同，定位为「电网到芯片」的完整供电链，而非单台设备。NVIDIA 生态名单中与伊顿、维谛同列供电系统合作方。</p></div>
+          <div class="pos-item"><h3>赚哪部分钱</h3><p>赚电气系统那 40–45% 里系统集成与保护配合的钱：电源柜、开关柜、母线、储能与全生命周期服务。SST 整机当前由伊顿、维谛先行上市，施耐德的对位打法是 sidecar 先行 + 系统级方案，终局形态的卡位仍在进行。</p></div>
+          <div class="pos-item"><h3>传导链条</h3><p>AI 机柜功率上兆瓦 + 华为 / NVIDIA 双定调 → 新建智算中心供电架构切换 → 800VDC 电源柜、直流配电与保护订单；铜价上行放大节铜收益，也抬升母排与开关柜的材料成本。</p></div>
+          <div class="pos-item"><h3>数字锚点</h3><div class="anchors">
+            <span class="anchor"><b class="num">1.2 MW</b><br />与 NVIDIA 合作 sidecar 支撑机柜功率（se.com）</span>
+            <span class="anchor"><b class="num">&gt;97.5%</b><br />NetShelter Power Rack 800 VDC 峰值效率</span>
+            <span class="anchor"><b class="num">最高 45%</b><br />800VDC 架构铜用量削减（se.com）</span>
+            <span class="anchor"><b class="num">2027 年</b><br />800 VDC 随 Kyber 机柜量产（NVIDIA）</span>
+          </div></div>
+        </div></div>
+      </section>
+    </main>
+    <footer><div class="wrap footer-in">
+      <h2>数据来源</h2>
+      <ol>
+        <li><b>IEA</b>《Energy and AI》（2025-04）：全球数据中心用电 2024 年约 415 TWh（约占全球用电 1.5%），基准情景 2030 年约 945 TWh（近 3%）。</li>
+        <li><b>NVIDIA 官方技术博客</b>《NVIDIA 800 VDC Architecture Will Power the Next Generation of AI Factories》：支持 100kW–1MW+ 机柜，2027 年随 Kyber 量产；同等导体截面多送 85% 功率；端到端效率最高提升 5%；TCO 最高削减 30%；生态合作方名单含施耐德、伊顿、维谛（供电系统）与英飞凌、安森美等（硅器件）。</li>
+        <li><b>Schneider Electric 官方</b>（se.com）：800 VDC 架构服务 400kW–1MW 高密机柜，铜用量最高削减 45%；2025-10 新闻稿——与 NVIDIA 合作开发支撑 1.2MW 机柜的 sidecar；NetShelter Power Rack 800 VDC 峰值效率 &gt;97.5%。</li>
+        <li><b>伊顿官方</b>（eaton.com）：NeoCore 中压固态变压器，800VDC 输出效率 &gt;96%，占地最高减 40%、安装周期最高快 50%；2026 年 12 月 15kV 平台正式上市并获 UL 2877 认证（经行业媒体转引上市信息）。</li>
+        <li><b>维谛官方</b>（vertiv.com，2025-05 / 2025-10 新闻稿及产品页）：800VDC 产品组合计划 2026 年下半年上市；PowerNexus MV SST 为 5MW 中压固态变压器，PowerDirect 9000 为 1.5MW 电源中心。</li>
+        <li><b>华为表态</b>（2026-12-11 全球核心供应伙伴大会致辞，经心声社区发布、公开报道转引，二手引用）：全面推进 800V 直流供电解决方案的成熟与应用。</li>
+        <li><b>中信证券测算</b>（经公开文章转引，二手引用）：全球数据中心供配电设备市场 2024 年 427 亿元 → 2028 年 1,009 亿元，复合增速约 24%；短期 HVDC / 巴拿马电源过渡、长期 800VDC + SST 终局。</li>
+        <li><b>行业成本基准</b>（Dgtl Infra 数据中心成本汇总，二手引用）：新建成本分拆——电气系统 40–45%、楼宇装修 20–25%、机械冷却 15–20%、土地与主体 15–20%（不含 IT 设备）。</li>
+        <li><b>电流数字</b>为物理计算（电流 = 功率 ÷ 电压；415V 三相按功率因数 1 折算），非引用数据。</li>
+        <li>未纳入本页：<b>800VDC 在新建智算中心中的渗透率</b>与<b>施耐德 800VDC 单项收入</b>（均未找到可直接引用的权威公开来源），不作估计；厂商效率 / 节铜 / TCO 均为官方上限口径。</li>
+      </ol>
+      <p class="foot-note">产业图谱 · 第 018 期 · 2026-12-23。数字均为已发布来源的原文口径，预测值标注为预计；二手引用已在脚注注明。</p>
+    </div></footer>
+  </body>
+</html>
