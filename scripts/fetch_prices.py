@@ -19,7 +19,8 @@ Ex-VAT basis: divide by 1.13. Chain check (prev confirmed price +/-
 published change = today's average) is done in compare_shadow.py /
 08:10 self-audit against the archive.
 """
-import argparse, gzip, html, json, re, sys, urllib.request
+import argparse
+import time, gzip, html, json, re, sys, urllib.request
 from datetime import datetime, timedelta, timezone
 
 HEADERS = {
@@ -111,7 +112,14 @@ def main():
            .isoformat(timespec="seconds"),
            "sources": {}, "prices_ex_vat": {}, "errors": []}
     try:
-        smm = parse_smm(fetch("https://www.smm.cn/smm_price"))
+        smm = None
+        for attempt in range(16):  # wait for SMM rows to align to same day
+            smm = parse_smm(fetch("https://www.smm.cn/smm_price"))
+            dates = {v["date"] for v in smm.values()}
+            if len(dates) == 1:
+                break
+            print(f"SMM mixed dates {dates}, waiting 60s (attempt {attempt+1}/16)")
+            time.sleep(60)
         out["sources"]["smm"] = smm
         for key, v in smm.items():
             out["prices_ex_vat"][key] = round(v["midpoint_inc_vat"] / 1.13, 2)
