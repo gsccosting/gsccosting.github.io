@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>核电 · 小型模块化反应堆产业图谱 · 产业图谱 019</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Archivo:wght@600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --green: #3dcd58;
+        --green-deep: #0f7a2c;
+        --green-ink: #0b6b27;
+        --green-soft: #e7f9ec;
+        --bg: #f2f3f1;
+        --card: #ffffff;
+        --ink: #1c1f1c;
+        --muted: #5c665e;
+        --faint: #8a938b;
+        --line: #dde2dc;
+        --dark: #171a17;
+        --dark-2: #22261f;
+        --bar-grey: #9aa39b;
+        --bar-mid: #c9cfc8;
+        --risk: #c2410c;
+        --risk-soft: #fdf1e7;
+        --shadow: 0 1px 2px rgba(20, 30, 20, .05), 0 4px 14px rgba(20, 30, 20, .05);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --green-ink: #4fe073;
+          --green-soft: #14301c;
+          --bg: #101210;
+          --card: #1a1d1a;
+          --ink: #ecefec;
+          --muted: #a7b0a7;
+          --faint: #7d877d;
+          --line: #2c322c;
+          --bar-grey: #6d766d;
+          --bar-mid: #454c45;
+          --risk: #fb923c;
+          --risk-soft: #33200f;
+          --shadow: 0 1px 2px rgba(0,0,0,.4), 0 4px 14px rgba(0,0,0,.3);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+        font-size: 15px;
+        line-height: 1.65;
+      }
+      .num { font-family: "Archivo", "Noto Sans SC", sans-serif; font-variant-numeric: tabular-nums; letter-spacing: .01em; }
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- Header ---------- */
+      header {
+        background: var(--dark);
+        color: #f2f4f2;
+        border-bottom: 4px solid var(--green);
+      }
+      .header-in { padding: 30px 0 26px; }
+      .kicker {
+        font-family: "Archivo", sans-serif;
+        font-size: 12px; font-weight: 700;
+        letter-spacing: .28em;
+        color: var(--green);
+        margin: 0 0 12px;
+      }
+      h1 { font-size: clamp(28px, 5vw, 42px); font-weight: 900; line-height: 1.2; margin: 0 0 10px; letter-spacing: .01em; }
+      .header-sub { margin: 0; color: #b9c2b9; font-size: 14px; max-width: 720px; }
+      .header-meta { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+      .chip {
+        font-size: 12px; color: #d7ddd7;
+        border: 1px solid #3a403a; border-radius: 999px;
+        padding: 4px 12px; white-space: nowrap;
+      }
+      .chip b { color: var(--green); font-weight: 700; }
+
+      /* ---------- KPI strip ---------- */
+      .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 22px 0 6px; }
+      .kpi {
+        background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--green);
+        border-radius: 6px; padding: 16px 18px 14px; box-shadow: var(--shadow);
+      }
+      .kpi .v { font-size: clamp(24px, 3vw, 32px); font-weight: 800; line-height: 1.15; }
+      .kpi .v small { font-size: 14px; font-weight: 700; color: var(--muted); }
+      .kpi .v .up { color: var(--green-ink); font-size: 16px; font-weight: 800; }
+      .kpi .l { margin-top: 6px; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+
+      /* ---------- Sections ---------- */
+      section { margin: 34px 0 0; }
+      .sec-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px; }
+      .sec-no {
+        font-family: "Archivo", sans-serif; font-weight: 800; font-size: 13px;
+        background: var(--green); color: #0c2412;
+        padding: 3px 9px; border-radius: 4px; letter-spacing: .08em;
+      }
+      h2 { font-size: 21px; font-weight: 900; margin: 0; }
+      .sec-note { font-size: 12.5px; color: var(--faint); margin-left: auto; text-align: right; }
+      .card {
+        background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+        box-shadow: var(--shadow); padding: 20px 22px;
+      }
+      .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+      .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+      .def { font-size: 16px; line-height: 1.8; margin: 0 0 16px; }
+      .def b { color: var(--green-ink); }
+      .term h3 { margin: 0 0 6px; font-size: 15px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+      .term h3 .tag { font-family: "Archivo", sans-serif; font-size: 11px; font-weight: 700; color: var(--green-ink); background: var(--green-soft); border-radius: 4px; padding: 2px 7px; letter-spacing: .06em; }
+      .term p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.7; }
+      .term .big { font-size: 22px; font-weight: 800; color: var(--ink); }
+
+      /* ---------- Chain diagram ---------- */
+      .chain { display: grid; grid-template-columns: 1.25fr 34px 1fr 34px 1fr; align-items: stretch; }
+      .stage { display: flex; flex-direction: column; gap: 10px; }
+      .stage-title {
+        font-weight: 900; font-size: 14px; letter-spacing: .12em;
+        display: flex; align-items: center; gap: 8px; margin-bottom: 2px;
+      }
+      .stage-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+      .node {
+        border: 1px solid var(--line); border-radius: 6px; padding: 10px 13px;
+        background: var(--card); flex: 1;
+      }
+      .node h4 { margin: 0 0 3px; font-size: 14px; font-weight: 800; }
+      .node p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+      .node.se { border-color: var(--green); background: var(--green-soft); border-width: 1.5px; }
+      .node.se h4 { color: var(--green-ink); }
+      .se-badge {
+        display: inline-block; font-size: 11px; font-weight: 700; color: #0c2412;
+        background: var(--green); border-radius: 4px; padding: 1px 7px; margin-left: 6px; vertical-align: 2px;
+      }
+      .arrow { display: flex; align-items: center; justify-content: center; color: var(--green); }
+      .arrow svg { width: 26px; height: 26px; }
+      .share { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 10px; align-items: center; margin-top: 6px; font-size: 12.5px; }
+      .share .bar { height: 8px; border-radius: 4px; background: var(--green); min-width: 4px; }
+      .share .bar.g2 { background: #57a773; } .share .bar.g3 { background: #8fb996; } .share .bar.g4 { background: #c3d6c6; }
+      .share .sv { font-weight: 800; }
+
+      /* ---------- Charts ---------- */
+      .chart-title { font-size: 14px; font-weight: 800; margin: 0 0 4px; }
+      .chart-title .src { font-weight: 500; font-size: 12px; color: var(--faint); }
+      .chart-sub { font-size: 12.5px; color: var(--muted); margin: 0 0 12px; }
+      figure { margin: 0; }
+      svg text { font-family: "Noto Sans SC", "PingFang SC", sans-serif; }
+      .hbar-row { display: grid; grid-template-columns: 118px 1fr 74px; gap: 10px; align-items: center; padding: 5px 0; font-size: 13px; }
+      .hbar-row .name { font-weight: 500; }
+      .hbar-track { height: 20px; background: var(--bg); border-radius: 4px; position: relative; overflow: hidden; }
+      .hbar-fill { position: absolute; inset: 0 auto 0 0; border-radius: 4px; }
+      .hbar-fill.range::after {
+        content: ""; position: absolute; top: 0; bottom: 0; right: 0;
+        width: var(--rw, 10%); background: repeating-linear-gradient(45deg, rgba(255,255,255,.45) 0 5px, transparent 5px 10px);
+      }
+      .hbar-row .val { font-weight: 800; text-align: right; }
+      .hbar-row.hl .name { color: var(--green-ink); font-weight: 800; }
+      .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted); margin-top: 10px; }
+      .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+
+      .verdict {
+        margin-top: 14px; background: var(--dark); color: #eef2ee; border-radius: 8px;
+        padding: 22px 24px; border-left: 5px solid var(--green);
+      }
+      .verdict .vrow { display: flex; flex-wrap: wrap; gap: 18px 44px; margin-bottom: 14px; }
+      .verdict .stat .v { font-size: 26px; font-weight: 800; color: #fff; }
+      .verdict .stat .v em { font-style: normal; color: var(--green); font-size: 15px; font-weight: 700; }
+      .verdict .stat .l { font-size: 12.5px; color: #aeb8ae; }
+      .verdict .punch { font-size: clamp(19px, 3vw, 25px); font-weight: 900; margin: 0; line-height: 1.45; }
+      .verdict .punch span { color: var(--green); }
+      .meaning { margin-top: 14px; font-size: 14px; line-height: 1.8; background: var(--green-soft); border-radius: 8px; padding: 16px 20px; }
+      .meaning b { color: var(--green-ink); }
+
+      /* ---------- Competition ---------- */
+      .comp { display: flex; flex-direction: column; }
+      .comp-row {
+        display: grid; grid-template-columns: 150px 1fr; gap: 6px 18px;
+        padding: 13px 16px; border-bottom: 1px solid var(--line); align-items: baseline;
+      }
+      .comp-row:last-child { border-bottom: none; }
+      .comp-row .co { font-weight: 900; font-size: 15.5px; }
+      .comp-row .co small { display: block; font-weight: 500; font-size: 12px; color: var(--muted); margin-top: 2px; }
+      .comp-row p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.65; }
+      .comp-row p b { color: var(--ink); font-weight: 700; }
+      .comp-row.first { background: var(--green-soft); border-radius: 6px; border-bottom-color: transparent; }
+      .comp-row.first .co { color: var(--green-ink); }
+
+      /* ---------- Drivers & risks ---------- */
+      .dr h3 { margin: 0 0 10px; font-size: 15px; font-weight: 900; display: flex; align-items: center; gap: 8px; }
+      .dr ul { list-style: none; margin: 0; padding: 0; }
+      .dr li { padding: 10px 0 10px 22px; position: relative; font-size: 13.5px; line-height: 1.7; color: var(--muted); border-top: 1px dashed var(--line); }
+      .dr li:first-of-type { border-top: none; padding-top: 2px; }
+      .dr li b { color: var(--ink); }
+      .dr li::before { content: ""; position: absolute; left: 2px; top: 17px; width: 8px; height: 8px; border-radius: 2px; background: var(--green); }
+      .dr li:first-of-type::before { top: 9px; }
+      .dr.risk li::before { background: var(--risk); border-radius: 50%; }
+      .dr.risk { background: var(--card); }
+      .src-inline { color: var(--faint); font-size: 12px; }
+
+      /* ---------- Schneider position ---------- */
+      .position { border: 1.5px solid var(--green); border-radius: 8px; background: var(--card); box-shadow: var(--shadow); padding: 22px 24px; }
+      .pos-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; }
+      .pos-item h3 { margin: 0 0 5px; font-size: 13px; font-weight: 900; color: var(--green-ink); letter-spacing: .06em; }
+      .pos-item p { margin: 0; font-size: 14px; line-height: 1.75; }
+      .pos-item .anchors { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+      .anchor { background: var(--green-soft); border-radius: 6px; padding: 8px 12px; font-size: 12.5px; line-height: 1.5; }
+      .anchor b { font-size: 15px; }
+
+      /* ---------- Footer ---------- */
+      footer { margin-top: 44px; background: var(--dark); color: #c6cec6; }
+      .footer-in { padding: 28px 0 34px; }
+      footer h2 { color: #fff; font-size: 15px; margin-bottom: 12px; }
+      footer ol { margin: 0; padding-left: 20px; font-size: 12px; line-height: 1.75; color: #9aa79a; }
+      footer ol li { margin-bottom: 7px; }
+      footer ol b { color: #d5dcd5; font-weight: 700; }
+      .foot-note { margin-top: 18px; padding-top: 14px; border-top: 1px solid #333833; font-size: 12px; color: #7e8a7e; }
+
+      /* ---------- Responsive ---------- */
+      @media (max-width: 900px) {
+        .kpis { grid-template-columns: 1fr 1fr; }
+        .grid-3 { grid-template-columns: 1fr; }
+        .grid-2, .pos-grid { grid-template-columns: 1fr; }
+        .chain { grid-template-columns: 1fr; }
+        .arrow { transform: rotate(90deg); padding: 2px 0; }
+        .comp-row { grid-template-columns: 1fr; gap: 2px; }
+        .sec-note { display: none; }
+        .hbar-row { grid-template-columns: 96px 1fr 64px; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap header-in">
+        <p class="kicker">NOMI · FINANCE DAILY — 产业图谱 · 019</p>
+        <h1>核电 · 小型模块化反应堆产业图谱</h1>
+        <p class="header-sub">2026 年 12 月 21 日，亚马逊与 Vistra、X-energy 签下存量核电 20 年购电合同，并启动 12 台 Xe-100 小型模块化反应堆（SMR）的联合开发；12 月 16 日 X-energy 与 Tract 又披露最高 1.92 GW 的数据中心 SMR 框架。云厂商买的不是便宜电，而是并网排队之外的确定性。这一期看清：钱花在哪里、谁在赚钱、施耐德站在链上哪个位置。</p>
+        <div class="header-meta">
+          <span class="chip">栏目 <b>产业图谱</b></span>
+          <span class="chip">期号 <b>第 019 期</b></span>
+          <span class="chip">日期 <b>2026-12-24</b></span>
+          <span class="chip">视角 <b>成本结构 × 产业链</b></span>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="kpis">
+        <div class="kpi"><div class="v num">112 台 · 1.25 亿 kW</div><div class="l">中国在运与核准在建核电机组总规模，居世界首位（截至 2025 年底，《中国核电发展报告 2026》）</div></div>
+        <div class="kpi"><div class="v num">≤300<small> MWe</small></div><div class="l">SMR 单模块电功率上限（IAEA 口径），工厂预制、运至现场组装</div></div>
+        <div class="kpi"><div class="v num">960<small> MW</small></div><div class="l">亚马逊—Vistra—X-energy 拟开发 SMR 容量：12 台 × 80 MWe（2026-12-21 披露，尚待可行性与许可）</div></div>
+        <div class="kpi"><div class="v num">≥60%</div><div class="l">资本成本占新建核电度电成本（LCOE）比重，燃料仅占一至二成（世界核协会转引口径）</div></div>
+      </div>
+
+      <section>
+        <div class="sec-head"><span class="sec-no">01</span><h2>名词解释</h2><span class="sec-note">先把概念说清，再看链与钱</span></div>
+        <div class="card">
+          <p class="def"><b>小型模块化反应堆（SMR）</b>：单模块电功率不超过 <b>300 MWe</b>、主要部件在工厂预制后运至现场组装的核裂变反应堆。它改变的不是物理原理，而是<b>建造方式</b>——把百万千瓦大堆的现场巨型工程，拆成可复制、可分期投入的模块。</p>
+          <div class="grid-3">
+            <div class="term"><h3>大堆 <span class="tag">百万千瓦级</span></h3><p>华龙一号、国和一号等三代压水堆，单台约 1,100–1,200 MWe。中国 2025 年新核准 10 台、1,210 万 kW，总投资 2,082.79 亿元。</p></div>
+            <div class="term"><h3>SMR <span class="tag">模块化小堆</span></h3><p>玲龙一号 ACP100 为 125 MWe，海南昌江示范工程 2026 年 10 月进入热态功能试验（世界核协会 SMR 设计库，2026-12-15 更新）。</p></div>
+            <div class="term"><h3>存量核电购电 <span class="tag">先行一步</span></h3><p>云厂商先买已在运机组的电：亚马逊与 Vistra 的 1,872 MW、20 年合同 2027 年起执行；SMR 新建部分仍在开发协议阶段。</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="sec-head"><span class="sec-no">02</span><h2>产业链图</h2><span class="sec-note">绿色节点 = 施耐德所在环节</span></div>
+        <div class="card"><div class="chain">
+          <div class="stage"><div class="stage-title">上游 · 燃料与主设备</div>
+            <div class="node"><h4>铀矿与浓缩</h4><p>天然铀、转化、浓缩与燃料组件制造；先进堆型另需高丰度低浓铀（HALEU）供应链</p></div>
+            <div class="node"><h4>核岛主设备</h4><p>反应堆压力容器、蒸汽发生器、主泵 —— 大型锻件与核级制造资质是门槛</p></div>
+            <div class="node"><h4>常规岛设备</h4><p>汽轮发电机组、凝汽与给水系统，与火电供应链部分重叠</p></div>
+            <div class="node"><h4>工程与建造</h4><p>核岛土建、模块吊装与调试；工期与造价控制决定项目成败</p></div>
+          </div>
+          <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12h15m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="stage"><div class="stage-title">中游 · 电气与数字化</div>
+            <div class="node se"><h4>厂用电与配电 ★<span class="se-badge">施耐德位置</span></h4><p>中低压开关柜、变压器、母线与电动机控制中心 —— 机组安全运行的电气底座</p></div>
+            <div class="node se"><h4>电力系统建模与优化 ★<span class="se-badge">施耐德位置</span></h4><p>ETAP 电力系统仿真与 EcoStruxure Power &amp; Process；施耐德官方称电力系统优化可降低电气基础设施资本开支最高 20%（厂商口径）</p></div>
+            <div class="node se"><h4>模块化电气建筑 E-House ★<span class="se-badge">施耐德位置</span></h4><p>预制化配电模块整装交付，与 SMR 的工厂预制逻辑同构</p></div>
+            <div class="node"><h4>仪控与保护</h4><p>数字化仪控系统、核级传感器与保护逻辑，资质壁垒最高的一段</p></div>
+          </div>
+          <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12h15m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="stage"><div class="stage-title">下游 · 电力消纳</div>
+            <div class="node"><h4>电网基荷</h4><p>高利用小时的零碳基荷电源；中国 2025 年核电发电量 4,852 亿 kWh</p></div>
+            <div class="node"><h4>数据中心直供</h4><p>亚马逊、谷歌、Meta 等以长约锁定存量与新建核电容量</p></div>
+            <div class="node"><h4>工业供热供汽</h4><p>核能供热与工业蒸汽，SMR 贴近负荷选址的增量场景</p></div>
+            <div class="node"><h4>需求特征</h4><p>买方为确定性付费：24 小时零碳出力 + 不占用并网排队的时间。</p></div>
+          </div>
+        </div></div>
+      </section>
+
+      <section>
+        <div class="sec-head"><span class="sec-no">03</span><h2>成本结构</h2><span class="sec-note">钱的大头在哪里，决定了定价权在哪里</span></div>
+        <div class="grid-2">
+          <div class="card">
+            <p class="chart-title">图 A · 新建核电度电成本分拆 <span class="src">OECD 核能署综合口径（二手引用）</span></p>
+            <p class="chart-sub">资本成本占六成以上：核电贵在建造与融资，不在燃料。区间随贴现率与工期大幅摆动。</p>
+            <div class="hbar-row hl"><span class="name">资本成本</span><span class="hbar-track"><span class="hbar-fill range" style="width:100%;--rw:29%;background:#3dcd58"></span></span><span class="val num">60–85%</span></div>
+            <div class="hbar-row"><span class="name">运行维护</span><span class="hbar-track"><span class="hbar-fill range" style="width:29%;--rw:60%;background:var(--bar-grey)"></span></span><span class="val num">10–25%</span></div>
+            <div class="hbar-row"><span class="name">燃料循环</span><span class="hbar-track"><span class="hbar-fill range" style="width:18%;--rw:53%;background:var(--bar-grey)"></span></span><span class="val num">7–15%</span></div>
+            <div class="legend"><span><i style="background:#3dcd58"></i>含建造期利息；退役与废物处置经折现后占比很小</span></div>
+          </div>
+          <div class="card">
+            <p class="chart-title">图 B · 中国大堆的单位造价账 <span class="src">2025 年新核准项目总投资折算</span></p>
+            <p class="chart-sub">2025 年新核准 10 台、1,210 万 kW、总投资 2,082.79 亿元，折算约 17,200 元/kW——批量化建造的成本锚。</p>
+            <div class="hbar-row hl"><span class="name">单台总投资</span><span class="hbar-track"><span class="hbar-fill" style="width:100%;background:#3dcd58"></span></span><span class="val num">约 208 亿元</span></div>
+            <div class="hbar-row"><span class="name">单位造价</span><span class="hbar-track"><span class="hbar-fill" style="width:62%;background:var(--bar-grey)"></span></span><span class="val num">约 1.72 万元/kW</span></div>
+            <div class="hbar-row"><span class="name">在建规模</span><span class="hbar-track"><span class="hbar-fill" style="width:85%;background:var(--bar-grey)"></span></span><span class="val num">53 台 · 6,293 万 kW</span></div>
+            <div class="legend"><span>折算为本页计算：2,082.79 亿元 ÷ 1,210 万 kW；各项目厂址与堆型不同，单台实际投资有差异</span></div>
+          </div>
+        </div>
+        <div class="card" style="margin-top:14px">
+          <p class="chart-title">图 C · SMR 的规模账 <span class="src">IEA《The Path to a New Era for Nuclear Energy》</span></p>
+          <p class="chart-sub">SMR 的故事在 2030 年之后：首批机组预计 2030 年前后投运，容量释放取决于政策与许可节奏。</p>
+          <div class="grid-2"><div>
+            <div class="hbar-row hl"><span class="name">全球 SMR 规划量</span><span class="hbar-track"><span class="hbar-fill" style="width:21%;background:#3dcd58"></span></span><span class="val num">最高 25 GW</span></div>
+            <div class="hbar-row"><span class="name">2050 年现行政策</span><span class="hbar-track"><span class="hbar-fill" style="width:33%;background:var(--bar-grey)"></span></span><span class="val num">40 GW</span></div>
+          </div><div>
+            <div class="hbar-row"><span class="name">2050 年加速情景</span><span class="hbar-track"><span class="hbar-fill" style="width:100%;background:var(--bar-grey)"></span></span><span class="val num">120 GW</span></div>
+            <div class="hbar-row"><span class="name">全球在建核电</span><span class="hbar-track"><span class="hbar-fill" style="width:59%;background:var(--bar-grey)"></span></span><span class="val num">63 台 · 71 GW</span></div>
+          </div></div>
+        </div>
+        <div class="verdict">
+          <div class="vrow">
+            <div class="stat"><div class="v num">60–85% <em>资本成本</em></div><div class="l">占新建核电度电成本，燃料仅 7–15%（OECD 核能署口径）</div></div>
+            <div class="stat"><div class="v num">约 208 <em>亿元/台</em></div><div class="l">中国 2025 年新核准大堆平均总投资（本页折算）</div></div>
+            <div class="stat"><div class="v num">1,872 MW <em>存量长约</em></div><div class="l">亚马逊—Vistra 20 年购电合同，2027 年起执行（公司披露）</div></div>
+          </div>
+          <p class="punch">核电的成本不在铀价，在工期与融资；<span>SMR 赌的是把巨型工程改造成流水线产品。</span></p>
+        </div>
+        <p class="meaning"><b>成本结构含义：</b>资本成本占六成以上，意味着造价与工期每失控一成，度电成本就被长期锁定。中国大堆靠批量化把单位造价压到约 1.72 万元/kW 量级；西方 SMR 尚无一台为数据中心实际供电，当前交易以存量机组长约为主、新建 SMR 为开发期权。价值分配上，核岛主设备与仪控拿走资质溢价，电气配电、建模软件与模块化交付赚工程确定性的钱，燃料环节占比小、价格传导弱。</p>
+      </section>
+
+      <section>
+        <div class="sec-head"><span class="sec-no">04</span><h2>竞争格局</h2><span class="sec-note">主要玩家 · 一行定位 + 一个事实</span></div>
+        <div class="card" style="padding:8px 6px"><div class="comp">
+          <div class="comp-row first"><div class="co">中核 / 中广核 / 国电投<small>大堆运营与建造 · 中国</small></div><p>中国在运 <b>59 台、6,248 万 kW</b>，核准在建 <b>53 台、6,293 万 kW</b>，在建规模连续多年全球第一（《中国核电发展报告 2026》）。</p></div>
+          <div class="comp-row"><div class="co">X-energy<small>SMR 开发 · 美国</small></div><p>Xe-100 高温气冷堆单台 80 MWe；2026 年 12 月先后披露与 Tract 最高 <b>1.92 GW</b> 框架、与 Vistra/亚马逊 <b>960 MW</b> 联合开发（公司披露）。</p></div>
+          <div class="comp-row"><div class="co">GE Vernova 日立<small>BWRX-300 · 美国/日本</small></div><p>300 MWe 沸水堆为西方进度领先的 SMR 之一，加拿大 Darlington 项目在建，目标 2030 年前后首电（二手引用）。</p></div>
+          <div class="comp-row"><div class="co">TerraPower / Kairos<small>先进堆 · 美国</small></div><p>Natrium 钠冷快堆与 Kairos 熔盐冷却堆分别绑定云厂商容量承诺，部署窗口集中在 2030 年代。</p></div>
+          <div class="comp-row"><div class="co">云厂商买方<small>亚马逊 / 谷歌 / Meta</small></div><p>以存量核电长约 + SMR 开发协议锁定零碳基荷；科技企业与核电开发商已宣布承诺合计超过 <b>100 亿美元</b>（2026 年 6 月市场分析，二手引用）。</p></div>
+          <div class="comp-row"><div class="co">施耐德电气<small>电气与数字化 · 法国</small></div><p>不做反应堆：赚<b>厂用电配电、E-House 模块、ETAP 建模与数据中心供电</b>的钱，站在核电与算力负荷的电气接口上。</p></div>
+        </div></div>
+      </section>
+
+      <section>
+        <div class="sec-head"><span class="sec-no">05</span><h2>驱动与风险</h2></div>
+        <div class="grid-2">
+          <div class="card dr"><h3><span style="color:var(--green-ink)">▲</span> 三大驱动</h3><ul>
+            <li><b>算力负荷要确定性。</b>数据中心并网排队拉长，24 小时零碳基荷成为稀缺品，云厂商以 20 年长约提前锁定存量核电。</li>
+            <li><b>中国批量化验证。</b>在运与核准在建合计 112 台、1.25 亿 kW，华龙一号进入批量建设，单位造价形成可复制的成本锚。</li>
+            <li><b>投资回升。</b>IEA 口径全球核电年投资三年内增长近五成、超过 600 亿美元，SMR 规划量最高达 25 GW。</li>
+          </ul></div>
+          <div class="card dr risk"><h3><span style="color:var(--risk)">●</span> 三大风险</h3><ul>
+            <li><b>SMR 尚无商业验证。</b>西方 SMR 无一台为数据中心实际供电，多数协议为意向或开发框架，首批投运在 2030 年前后。</li>
+            <li><b>首堆造价与工期。</b>资本成本占度电成本六成以上，首堆超支直接摧毁经济性，批量化降本需要订单连续性。</li>
+            <li><b>许可与燃料供应链。</b>先进堆许可、HALEU 浓缩产能与公众接受度，任一环节卡住都会推迟整个园区的时间表。</li>
+          </ul></div>
+        </div>
+      </section>
+
+      <section>
+        <div class="sec-head"><span class="sec-no">06</span><h2>施耐德位置</h2><span class="sec-note">收尾结论</span></div>
+        <div class="position"><div class="pos-grid">
+          <div class="pos-item"><h3>位置</h3><p>电气接口层：核电站厂用电与配电、模块化 E-House、ETAP 电力系统建模，以及负荷侧数据中心的供电与冷却。反应堆本体不在业务范围内，价值在电源与负荷之间的电气系统。</p></div>
+          <div class="pos-item"><h3>赚哪部分钱</h3><p>赚工程确定性的钱：中低压开关柜、变压器、配电自动化与建模软件随每个核电与数据中心项目配套交付；SMR 的工厂预制模式放大模块化电气建筑的适配价值。</p></div>
+          <div class="pos-item"><h3>传导链条</h3><p>云厂商锁定核电长约 → 新建机组与数据中心园区同步规划 → 厂用电配电、并网电气与机房供电订单；铜、银等电气材料价格上行时，开关柜与母线类产品的材料成本同步承压。</p></div>
+          <div class="pos-item"><h3>数字锚点</h3><div class="anchors">
+            <span class="anchor"><b class="num">112 台</b><br />中国在运与核准在建机组（2025 年底）</span>
+            <span class="anchor"><b class="num">960 MW</b><br />亚马逊相关 SMR 拟开发容量（2026-12-21）</span>
+            <span class="anchor"><b class="num">最高 20%</b><br />电力系统优化降低电气资本开支（se.com 厂商口径）</span>
+            <span class="anchor"><b class="num">2030 年前后</b><br />首批 SMR 预计投运（IEA）</span>
+          </div></div>
+        </div></div>
+      </section>
+    </main>
+    <footer><div class="wrap footer-in">
+      <h2>数据来源</h2>
+      <ol>
+        <li><b>《中国核电发展报告 2026》</b>（中国核电发展中心，2026 年 7 月）：截至 2025 年底在运与核准在建共 112 台、1.25 亿 kW；其中在运 59 台、6,248 万 kW，核准在建 53 台、6,293 万 kW；2025 年新核准 10 台、1,210 万 kW，总投资 2,082.79 亿元；2025 年核电发电量 4,852 亿 kWh。</li>
+        <li><b>IEA</b>《The Path to a New Era for Nuclear Energy》：全球在建核电机组 63 台、71 GW，中国约占一半；核电年投资三年内增长近五成、超过 600 亿美元；SMR 规划量最高 25 GW，首批预计 2030 年前后投运，现行政策下 2050 年达 40 GW、加速情景达 120 GW。</li>
+        <li><b>IAEA / OECD 核能署口径</b>（经公开资料转引，二手引用）：SMR 单模块电功率不超过 300 MWe；全球 SMR 设计约 127 种。</li>
+        <li><b>亚马逊—Vistra—X-energy 披露</b>（2026-12-21，含 Vistra 8-K 文件信息，经公开报道转引）：存量机组 1,872 MW、20 年购电合同 2027 年起执行；12 台 Xe-100（单台 80 MWe）合计最高 960 MW 为联合开发协议，尚待可行性、许可与最终投资决策。</li>
+        <li><b>X-energy—Tract 披露</b>（2026-12-16，经公开报道转引）：最高两座 960 MW Xe-100 电厂框架，合计最高 1.92 GW，处于初步开发协议阶段。</li>
+        <li><b>世界核协会 SMR 设计库</b>（2026-12-15 更新）：玲龙一号 ACP100 电功率 125 MWe、热功率 385 MWt，海南昌江示范工程在建，2026 年 10 月进行热态功能试验。</li>
+        <li><b>成本分拆</b>：资本成本占新建核电度电成本至少 60%（世界核协会转引 2017 年行业报告）；资本 60–85%、运行维护 10–25%、燃料循环 7–15%（OECD 核能署综合材料，二手引用，区间随贴现率与工期变化）。</li>
+        <li><b>Schneider Electric 官方</b>（blog.se.com / se.com）：EcoStruxure Power &amp; Process 电力系统优化可降低电气基础设施资本开支最高 20%（厂商口径）；ETAP 用于电力系统建模与仿真。</li>
+        <li><b>单位造价与单台投资</b>为本页折算（2,082.79 亿元 ÷ 1,210 万 kW ≈ 1.72 万元/kW；÷ 10 台 ≈ 208 亿元/台），非引用数据。</li>
+        <li>未纳入本页：<b>SMR 首堆单位造价</b>与<b>施耐德核电相关收入</b>（均未找到可直接引用的权威公开来源），不作估计；科技企业核电承诺合计超过 100 亿美元为 2026 年 6 月市场分析口径（二手引用）。</li>
+      </ol>
+      <p class="foot-note">产业图谱 · 第 019 期 · 2026-12-24。数字均为已发布来源的原文口径，预测值标注为预计；二手引用已在脚注注明。</p>
+    </div></footer>
+  </body>
+</html>
