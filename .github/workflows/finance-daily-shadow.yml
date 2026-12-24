@@ -4,7 +4,7 @@ name: finance-daily-shadow
 # before any publish switch, and only with Robert's explicit confirmation.
 on:
   schedule:
-    - cron: "0 23 * * *" # 07:00 Asia/Shanghai (UTC+8, no DST)
+    - cron: "0 3 * * *" # 11:00 Asia/Shanghai (Robert 2026-12-24: run after SMM same-day rows all updated) (UTC+8, no DST)
   workflow_dispatch: {}
 permissions:
   contents: read
@@ -14,7 +14,7 @@ concurrency:
 jobs:
   shadow:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
     env:
       TZ: Asia/Shanghai
       FINANCE_DAILY_ARCHIVE: ${{ github.workspace }}/data/finance-daily-archive-2026.json
