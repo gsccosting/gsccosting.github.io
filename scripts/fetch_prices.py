@@ -84,9 +84,9 @@ def parse_smm(page):
                                f"unparseable: {date!r}")
         out[key] = {"range": [lo, hi], "midpoint_inc_vat": (lo + hi) / 2,
                     "change": change, "date": date}
-    dates = {v["date"] for v in out.values()}
-    if len(dates) != 1:
-        raise RuntimeError(f"smm.cn/smm_price: mixed row dates {dates}")
+    # SMM updates rows at different times of day; mixed dates are normal
+    # (e.g. silver still 12-23 while copper already 12-24). Keep per-row
+    # dates; compare_shadow matches each metal by its own date.
     return out
 
 
