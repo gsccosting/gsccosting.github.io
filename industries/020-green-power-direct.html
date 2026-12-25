@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>绿电直连产业图谱 · 产业图谱 020</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Archivo:wght@600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --green: #3dcd58;
+        --green-deep: #0f7a2c;
+        --green-ink: #0b6b27;
+        --green-soft: #e7f9ec;
+        --bg: #f2f3f1;
+        --card: #ffffff;
+        --ink: #1c1f1c;
+        --muted: #5c665e;
+        --faint: #8a938b;
+        --line: #dde2dc;
+        --dark: #171a17;
+        --dark-2: #22261f;
+        --bar-grey: #9aa39b;
+        --bar-mid: #c9cfc8;
+        --risk: #c2410c;
+        --risk-soft: #fdf1e7;
+        --shadow: 0 1px 2px rgba(20, 30, 20, .05), 0 4px 14px rgba(20, 30, 20, .05);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --green-ink: #4fe073;
+          --green-soft: #14301c;
+          --bg: #101210;
+          --card: #1a1d1a;
+          --ink: #ecefec;
+          --muted: #a7b0a7;
+          --faint: #7d877d;
+          --line: #2c322c;
+          --bar-grey: #6d766d;
+          --bar-mid: #454c45;
+          --risk: #fb923c;
+          --risk-soft: #33200f;
+          --shadow: 0 1px 2px rgba(0,0,0,.4), 0 4px 14px rgba(0,0,0,.3);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+        font-size: 15px;
+        line-height: 1.65;
+      }
+      .num { font-family: "Archivo", "Noto Sans SC", sans-serif; font-variant-numeric: tabular-nums; letter-spacing: .01em; }
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- Header ---------- */
+      header {
+        background: var(--dark);
+        color: #f2f4f2;
+        border-bottom: 4px solid var(--green);
+      }
+      .header-in { padding: 30px 0 26px; }
+      .kicker {
+        font-family: "Archivo", sans-serif;
+        font-size: 12px; font-weight: 700;
+        letter-spacing: .28em;
+        color: var(--green);
+        margin: 0 0 12px;
+      }
+      h1 { font-size: clamp(28px, 5vw, 42px); font-weight: 900; line-height: 1.2; margin: 0 0 10px; letter-spacing: .01em; }
+      .header-sub { margin: 0; color: #b9c2b9; font-size: 14px; max-width: 720px; }
+      .header-meta { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+      .chip {
+        font-size: 12px; color: #d7ddd7;
+        border: 1px solid #3a403a; border-radius: 999px;
+        padding: 4px 12px; white-space: nowrap;
+      }
+      .chip b { color: var(--green); font-weight: 700; }
+
+      /* ---------- KPI strip ---------- */
+      .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 22px 0 6px; }
+      .kpi {
+        background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--green);
+        border-radius: 6px; padding: 16px 18px 14px; box-shadow: var(--shadow);
+      }
+      .kpi .v { font-size: clamp(24px, 3vw, 32px); font-weight: 800; line-height: 1.15; }
+      .kpi .v small { font-size: 14px; font-weight: 700; color: var(--muted); }
+      .kpi .v .up { color: var(--green-ink); font-size: 16px; font-weight: 800; }
+      .kpi .l { margin-top: 6px; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+
+      /* ---------- Sections ---------- */
+      section { margin: 34px 0 0; }
+      .sec-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px; }
+      .sec-no {
+        font-family: "Archivo", sans-serif; font-weight: 800; font-size: 13px;
+        background: var(--green); color: #0c2412;
+        padding: 3px 9px; border-radius: 4px; letter-spacing: .08em;
+      }
+      h2 { font-size: 21px; font-weight: 900; margin: 0; }
+      .sec-note { font-size: 12.5px; color: var(--faint); margin-left: auto; text-align: right; }
+      .card {
+        background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+        box-shadow: var(--shadow); padding: 20px 22px;
+      }
+      .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+      .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+      .def { font-size: 16px; line-height: 1.8; margin: 0 0 16px; }
+      .def b { color: var(--green-ink); }
+      .term h3 { margin: 0 0 6px; font-size: 15px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+      .term h3 .tag { font-family: "Archivo", sans-serif; font-size: 11px; font-weight: 700; color: var(--green-ink); background: var(--green-soft); border-radius: 4px; padding: 2px 7px; letter-spacing: .06em; }
+      .term p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.7; }
+      .term .big { font-size: 22px; font-weight: 800; color: var(--ink); }
+
+      /* ---------- Chain diagram ---------- */
+      .chain { display: grid; grid-template-columns: 1.25fr 34px 1fr 34px 1fr; align-items: stretch; }
+      .stage { display: flex; flex-direction: column; gap: 10px; }
+      .stage-title {
+        font-weight: 900; font-size: 14px; letter-spacing: .12em;
+        display: flex; align-items: center; gap: 8px; margin-bottom: 2px;
+      }
+      .stage-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+      .node {
+        border: 1px solid var(--line); border-radius: 6px; padding: 10px 13px;
+        background: var(--card); flex: 1;
+      }
+      .node h4 { margin: 0 0 3px; font-size: 14px; font-weight: 800; }
+      .node p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+      .node.se { border-color: var(--green); background: var(--green-soft); border-width: 1.5px; }
+      .node.se h4 { color: var(--green-ink); }
+      .se-badge {
+        display: inline-block; font-size: 11px; font-weight: 700; color: #0c2412;
+        background: var(--green); border-radius: 4px; padding: 1px 7px; margin-left: 6px; vertical-align: 2px;
+      }
+      .arrow { display: flex; align-items: center; justify-content: center; color: var(--green); }
+      .arrow svg { width: 26px; height: 26px; }
+      .share { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 10px; align-items: center; margin-top: 6px; font-size: 12.5px; }
+      .share .bar { height: 8px; border-radius: 4px; background: var(--green); min-width: 4px; }
+      .share .bar.g2 { background: #57a773; } .share .bar.g3 { background: #8fb996; } .share .bar.g4 { background: #c3d6c6; }
+      .share .sv { font-weight: 800; }
+
+      /* ---------- Charts ---------- */
+      .chart-title { font-size: 14px; font-weight: 800; margin: 0 0 4px; }
+      .chart-title .src { font-weight: 500; font-size: 12px; color: var(--faint); }
+      .chart-sub { font-size: 12.5px; color: var(--muted); margin: 0 0 12px; }
+      figure { margin: 0; }
+      svg text { font-family: "Noto Sans SC", "PingFang SC", sans-serif; }
+      .hbar-row { display: grid; grid-template-columns: 118px 1fr 74px; gap: 10px; align-items: center; padding: 5px 0; font-size: 13px; }
+      .hbar-row .name { font-weight: 500; }
+      .hbar-track { height: 20px; background: var(--bg); border-radius: 4px; position: relative; overflow: hidden; }
+      .hbar-fill { position: absolute; inset: 0 auto 0 0; border-radius: 4px; }
+      .hbar-fill.range::after {
+        content: ""; position: absolute; top: 0; bottom: 0; right: 0;
+        width: var(--rw, 10%); background: repeating-linear-gradient(45deg, rgba(255,255,255,.45) 0 5px, transparent 5px 10px);
+      }
+      .hbar-row .val { font-weight: 800; text-align: right; }
+      .hbar-row.hl .name { color: var(--green-ink); font-weight: 800; }
+      .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted); margin-top: 10px; }
+      .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+
+      .verdict {
+        margin-top: 14px; background: var(--dark); color: #eef2ee; border-radius: 8px;
+        padding: 22px 24px; border-left: 5px solid var(--green);
+      }
+      .verdict .vrow { display: flex; flex-wrap: wrap; gap: 18px 44px; margin-bottom: 14px; }
+      .verdict .stat .v { font-size: 26px; font-weight: 800; color: #fff; }
+      .verdict .stat .v em { font-style: normal; color: var(--green); font-size: 15px; font-weight: 700; }
+      .verdict .stat .l { font-size: 12.5px; color: #aeb8ae; }
+      .verdict .punch { font-size: clamp(19px, 3vw, 25px); font-weight: 900; margin: 0; line-height: 1.45; }
+      .verdict .punch span { color: var(--green); }
+      .meaning { margin-top: 14px; font-size: 14px; line-height: 1.8; background: var(--green-soft); border-radius: 8px; padding: 16px 20px; }
+      .meaning b { color: var(--green-ink); }
+
+      /* ---------- Competition ---------- */
+      .comp { display: flex; flex-direction: column; }
+      .comp-row {
+        display: grid; grid-template-columns: 150px 1fr; gap: 6px 18px;
+        padding: 13px 16px; border-bottom: 1px solid var(--line); align-items: baseline;
+      }
+      .comp-row:last-child { border-bottom: none; }
+      .comp-row .co { font-weight: 900; font-size: 15.5px; }
+      .comp-row .co small { display: block; font-weight: 500; font-size: 12px; color: var(--muted); margin-top: 2px; }
+      .comp-row p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.65; }
+      .comp-row p b { color: var(--ink); font-weight: 700; }
+      .comp-row.first { background: var(--green-soft); border-radius: 6px; border-bottom-color: transparent; }
+      .comp-row.first .co { color: var(--green-ink); }
+
+      /* ---------- Drivers & risks ---------- */
+      .dr h3 { margin: 0 0 10px; font-size: 15px; font-weight: 900; display: flex; align-items: center; gap: 8px; }
+      .dr ul { list-style: none; margin: 0; padding: 0; }
+      .dr li { padding: 10px 0 10px 22px; position: relative; font-size: 13.5px; line-height: 1.7; color: var(--muted); border-top: 1px dashed var(--line); }
+      .dr li:first-of-type { border-top: none; padding-top: 2px; }
+      .dr li b { color: var(--ink); }
+      .dr li::before { content: ""; position: absolute; left: 2px; top: 17px; width: 8px; height: 8px; border-radius: 2px; background: var(--green); }
+      .dr li:first-of-type::before { top: 9px; }
+      .dr.risk li::before { background: var(--risk); border-radius: 50%; }
+      .dr.risk { background: var(--card); }
+      .src-inline { color: var(--faint); font-size: 12px; }
+
+      /* ---------- Schneider position ---------- */
+      .position { border: 1.5px solid var(--green); border-radius: 8px; background: var(--card); box-shadow: var(--shadow); padding: 22px 24px; }
+      .pos-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; }
+      .pos-item h3 { margin: 0 0 5px; font-size: 13px; font-weight: 900; color: var(--green-ink); letter-spacing: .06em; }
+      .pos-item p { margin: 0; font-size: 14px; line-height: 1.75; }
+      .pos-item .anchors { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+      .anchor { background: var(--green-soft); border-radius: 6px; padding: 8px 12px; font-size: 12.5px; line-height: 1.5; }
+      .anchor b { font-size: 15px; }
+
+      /* ---------- Footer ---------- */
+      footer { margin-top: 44px; background: var(--dark); color: #c6cec6; }
+      .footer-in { padding: 28px 0 34px; }
+      footer h2 { color: #fff; font-size: 15px; margin-bottom: 12px; }
+      footer ol { margin: 0; padding-left: 20px; font-size: 12px; line-height: 1.75; color: #9aa79a; }
+      footer ol li { margin-bottom: 7px; }
+      footer ol b { color: #d5dcd5; font-weight: 700; }
+      .foot-note { margin-top: 18px; padding-top: 14px; border-top: 1px solid #333833; font-size: 12px; color: #7e8a7e; }
+
+      /* ---------- Responsive ---------- */
+      @media (max-width: 900px) {
+        .kpis { grid-template-columns: 1fr 1fr; }
+        .grid-3 { grid-template-columns: 1fr; }
+        .grid-2, .pos-grid { grid-template-columns: 1fr; }
+        .chain { grid-template-columns: 1fr; }
+        .arrow { transform: rotate(90deg); padding: 2px 0; }
+        .comp-row { grid-template-columns: 1fr; gap: 2px; }
+        .sec-note { display: none; }
+        .hbar-row { grid-template-columns: 96px 1fr 64px; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap header-in">
+        <p class="kicker">NOMI · FINANCE DAILY — 产业图谱 · 020</p>
+        <h1>绿电直连产业图谱</h1>
+        <p class="header-sub">2026 年 12 月 18 日，2027 年全国能源工作会议把新型电网列为「六张网」建设排头兵，并鼓励民企投资微电网、新型储能与绿电直连；12 月 7 日江西多用户绿电直连细则印发、2027 年 1 月 7 日施行。风光装机占比逼近一半之后，电的问题从「发得出」变成「送到谁手里、算谁的碳」。这一期看清：规则怎么定、钱省在哪、施耐德站在链上哪个位置。</p>
+        <div class="header-meta">
+          <span class="chip">栏目 <b>产业图谱</b></span>
+          <span class="chip">期号 <b>第 020 期</b></span>
+          <span class="chip">日期 <b>2026-12-25</b></span>
+          <span class="chip">视角 <b>成本结构 × 产业链</b></span>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="kpis">
+        <div class="kpi"><div class="v num">105 个 · 3,470<small> 万 kW</small></div><div class="l">全国已完成审批的绿电直连项目及对应新能源装机（截至 2026 年 6 月底，国家能源局数据，经《财经》转引）</div></div>
+        <div class="kpi"><div class="v num">20.1<small> 亿 kW · 48.7%</small></div><div class="l">全国风电、光伏装机合计及占发电总装机比重（截至 2026 年 9 月底，已超过煤电）</div></div>
+        <div class="kpi"><div class="v num">≥60% / ≥30%</div><div class="l">年自发自用电量占总可用发电量 / 占总用电量下限，2030 年前后者升至 ≥35%（发改能源〔2026〕688 号）</div></div>
+        <div class="kpi"><div class="v num">≤20%</div><div class="l">并网型项目年上网电量占总可用发电量上限（688 号文，省级可结合实际确定）</div></div>
+      </div>
+
+      <section>
+        <div class="sec-head"><span class="sec-no">01</span><h2>名词解释</h2><span class="sec-note">先把概念说清，再看链与钱</span></div>
+        <div class="card">
+          <p class="def"><b>绿电直连</b>：风电、光伏等新能源<b>不直接接入公共电网</b>，通过专用线路和变电设施直接向用户供电，实现供给电量<b>清晰物理溯源</b>的模式。它与绿电交易、绿证的区别在于：电是真的从那座电站沿专线流到负荷，而不是账面权益的转移。</p>
+          <div class="grid-3">
+            <div class="term"><h3>单用户直连 <span class="tag">2025 · 650 号文</span></h3><p>新能源专线直供单一终端用户；并网型与公共电网形成清晰物理与责任界面，离网型与公共电网物理隔离、独立运行。</p></div>
+            <div class="term"><h3>多用户直连 <span class="tag">2026 · 688 号文</span></h3><p>多个不同法人实体共用直连线路与变电设施（不含居民和农业用户），优先支持算力设施、绿色氢氨醇等新兴产业。</p></div>
+            <div class="term"><h3>价格机制 <span class="tag">2025 · 1192 号文</span></h3><p>就近消纳价格机制：并网型按占用公共电网容量承担输配电费、系统运行费与政策性交叉补贴——「不占用、不收费」成为计费原则。</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="sec-head"><span class="sec-no">02</span><h2>产业链图</h2><span class="sec-note">绿色节点 = 施耐德所在环节</span></div>
+        <div class="card"><div class="chain">
+          <div class="stage"><div class="stage-title">上游 · 电源与专线</div>
+            <div class="node"><h4>新能源电站</h4><p>风电、光伏、生物质；分布式光伏可集中汇流参与多用户直连，「以荷定源」定装机规模</p></div>
+            <div class="node"><h4>专用线路与变电设施</h4><p>直连专线、升压站与间隔改造；江西细则口径线路 ≤50 公里、接入电压 ≤220kV</p></div>
+            <div class="node"><h4>配套储能</h4><p>平抑源荷时序错配；江西细则明确项目配储不得作为独立主体参与电力市场交易</p></div>
+            <div class="node"><h4>工程建设</h4><p>纳入实施后两年内未实质开工、或开工后两年内未投产即退出（江西细则口径）</p></div>
+          </div>
+          <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12h15m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="stage"><div class="stage-title">中游 · 配电与能量管理</div>
+            <div class="node se"><h4>园区配电与开关设备 ★<span class="se-badge">施耐德位置</span></h4><p>中低压开关柜、变压器、母线分段 —— 分级母线物理隔离是园区直连的典型电气方案</p></div>
+            <div class="node se"><h4>微电网控制与 EMS ★<span class="se-badge">施耐德位置</span></h4><p>EcoStruxure Microgrid Advisor / Operation：预测优化源、储、荷调度，决定自发自用比例能否守住 60% 红线</p></div>
+            <div class="node se"><h4>计量与碳溯源 ★<span class="se-badge">施耐德位置</span></h4><p>分时计量与电量分配核算 —— 绿电物理溯源最终落到电表与数据系统上</p></div>
+            <div class="node"><h4>公共电网接口</h4><p>缺口补电、余电上网与备用容量：并网型整体接入公共电网并统一结算</p></div>
+          </div>
+          <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12h15m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="stage"><div class="stage-title">下游 · 负荷消纳</div>
+            <div class="node"><h4>算力设施</h4><p>已批复算力设施绿电直连项目 12 个，占已批复总项目超过 10%（截至 2026 年 9 月底）</p></div>
+            <div class="node"><h4>工业园区与零碳园区</h4><p>多用户模式的主场：利益共享、风险共担，摊薄专线与变电的固定成本</p></div>
+            <div class="node"><h4>绿色氢氨醇与出口制造</h4><p>绿电溯源直接关系产品碳核算与海外客户合规要求</p></div>
+            <div class="node"><h4>需求特征</h4><p>买方同时买三样东西：电价、碳属性、供电确定性——三者的权重决定项目成败。</p></div>
+          </div>
+        </div></div>
+      </section>
+
+      <section>
+        <div class="sec-head"><span class="sec-no">03</span><h2>成本结构</h2><span class="sec-note">钱的大头在哪里，决定了定价权在哪里</span></div>
+        <div class="grid-2">
+          <div class="card">
+            <p class="chart-title">图 A · 直连度电成本 vs 公网购电 <span class="src">江苏 200MW 光伏制氢项目测算（二手引用）</span></p>
+            <p class="chart-sub">发电侧直连度电成本 0.327 元/kWh，叠加系统备用费后负荷侧约 0.377 元/kWh，较公网购电低约 0.22 元/kWh。</p>
+            <div class="hbar-row hl"><span class="name">负荷侧直连成本</span><span class="hbar-track"><span class="hbar-fill" style="width:63%;background:#3dcd58"></span></span><span class="val num">约 0.377 元</span></div>
+            <div class="hbar-row"><span class="name">发电侧直连成本</span><span class="hbar-track"><span class="hbar-fill" style="width:55%;background:var(--bar-grey)"></span></span><span class="val num">0.327 元</span></div>
+            <div class="hbar-row"><span class="name">公网购电（推算）</span><span class="hbar-track"><span class="hbar-fill" style="width:100%;background:var(--bar-grey)"></span></span><span class="val num">约 0.60 元</span></div>
+            <div class="legend"><span>公网购电为 0.377 + 0.22 的本页推算；节约主要来自免缴输配电价与政府性基金，扣除备用费后仍有优势（测算口径）</span></div>
+          </div>
+          <div class="card">
+            <p class="chart-title">图 B · 优势被什么吃掉 <span class="src">山东项目测算与行业调研（二手引用）</span></p>
+            <p class="chart-sub">理想情景降本 8.58%，源荷曲线一旦偏离，降本收窄至 3%–6%；小负荷、低变压器利用率企业综合成本反而高出 0.1–0.2 元/kWh。</p>
+            <div class="hbar-row hl"><span class="name">理想情景降本</span><span class="hbar-track"><span class="hbar-fill" style="width:100%;background:#3dcd58"></span></span><span class="val num">8.58%</span></div>
+            <div class="hbar-row"><span class="name">曲线偏离后降本</span><span class="hbar-track"><span class="hbar-fill range" style="width:70%;--rw:50%;background:var(--bar-grey)"></span></span><span class="val num">3%–6%</span></div>
+            <div class="hbar-row"><span class="name">储能平抑度电成本</span><span class="hbar-track"><span class="hbar-fill range" style="width:47%;--rw:25%;background:var(--bar-grey)"></span></span><span class="val num">0.15–0.2 元</span></div>
+            <div class="legend"><span>专线、变配电、储能等前期重资产由业主自筹，部分低负荷率项目回收期超过 15 年（行业调研口径）</span></div>
+          </div>
+        </div>
+        <div class="card" style="margin-top:14px">
+          <p class="chart-title">图 C · 规则的硬数字 <span class="src">发改能源〔2026〕688 号 / 江西细则（赣发改能源规〔2026〕740 号）</span></p>
+          <p class="chart-sub">四条线框定项目形态：自发自用比例决定装机上限，上网上限决定余电出路，距离与电压决定物理半径。</p>
+          <div class="grid-2"><div>
+            <div class="hbar-row hl"><span class="name">自发自用 / 总可用发电量</span><span class="hbar-track"><span class="hbar-fill" style="width:60%;background:#3dcd58"></span></span><span class="val num">≥60%</span></div>
+            <div class="hbar-row"><span class="name">自发自用 / 总用电量</span><span class="hbar-track"><span class="hbar-fill" style="width:35%;background:var(--bar-grey)"></span></span><span class="val num">≥30%→35%</span></div>
+          </div><div>
+            <div class="hbar-row"><span class="name">年上网电量上限</span><span class="hbar-track"><span class="hbar-fill" style="width:20%;background:var(--bar-grey)"></span></span><span class="val num">≤20%</span></div>
+            <div class="hbar-row"><span class="name">直连线路 / 接入电压</span><span class="hbar-track"><span class="hbar-fill" style="width:50%;background:var(--bar-grey)"></span></span><span class="val num">≤50km · ≤220kV</span></div>
+          </div></div>
+        </div>
+        <div class="verdict">
+          <div class="vrow">
+            <div class="stat"><div class="v num">0.05–0.1 <em>元/kWh</em></div><div class="l">江苏零碳产业园直连方案用电成本低于公网购电的幅度（求实股份与能源基金会测算，二手引用）</div></div>
+            <div class="stat"><div class="v num">约 0.312 <em>元/kWh</em></div><div class="l">按 CBAM 碳价 600 元/吨测算的碳合规溢价，前提是通过欧盟合规认定（测算口径）</div></div>
+            <div class="stat"><div class="v num">105 个 <em>已批项目</em></div><div class="l">对应新能源装机 3,470 万 kW（截至 2026 年 6 月底，国家能源局数据）</div></div>
+          </div>
+          <p class="punch">绿电直连省的不是发电的钱，是过网与合规的钱；<span>源荷曲线对不齐，账面优势就被储能与备用费吃回去。</span></p>
+        </div>
+        <p class="meaning"><b>成本结构含义：</b>直连的电价优势来自「不占用公网」的制度设计——免缴输配电价与政府性基金，代价是专线、变电、储能的重资产自筹与备用容量费。项目经济性由三个变量决定：自发自用比例、接网容量利用率、负荷曲线与风光出力的匹配度。碳合规溢价（测算约 0.312 元/kWh）甚至大于电费节约，但兑现取决于绿证机制与目标市场认定。价值分配上，电源与专线拿走重资产投入，配电设备与能量管理软件赚「把比例守住」的钱，计量溯源决定绿电属性能否变现。</p>
+      </section>
+
+      <section>
+        <div class="sec-head"><span class="sec-no">04</span><h2>竞争格局</h2><span class="sec-note">主要玩家 · 一行定位 + 一个事实</span></div>
+        <div class="card" style="padding:8px 6px"><div class="comp">
+          <div class="comp-row first"><div class="co">政策与电网<small>规则制定与接口 · 中国</small></div><p>650 号文定单用户、1192 号文定价格、688 号文扩多用户；2027 年全国能源工作会议鼓励民企投资<b>微电网、新型储能、绿电直连</b>。</p></div>
+          <div class="comp-row"><div class="co">新能源开发商<small>电源侧 · 风光运营商</small></div><p>就近锁定长期购电需求、减少对外送通道依赖；已批 105 个项目对应装机 <b>3,470 万 kW</b>（2026 年 6 月底）。</p></div>
+          <div class="comp-row"><div class="co">园区与算力负荷<small>需求侧 · 零碳园区 / 数据中心</small></div><p>江苏零碳产业园统筹 <b>235 万 kW</b> 新能源装机，分级母线方案改造成本较新建专线低 <b>30%–50%</b>（调研口径）。</p></div>
+          <div class="comp-row"><div class="co">储能与 EMS 厂商<small>调节层 · 储能 / 能量管理</small></div><p>配储角色被限定为平抑波动而非独立套利（江西细则）；储能平抑度电成本约 <b>0.15–0.2 元/kWh</b>（行业测算）。</p></div>
+          <div class="comp-row"><div class="co">电气设备商<small>配电层 · 开关柜 / 变压器</small></div><p>专线变电、园区母线分段与计量改造是每单必备的电气工程量，随园区级项目放大。</p></div>
+          <div class="comp-row"><div class="co">施耐德电气<small>配电与数字化 · 法国</small></div><p>不做电源：赚<b>园区配电、微电网控制（EcoStruxure Microgrid Advisor / Operation）与计量溯源</b>的钱，站在源荷匹配的控制层。</p></div>
+        </div></div>
+      </section>
+
+      <section>
+        <div class="sec-head"><span class="sec-no">05</span><h2>驱动与风险</h2></div>
+        <div class="grid-2">
+          <div class="card dr"><h3><span style="color:var(--green-ink)">▲</span> 三大驱动</h3><ul>
+            <li><b>消纳压力倒逼就近消纳。</b>风光装机 20.1 亿 kW、占比 48.7%（2026 年 9 月底），利用率下行，就近直供成为新增消纳通道。</li>
+            <li><b>政策体系成形。</b>单用户、多用户、价格机制三份文件齐备，江西、贵州等省细则落地，模式从概念进入可执行阶段。</li>
+            <li><b>负荷侧碳需求。</b>算力、绿色氢氨醇与出口制造需要可溯源绿电；已批项目中算力设施占超过 10%。</li>
+          </ul></div>
+          <div class="card dr risk"><h3><span style="color:var(--risk)">●</span> 三大风险</h3><ul>
+            <li><b>全周期成本账承压。</b>运营端电价优势被前期重资产与备用容量成本稀释，低负荷率项目回收期超过 15 年。</li>
+            <li><b>源荷错配的刚性约束。</b>60% 自发自用与 20% 上网上限是硬线，曲线偏离时弃电、储能增量与高价补购同步发生。</li>
+            <li><b>绿色溢价兑现不确定。</b>碳合规溢价依赖绿证机制完善与目标市场认定，出口企业的溢价账尚在测算阶段。</li>
+          </ul></div>
+        </div>
+      </section>
+
+      <section>
+        <div class="sec-head"><span class="sec-no">06</span><h2>施耐德位置</h2><span class="sec-note">收尾结论</span></div>
+        <div class="position"><div class="pos-grid">
+          <div class="pos-item"><h3>位置</h3><p>源荷之间的控制层：园区配电与母线分段、微电网控制与能量管理、计量与碳溯源。电源与专线不在业务范围内，价值在让直连系统守住比例红线、把绿电属性算清楚。</p></div>
+          <div class="pos-item"><h3>赚哪部分钱</h3><p>赚确定性的钱：中低压开关柜、变压器与配电自动化随每个园区项目配套交付；EcoStruxure Microgrid Advisor 以预测优化调度源、储、荷，直接决定自发自用比例与备用费支出。</p></div>
+          <div class="pos-item"><h3>传导链条</h3><p>省级细则落地 → 园区与算力项目批量审批 → 配电改造、储能配套与 EMS 订单；铜、银等电气材料价格上行时，开关柜与母线类产品材料成本同步承压，报价与交付节奏受材料账约束。</p></div>
+          <div class="pos-item"><h3>数字锚点</h3><div class="anchors">
+            <span class="anchor"><b class="num">105 个</b><br />已批绿电直连项目（2026 年 6 月底）</span>
+            <span class="anchor"><b class="num">≥60%</b><br />自发自用占总可用发电量下限</span>
+            <span class="anchor"><b class="num">0.05–0.1 元</b><br />园区直连每度电成本优势（测算）</span>
+            <span class="anchor"><b class="num">2027-01-07</b><br />江西多用户直连细则施行</span>
+          </div></div>
+        </div></div>
+      </section>
+    </main>
+    <footer><div class="wrap footer-in">
+      <h2>数据来源</h2>
+      <ol>
+        <li><b>国家发展改革委、国家能源局</b>《关于有序推动多用户绿电直连发展有关事项的通知》（发改能源〔2026〕688 号，2026-05-14）：多用户定义、以荷定源、自发自用 ≥60% / ≥30%（2030 年前 ≥35%）、并网型年上网电量原则上 ≤20%、优先支持算力设施与绿色氢氨醇。</li>
+        <li><b>发改能源〔2025〕650 号</b>（2025 年 5 月，单用户绿电直连）与<b>发改价格〔2025〕1192 号</b>（2025 年 9 月，就近消纳价格机制）：经政策解读与《财经》报道转引（二手引用）。</li>
+        <li><b>江西省发展改革委、江西省能源局</b>《关于有序推动多用户绿电直连发展有关事项的通知》（赣发改能源规〔2026〕740 号，2026-12-07 印发、2027-01-07 施行）：线路 ≤50 公里、接入电压 ≤220kV、配储不得独立参与市场交易、两年未开工/未投产退出，经公开解读转引（二手引用）。</li>
+        <li><b>国家能源局数据</b>（经《财经》2026-12-16 报道转引）：截至 2026 年 6 月底全国 105 个绿电直连项目完成审批、对应新能源装机 3,470 万 kW；截至 9 月底已批复算力设施项目 12 个、占比超过 10%；9 月底风光装机合计 20.1 亿 kW、占总装机 48.7%。</li>
+        <li><b>2027 年全国能源工作会议</b>（2026-12-18，国家能源局会议通稿经公开报道转引）：新型电网为「六张网」建设排头兵，鼓励民企投资微电网、新型储能、绿色燃料、绿电直连。</li>
+        <li><b>成本测算</b>（《财经》调研与引用测算，二手引用）：江苏零碳产业园 235 万 kW 装机、分级母线方案改造成本低 30%–50%、用电成本低 0.05–0.1 元/kWh（求实股份与能源基金会测算）；江苏 200MW 光伏制氢发电侧 0.327 元/kWh、负荷侧约 0.377 元/kWh、较公网低约 0.22 元/kWh；山东项目理想降本 8.58%、偏离后 3%–6%；储能平抑 0.15–0.2 元/kWh；CBAM 碳价 600 元/吨下合规溢价约 0.312 元/kWh。公网购电约 0.60 元/kWh 为本页推算。</li>
+        <li><b>Schneider Electric 官方</b>（se.com）：EcoStruxure Microgrid Advisor 为云端能源管理平台，以模型预测控制优化分布式能源与负荷调度；EcoStruxure Microgrid Operation 为微电网控制器，支持并网与孤岛运行。</li>
+        <li>未纳入本页：<b>绿电直连全国市场规模预测</b>与<b>施耐德相关业务收入</b>（未找到可直接引用的权威公开来源），不作估计；各省细则比例与流程存在差异，以项目所在地口径为准。</li>
+      </ol>
+      <p class="foot-note">产业图谱 · 第 020 期 · 2026-12-25。数字均为已发布来源的原文口径，测算值标注为测算；二手引用已在脚注注明。</p>
+    </div></footer>
+  </body>
+</html>
