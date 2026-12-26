@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>再生铜产业图谱 · 产业图谱 021</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Archivo:wght@600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --green: #3dcd58;
+        --green-deep: #0f7a2c;
+        --green-ink: #0b6b27;
+        --green-soft: #e7f9ec;
+        --bg: #f2f3f1;
+        --card: #ffffff;
+        --ink: #1c1f1c;
+        --muted: #5c665e;
+        --faint: #8a938b;
+        --line: #dde2dc;
+        --dark: #171a17;
+        --dark-2: #22261f;
+        --bar-grey: #9aa39b;
+        --bar-mid: #c9cfc8;
+        --risk: #c2410c;
+        --risk-soft: #fdf1e7;
+        --shadow: 0 1px 2px rgba(20, 30, 20, .05), 0 4px 14px rgba(20, 30, 20, .05);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --green-ink: #4fe073;
+          --green-soft: #14301c;
+          --bg: #101210;
+          --card: #1a1d1a;
+          --ink: #ecefec;
+          --muted: #a7b0a7;
+          --faint: #7d877d;
+          --line: #2c322c;
+          --bar-grey: #6d766d;
+          --bar-mid: #454c45;
+          --risk: #fb923c;
+          --risk-soft: #33200f;
+          --shadow: 0 1px 2px rgba(0,0,0,.4), 0 4px 14px rgba(0,0,0,.3);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+        font-size: 15px;
+        line-height: 1.65;
+      }
+      .num { font-family: "Archivo", "Noto Sans SC", sans-serif; font-variant-numeric: tabular-nums; letter-spacing: .01em; }
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- Header ---------- */
+      header {
+        background: var(--dark);
+        color: #f2f4f2;
+        border-bottom: 4px solid var(--green);
+      }
+      .header-in { padding: 30px 0 26px; }
+      .kicker {
+        font-family: "Archivo", sans-serif;
+        font-size: 12px; font-weight: 700;
+        letter-spacing: .28em;
+        color: var(--green);
+        margin: 0 0 12px;
+      }
+      h1 { font-size: clamp(28px, 5vw, 42px); font-weight: 900; line-height: 1.2; margin: 0 0 10px; letter-spacing: .01em; }
+      .header-sub { margin: 0; color: #b9c2b9; font-size: 14px; max-width: 720px; }
+      .header-meta { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+      .chip {
+        font-size: 12px; color: #d7ddd7;
+        border: 1px solid #3a403a; border-radius: 999px;
+        padding: 4px 12px; white-space: nowrap;
+      }
+      .chip b { color: var(--green); font-weight: 700; }
+
+      /* ---------- KPI strip ---------- */
+      .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 22px 0 6px; }
+      .kpi {
+        background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--green);
+        border-radius: 6px; padding: 16px 18px 14px; box-shadow: var(--shadow);
+      }
+      .kpi .v { font-size: clamp(24px, 3vw, 32px); font-weight: 800; line-height: 1.15; }
+      .kpi .v small { font-size: 14px; font-weight: 700; color: var(--muted); }
+      .kpi .v .up { color: var(--green-ink); font-size: 16px; font-weight: 800; }
+      .kpi .l { margin-top: 6px; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+
+      /* ---------- Sections ---------- */
+      section { margin: 34px 0 0; }
+      .sec-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px; }
+      .sec-no {
+        font-family: "Archivo", sans-serif; font-weight: 800; font-size: 13px;
+        background: var(--green); color: #0c2412;
+        padding: 3px 9px; border-radius: 4px; letter-spacing: .08em;
+      }
+      h2 { font-size: 21px; font-weight: 900; margin: 0; }
+      .sec-note { font-size: 12.5px; color: var(--faint); margin-left: auto; text-align: right; }
+      .card {
+        background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+        box-shadow: var(--shadow); padding: 20px 22px;
+      }
+      .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+      .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+      .def { font-size: 16px; line-height: 1.8; margin: 0 0 16px; }
+      .def b { color: var(--green-ink); }
+      .term h3 { margin: 0 0 6px; font-size: 15px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+      .term h3 .tag { font-family: "Archivo", sans-serif; font-size: 11px; font-weight: 700; color: var(--green-ink); background: var(--green-soft); border-radius: 4px; padding: 2px 7px; letter-spacing: .06em; }
+      .term p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.7; }
+      .term .big { font-size: 22px; font-weight: 800; color: var(--ink); }
+
+      /* ---------- Chain diagram ---------- */
+      .chain { display: grid; grid-template-columns: 1.25fr 34px 1fr 34px 1fr; align-items: stretch; }
+      .stage { display: flex; flex-direction: column; gap: 10px; }
+      .stage-title {
+        font-weight: 900; font-size: 14px; letter-spacing: .12em;
+        display: flex; align-items: center; gap: 8px; margin-bottom: 2px;
+      }
+      .stage-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+      .node {
+        border: 1px solid var(--line); border-radius: 6px; padding: 10px 13px;
+        background: var(--card); flex: 1;
+      }
+      .node h4 { margin: 0 0 3px; font-size: 14px; font-weight: 800; }
+      .node p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+      .node.se { border-color: var(--green); background: var(--green-soft); border-width: 1.5px; }
+      .node.se h4 { color: var(--green-ink); }
+      .se-badge {
+        display: inline-block; font-size: 11px; font-weight: 700; color: #0c2412;
+        background: var(--green); border-radius: 4px; padding: 1px 7px; margin-left: 6px; vertical-align: 2px;
+      }
+      .arrow { display: flex; align-items: center; justify-content: center; color: var(--green); }
+      .arrow svg { width: 26px; height: 26px; }
+      .share { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 10px; align-items: center; margin-top: 6px; font-size: 12.5px; }
+      .share .bar { height: 8px; border-radius: 4px; background: var(--green); min-width: 4px; }
+      .share .bar.g2 { background: #57a773; } .share .bar.g3 { background: #8fb996; } .share .bar.g4 { background: #c3d6c6; }
+      .share .sv { font-weight: 800; }
+
+      /* ---------- Charts ---------- */
+      .chart-title { font-size: 14px; font-weight: 800; margin: 0 0 4px; }
+      .chart-title .src { font-weight: 500; font-size: 12px; color: var(--faint); }
+      .chart-sub { font-size: 12.5px; color: var(--muted); margin: 0 0 12px; }
+      figure { margin: 0; }
+      svg text { font-family: "Noto Sans SC", "PingFang SC", sans-serif; }
+      .hbar-row { display: grid; grid-template-columns: 118px 1fr 74px; gap: 10px; align-items: center; padding: 5px 0; font-size: 13px; }
+      .hbar-row .name { font-weight: 500; }
+      .hbar-track { height: 20px; background: var(--bg); border-radius: 4px; position: relative; overflow: hidden; }
+      .hbar-fill { position: absolute; inset: 0 auto 0 0; border-radius: 4px; }
+      .hbar-fill.range::after {
+        content: ""; position: absolute; top: 0; bottom: 0; right: 0;
+        width: var(--rw, 10%); background: repeating-linear-gradient(45deg, rgba(255,255,255,.45) 0 5px, transparent 5px 10px);
+      }
+      .hbar-row .val { font-weight: 800; text-align: right; }
+      .hbar-row.hl .name { color: var(--green-ink); font-weight: 800; }
+      .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted); margin-top: 10px; }
+      .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+
+      .verdict {
+        margin-top: 14px; background: var(--dark); color: #eef2ee; border-radius: 8px;
+        padding: 22px 24px; border-left: 5px solid var(--green);
+      }
+      .verdict .vrow { display: flex; flex-wrap: wrap; gap: 18px 44px; margin-bottom: 14px; }
+      .verdict .stat .v { font-size: 26px; font-weight: 800; color: #fff; }
+      .verdict .stat .v em { font-style: normal; color: var(--green); font-size: 15px; font-weight: 700; }
+      .verdict .stat .l { font-size: 12.5px; color: #aeb8ae; }
+      .verdict .punch { font-size: clamp(19px, 3vw, 25px); font-weight: 900; margin: 0; line-height: 1.45; }
+      .verdict .punch span { color: var(--green); }
+      .meaning { margin-top: 14px; font-size: 14px; line-height: 1.8; background: var(--green-soft); border-radius: 8px; padding: 16px 20px; }
+      .meaning b { color: var(--green-ink); }
+
+      /* ---------- Competition ---------- */
+      .comp { display: flex; flex-direction: column; }
+      .comp-row {
+        display: grid; grid-template-columns: 150px 1fr; gap: 6px 18px;
+        padding: 13px 16px; border-bottom: 1px solid var(--line); align-items: baseline;
+      }
+      .comp-row:last-child { border-bottom: none; }
+      .comp-row .co { font-weight: 900; font-size: 15.5px; }
+      .comp-row .co small { display: block; font-weight: 500; font-size: 12px; color: var(--muted); margin-top: 2px; }
+      .comp-row p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.65; }
+      .comp-row p b { color: var(--ink); font-weight: 700; }
+      .comp-row.first { background: var(--green-soft); border-radius: 6px; border-bottom-color: transparent; }
+      .comp-row.first .co { color: var(--green-ink); }
+
+      /* ---------- Drivers & risks ---------- */
+      .dr h3 { margin: 0 0 10px; font-size: 15px; font-weight: 900; display: flex; align-items: center; gap: 8px; }
+      .dr ul { list-style: none; margin: 0; padding: 0; }
+      .dr li { padding: 10px 0 10px 22px; position: relative; font-size: 13.5px; line-height: 1.7; color: var(--muted); border-top: 1px dashed var(--line); }
+      .dr li:first-of-type { border-top: none; padding-top: 2px; }
+      .dr li b { color: var(--ink); }
+      .dr li::before { content: ""; position: absolute; left: 2px; top: 17px; width: 8px; height: 8px; border-radius: 2px; background: var(--green); }
+      .dr li:first-of-type::before { top: 9px; }
+      .dr.risk li::before { background: var(--risk); border-radius: 50%; }
+      .dr.risk { background: var(--card); }
+      .src-inline { color: var(--faint); font-size: 12px; }
+
+      /* ---------- Schneider position ---------- */
+      .position { border: 1.5px solid var(--green); border-radius: 8px; background: var(--card); box-shadow: var(--shadow); padding: 22px 24px; }
+      .pos-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; }
+      .pos-item h3 { margin: 0 0 5px; font-size: 13px; font-weight: 900; color: var(--green-ink); letter-spacing: .06em; }
+      .pos-item p { margin: 0; font-size: 14px; line-height: 1.75; }
+      .pos-item .anchors { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+      .anchor { background: var(--green-soft); border-radius: 6px; padding: 8px 12px; font-size: 12.5px; line-height: 1.5; }
+      .anchor b { font-size: 15px; }
+
+      /* ---------- Footer ---------- */
+      footer { margin-top: 44px; background: var(--dark); color: #c6cec6; }
+      .footer-in { padding: 28px 0 34px; }
+      footer h2 { color: #fff; font-size: 15px; margin-bottom: 12px; }
+      footer ol { margin: 0; padding-left: 20px; font-size: 12px; line-height: 1.75; color: #9aa79a; }
+      footer ol li { margin-bottom: 7px; }
+      footer ol b { color: #d5dcd5; font-weight: 700; }
+      .foot-note { margin-top: 18px; padding-top: 14px; border-top: 1px solid #333833; font-size: 12px; color: #7e8a7e; }
+
+      /* ---------- Responsive ---------- */
+      @media (max-width: 900px) {
+        .kpis { grid-template-columns: 1fr 1fr; }
+        .grid-3 { grid-template-columns: 1fr; }
+        .grid-2, .pos-grid { grid-template-columns: 1fr; }
+        .chain { grid-template-columns: 1fr; }
+        .arrow { transform: rotate(90deg); padding: 2px 0; }
+        .comp-row { grid-template-columns: 1fr; gap: 2px; }
+        .sec-note { display: none; }
+        .hbar-row { grid-template-columns: 96px 1fr 64px; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap header-in">
+        <p class="kicker">NOMI · FINANCE DAILY — 产业图谱 · 021</p>
+        <h1>再生铜产业图谱</h1>
+        <p class="header-sub">2026 年 12 月 16 日 Mysteel 盘点：1–10 月中国再生铜进口 209.92 万吨、同比增 10.74%，全年有望突破 250 万吨；同年铜精矿长单加工费降至 0 美元/干吨。矿端越紧，废铜越像第二座矿山。这一期看清：再生铜从哪里来、成本账怎么算、电气制造站在链上哪个位置。</p>
+        <div class="header-meta">
+          <span class="chip">栏目 <b>产业图谱</b></span>
+          <span class="chip">期号 <b>第 021 期</b></span>
+          <span class="chip">日期 <b>2026-12-26</b></span>
+          <span class="chip">视角 <b>成本结构 × 产业链</b></span>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="kpis">
+        <div class="kpi"><div class="v num">209.92<small> 万吨 · +10.74%</small></div><div class="l">2026 年 1–10 月中国铜废碎料进口量，同比增速；金属量 176.92 万吨（海关数据，经 Mysteel 转引）</div></div>
+        <div class="kpi"><div class="v num">0<small> 美元/干吨</small></div><div class="l">2026 年铜精矿长单加工费 TC，2025 年为 21.25 美元/干吨（Mysteel 2026-12-16）</div></div>
+        <div class="kpi"><div class="v num">535<small> 万吨 · 18.7%</small></div><div class="l">2025 年全球二次精炼铜产量及占全球精炼铜比重（ICSG《Statistical Yearbook 2026》，经行业媒体转引）</div></div>
+        <div class="kpi"><div class="v num">&gt;10<small> 万吨/年</small></div><div class="l">施耐德电气年铜采购量量级，合作方向含负责任采购、可回收含量与铜回收计划（Glencore 合作公开报道）</div></div>
+      </div>
+
+      <section>
+        <div class="sec-head"><span class="sec-no">01</span><h2>名词解释</h2><span class="sec-note">先把概念说清，再看链与钱</span></div>
+        <div class="card">
+          <p class="def"><b>再生铜</b>：以<b>废铜</b>为原料，经分选、熔炼、精炼或直接熔铸重新进入制造的铜。它与原生铜的化学性能一致，差别在原料来源与成本构成——省去采矿、选矿与大部分冶炼环节，<b>价格锚仍是电解铜</b>，折价部分叫精废价差。</p>
+          <div class="grid-3">
+            <div class="term"><h3>新废与旧废 <span class="tag">来源</span></h3><p>新废来自制造边角料，成分干净、可直接熔铸；旧废来自报废电缆、电机、建筑与家电，品位杂、需冶炼提纯。2025 年国内旧废金属量 220.2 万吨、新废 50.08 万吨（SMM）。</p></div>
+            <div class="term"><h3>精废价差 <span class="tag">定价</span></h3><p>电解铜价减废铜价的差额，是回收与加工环节的毛利空间。2026 年年内中枢约 4,000–6,000 元/吨，Mysteel 预计后续回落至 1,000–3,000 元/吨。</p></div>
+            <div class="term"><h3>反向开票与票点 <span class="tag">税务</span></h3><p>回收企业向自然人收购废料时反向开具发票的制度安排。票点即含票成本溢价，2026 年由年初 7.5% 升至 5–10 月 15.8%、12 月约 15%（Mysteel 跟踪）。</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="sec-head"><span class="sec-no">02</span><h2>产业链图</h2><span class="sec-note">绿色节点 = 施耐德所在环节</span></div>
+        <div class="card"><div class="chain">
+          <div class="stage"><div class="stage-title">上游 · 废铜来源</div>
+            <div class="node"><h4>国内回收网络</h4><p>2025 年国内再生铜原料金属量 270 万吨、同比增 6%（SMM）；政策方向为大型废铜回收基地与集聚区</p></div>
+            <div class="node"><h4>进口废铜与中间品</h4><p>2026 年 1–10 月进口 209.92 万吨；阳极铜与废铜锭合计进口 115.73 万吨，结构向多元组合转型</p></div>
+            <div class="node"><h4>来源地洗牌</h4><p>2026 年 1–10 月泰国 35.18 万吨居首、日本 31.87 万吨，美国仅约 1.62 万吨（海关数据，经 Mysteel 转引）</p></div>
+            <div class="node"><h4>制造端边角料</h4><p>铜杆、线缆、母线与电气制造的新废，成分可控、回炉路径最短</p></div>
+          </div>
+          <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12h15m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="stage"><div class="stage-title">中游 · 冶炼与加工</div>
+            <div class="node"><h4>再生冶炼（阳极 / 粗铜）</h4><p>2025 年流向冶炼端金属量 214 万吨、占消费 40.3%（SMM）；2026 年再生阳极产量预计约 247 万吨（Mysteel 平衡表）</p></div>
+            <div class="node"><h4>直接加工（铜杆 / 铜材）</h4><p>2025 年流向加工端金属量 316.4 万吨、占 59.7%（SMM）；高品位废铜直接熔铸，跳过电解精炼</p></div>
+            <div class="node se"><h4>电气制造用铜 ★<span class="se-badge">施耐德位置</span></h4><p>母线、触头、线圈与连接件的铜材采购方：年采购量超过 10 万吨，再生含量与可回收设计进入采购标准</p></div>
+            <div class="node se"><h4>回收闭环与再制造 ★<span class="se-badge">施耐德位置</span></h4><p>断路器等产品回收、翻新与铜及电子废弃物回收计划，把售后存量变成原料来源</p></div>
+          </div>
+          <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12h15m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="stage"><div class="stage-title">下游 · 用铜行业</div>
+            <div class="node"><h4>电力与电网设备</h4><p>变压器、开关柜、母线槽与电缆：铜是导电功能件，材料成本随铜价直接传导</p></div>
+            <div class="node"><h4>新能源与数据中心</h4><p>光伏、储能、充电与 AI 数据中心配电扩容，拉动铜需求与废铜回收价值同步上行</p></div>
+            <div class="node"><h4>建筑与家电</h4><p>存量更新与以旧换新释放旧废，是国内回收增量的政策抓手</p></div>
+            <div class="node"><h4>需求特征</h4><p>买方同时买三样东西：导电性能、供货确定性、碳足迹——再生铜的溢价来自后两项。</p></div>
+          </div>
+        </div></div>
+      </section>
+
+      <section>
+        <div class="sec-head"><span class="sec-no">03</span><h2>成本结构</h2><span class="sec-note">钱的大头在哪里，决定了定价权在哪里</span></div>
+        <div class="grid-2">
+          <div class="card">
+            <p class="chart-title">图 A · 废铜流向：冶炼 vs 直接加工 <span class="src">SMM 2025 年中国废铜消费结构</span></p>
+            <p class="chart-sub">六成废铜不进电解槽、直接熔铸成材——省掉的精炼环节就是再生路线的成本优势来源。</p>
+            <div class="hbar-row hl"><span class="name">直接加工端</span><span class="hbar-track"><span class="hbar-fill" style="width:100%;background:#3dcd58"></span></span><span class="val num">316.4 万吨</span></div>
+            <div class="hbar-row"><span class="name">冶炼端</span><span class="hbar-track"><span class="hbar-fill" style="width:68%;background:var(--bar-grey)"></span></span><span class="val num">214 万吨</span></div>
+            <div class="legend"><span>占比分别为 59.7% 与 40.3%（金属量口径，SMM）；冶炼端占比持续提升，反映矿端紧张下冶炼厂抢废铜补原料</span></div>
+          </div>
+          <div class="card">
+            <p class="chart-title">图 B · 票点：含票成本一年翻倍 <span class="src">Mysteel 跟踪，2026 年</span></p>
+            <p class="chart-sub">反向开票限额落地后，国内含票废铜变贵，进口带票货源的制度溢价随之抬升。</p>
+            <div class="hbar-row"><span class="name">2025 年同期</span><span class="hbar-track"><span class="hbar-fill" style="width:41%;background:var(--bar-grey)"></span></span><span class="val num">6.5%</span></div>
+            <div class="hbar-row"><span class="name">2026 年年初</span><span class="hbar-track"><span class="hbar-fill" style="width:47%;background:var(--bar-grey)"></span></span><span class="val num">7.5%</span></div>
+            <div class="hbar-row hl"><span class="name">2026 年 5–10 月</span><span class="hbar-track"><span class="hbar-fill" style="width:100%;background:#3dcd58"></span></span><span class="val num">15.8%</span></div>
+            <div class="hbar-row"><span class="name">2026 年 12 月</span><span class="hbar-track"><span class="hbar-fill" style="width:95%;background:var(--bar-grey)"></span></span><span class="val num">约 15%</span></div>
+          </div>
+        </div>
+        <div class="card" style="margin-top:14px">
+          <p class="chart-title">图 C · 价格锚与价差空间 <span class="src">Mysteel 2026-12-16（二手引用）</span></p>
+          <p class="chart-sub">光亮铜年均价约 90,900 元/吨、同比涨约 23.29%；精废价差中枢年内 4,000–6,000 元/吨，预计回落至 1,000–3,000 元/吨——价差收窄意味着回收环节毛利被铜价与票点两头挤压。</p>
+          <div class="grid-2"><div>
+            <div class="hbar-row hl"><span class="name">光亮铜年均价</span><span class="hbar-track"><span class="hbar-fill" style="width:97%;background:#3dcd58"></span></span><span class="val num">约 90,900 元</span></div>
+            <div class="hbar-row"><span class="name">年内高点</span><span class="hbar-track"><span class="hbar-fill" style="width:100%;background:var(--bar-grey)"></span></span><span class="val num">93,900 元</span></div>
+          </div><div>
+            <div class="hbar-row"><span class="name">年初价</span><span class="hbar-track"><span class="hbar-fill" style="width:92%;background:var(--bar-grey)"></span></span><span class="val num">86,600 元</span></div>
+            <div class="hbar-row"><span class="name">年末价（附近）</span><span class="hbar-track"><span class="hbar-fill" style="width:85%;background:var(--bar-grey)"></span></span><span class="val num">约 80,000 元</span></div>
+          </div></div>
+        </div>
+        <div class="verdict">
+          <div class="vrow">
+            <div class="stat"><div class="v num">约 250 <em>万吨+</em></div><div class="l">2026 年中国再生铜进口量预计值，较 2025 年约 234 万吨增长约 8%（Mysteel 预计）</div></div>
+            <div class="stat"><div class="v num">3.8% <em>年均增速</em></div><div class="l">2016–2025 年全球二次精炼铜产量复合增速，约为原生铜增速的两倍（ICSG）</div></div>
+            <div class="stat"><div class="v num">265–270 <em>万吨</em></div><div class="l">2027 年中国再生铜进口量预计区间，增速回落至 4%–5%（Mysteel 预计）</div></div>
+          </div>
+          <p class="punch">再生铜便宜的不是金属本身，是省掉采矿与精炼的环节；<span>铜价越高、矿越紧，废铜的折价空间反而被抢窄。</span></p>
+        </div>
+        <p class="meaning"><b>成本结构含义：</b>再生铜成本 = 电解铜价格锚 − 精废价差 + 票点与合规成本 + 分选熔铸费用。2026 年三股力量同向挤压加工毛利：铜价高位抬升原料占用、票点翻倍推高含票成本、冶炼厂入场抢料收窄精废价差。能耗账是另一面：直接熔铸干净废铜的能耗约为原生路线的 10%–15%（行业通用口径，路线差异大），碳足迹优势真实存在，但变现依赖客户碳核算与再生含量认证。价值分配上，回收网络与合规票据拿走稀缺性溢价，冶炼与加工赚薄价差，下游电气制造为供货确定性与低碳属性付费。</p>
+      </section>
+
+      <section>
+        <div class="sec-head"><span class="sec-no">04</span><h2>竞争格局</h2><span class="sec-note">主要玩家 · 一行定位 + 一个事实</span></div>
+        <div class="card" style="padding:8px 6px"><div class="comp">
+          <div class="comp-row first"><div class="co">政策与税务<small>规则层 · 中国</small></div><p>《铜产业高质量发展实施方案（2025—2027 年）》提出大型废铜回收基地、集约化高值化；反向开票限额把票点推至 <b>15% 上下</b>。</p></div>
+          <div class="comp-row"><div class="co">矿铜冶炼企业<small>原料替代 · 大型冶炼厂</small></div><p>长单 TC 降至 <b>0 美元/干吨</b>后，废铜成为冶炼端刚需替代原料；2026 年再生阳极产量预计约 <b>247 万吨</b>。</p></div>
+          <div class="comp-row"><div class="co">回收与加工企业<small>分选熔铸 · 区域集聚</small></div><p>加工端承接 <b>59.7%</b> 的废铜消费（2025 年，SMM）；含票成本与精废价差决定开工率，2026 年再生铜杆开工偏低。</p></div>
+          <div class="comp-row"><div class="co">进口贸易与来源国<small>货源层 · 泰国 / 日本 / 欧洲</small></div><p>泰国、日本成前两大来源；欧盟废物运输条例、美国本土留存要求等出口管制覆盖进口量四成以上来源地（Mysteel）。</p></div>
+          <div class="comp-row"><div class="co">全球矿企与回收商<small>循环合作 · Glencore 等</small></div><p>矿企向下游延伸负责任采购与回收闭环，与电气制造商签铜供应与回收合作。</p></div>
+          <div class="comp-row"><div class="co">施耐德电气<small>用铜方与闭环方 · 法国</small></div><p>年铜采购<b>超过 10 万吨</b>；与 Glencore 合作负责任采购、可回收含量与铜及电子废弃物回收，产品端推回收翻新。</p></div>
+        </div></div>
+      </section>
+
+      <section>
+        <div class="sec-head"><span class="sec-no">05</span><h2>驱动与风险</h2></div>
+        <div class="grid-2">
+          <div class="card dr"><h3><span style="color:var(--green-ink)">▲</span> 三大驱动</h3><ul>
+            <li><b>矿端结构性紧张。</b>长单 TC 归零、现货 TC 深度负值，冶炼产能与铜精矿供给失衡，再生原料从补充变成刚需。</li>
+            <li><b>电气化需求拉动。</b>电网、新能源与 AI 数据中心配电扩容推高铜需求，中国精炼铜消费占全球约 59%（ICSG 2025 年口径）。</li>
+            <li><b>政策与碳账双推。</b>铜产业方案支持回收基地与优质再生原料进口；低碳与再生含量进入下游采购标准。</li>
+          </ul></div>
+          <div class="card dr risk"><h3><span style="color:var(--risk)">●</span> 三大风险</h3><ul>
+            <li><b>海外货源系统性收紧。</b>欧盟、美国、泰国、韩国等出口管制集中落地，2027 年进口增速预计回落至 4%–5%。</li>
+            <li><b>票点与合规成本高企。</b>票点 15% 上下长期化，国内含票货源偏紧，小回收主体规范化转型承压。</li>
+            <li><b>价差收窄挤压加工毛利。</b>精废价差中枢预计由 4,000–6,000 元/吨回落至 1,000–3,000 元/吨，套利与开工空间同步收缩。</li>
+          </ul></div>
+        </div>
+      </section>
+
+      <section>
+        <div class="sec-head"><span class="sec-no">06</span><h2>施耐德位置</h2><span class="sec-note">收尾结论</span></div>
+        <div class="position"><div class="pos-grid">
+          <div class="pos-item"><h3>位置</h3><p>链条的用铜端与闭环端：母线、触头、线圈等功能件的铜材采购方，同时以产品回收翻新与铜回收计划把存量设备变回原料。不做冶炼，价值在采购标准、再生含量与可回收设计。</p></div>
+          <div class="pos-item"><h3>赚哪部分钱</h3><p>赚确定性与碳账的钱：负责任采购锁定供货与可回收含量，翻新业务延长产品寿命并回收铜材；对矿企客户输出自动化与能源管理，形成铜供应与数字化服务的双向合作。</p></div>
+          <div class="pos-item"><h3>传导链条</h3><p>铜精矿紧张 → TC 归零、铜价高位 → 废铜抢料、精废价差收窄、票点抬升 → 铜材采购成本与报价节奏承压；再生含量与回收闭环成为对冲材料账与碳账的共同抓手。</p></div>
+          <div class="pos-item"><h3>数字锚点</h3><div class="anchors">
+            <span class="anchor"><b class="num">209.92 万吨</b><br />2026 年 1–10 月再生铜进口</span>
+            <span class="anchor"><b class="num">0 美元/干吨</b><br />2026 年铜精矿长单 TC</span>
+            <span class="anchor"><b class="num">18.7%</b><br />全球二次精炼铜占比（2025 年）</span>
+            <span class="anchor"><b class="num">&gt;10 万吨/年</b><br />施耐德年铜采购量级</span>
+          </div></div>
+        </div></div>
+      </section>
+    </main>
+    <footer><div class="wrap footer-in">
+      <h2>数据来源</h2>
+      <ol>
+        <li><b>Mysteel《2026 年再生铜进口量超预期增长 预计 2027 年仍是增长预期》</b>（2026-12-16，经公开资讯站转引，二手引用）：2026 年 1–10 月铜废碎料进口 209.92 万吨、同比增 10.74%、金属量 176.92 万吨，全年预计突破 250 万吨；长单 TC 0 美元/干吨（2025 年 21.25）；光亮铜年均约 90,900 元/吨、同比涨约 23.29%；票点 7.5%→15.8%→约 15%；精废价差 4,000–6,000 元/吨预计回落至 1,000–3,000 元/吨；来源地泰国 35.18 万吨、日本 31.87 万吨、美国约 1.62 万吨；阳极铜与废铜锭合计进口 115.73 万吨；再生阳极产量预计约 247 万吨；2027 年进口预计 265–270 万吨、增速 4%–5%。</li>
+        <li><b>SMM《China's 2025 Copper Scrap Market Landscape》</b>：2025 年中国铜废碎料进口 234.27 万吨、同比增 4.1%；国内再生原料金属量 270 万吨、同比增 6%（旧废 220.2 万吨、新废 50.08 万吨）；消费结构冶炼端 214 万吨占 40.3%、加工端 316.4 万吨占 59.7%。</li>
+        <li><b>ICSG《Statistical Yearbook 2026》</b>（2026-12-10 发布，经行业媒体转引，二手引用）：2025 年全球二次精炼铜 535 万吨、占全球精炼铜 18.7%，2016–2025 年复合增速 3.8%；中国精炼铜产量占全球约 48%、消费占约 59%。</li>
+        <li><b>工业和信息化部等十一部门</b>《铜产业高质量发展实施方案（2025—2027 年）》（2025-01-21 印发）：到 2027 年国内铜矿资源量力争增长 5%–10%、再生铜回收利用水平进一步提高；支持大型废铜回收基地与产业集聚区，落实再生铜原料进口政策。</li>
+        <li><b>Schneider Electric 与 Glencore 合作</b>（公开报道转引，二手引用）：施耐德年铜采购超过 10 万吨，直接采购负责任来源、含可回收含量的原料供欧洲工厂，并规划铜及电子废弃物回收计划；施耐德同时向 Glencore 输出自动化、数字化与电气化技术。</li>
+        <li><b>Schneider Electric 官方</b>（se.com）：世界经济论坛与麦肯锡 Circularity Lighthouse 认定，循环路径含生态设计、废弃物资源化站点与全球翻新中心网络，MasterPact MTZ 断路器回收翻新为代表案例。</li>
+        <li><b>能耗口径</b>：直接熔铸干净废铜能耗约为原生路线的 10%–15%、低品位废铜冶炼精炼路线节能幅度差异大，为行业通用口径（二手引用），本页只作区间表述，不作单点碳排承诺。</li>
+        <li>未纳入本页：<b>再生铜全国产量单点值</b>（不同口径差异大，未找到可直接引用的权威统一来源）与<b>施耐德再生铜含量占比</b>（未找到公开披露），不作估计。</li>
+      </ol>
+      <p class="foot-note">产业图谱 · 第 021 期 · 2026-12-26。数字均为已发布来源的原文口径，预计值为来源机构预计；二手引用已在脚注注明。</p>
+    </div></footer>
+  </body>
+</html>
