@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>变压器产业图谱 · 产业图谱 022</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Archivo:wght@600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --green: #3dcd58;
+        --green-deep: #0f7a2c;
+        --green-ink: #0b6b27;
+        --green-soft: #e7f9ec;
+        --bg: #f2f3f1;
+        --card: #ffffff;
+        --ink: #1c1f1c;
+        --muted: #5c665e;
+        --faint: #8a938b;
+        --line: #dde2dc;
+        --dark: #171a17;
+        --dark-2: #22261f;
+        --bar-grey: #9aa39b;
+        --bar-mid: #c9cfc8;
+        --risk: #c2410c;
+        --risk-soft: #fdf1e7;
+        --shadow: 0 1px 2px rgba(20, 30, 20, .05), 0 4px 14px rgba(20, 30, 20, .05);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --green-ink: #4fe073;
+          --green-soft: #14301c;
+          --bg: #101210;
+          --card: #1a1d1a;
+          --ink: #ecefec;
+          --muted: #a7b0a7;
+          --faint: #7d877d;
+          --line: #2c322c;
+          --bar-grey: #6d766d;
+          --bar-mid: #454c45;
+          --risk: #fb923c;
+          --risk-soft: #33200f;
+          --shadow: 0 1px 2px rgba(0,0,0,.4), 0 4px 14px rgba(0,0,0,.3);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+        font-size: 15px;
+        line-height: 1.65;
+      }
+      .num { font-family: "Archivo", "Noto Sans SC", sans-serif; font-variant-numeric: tabular-nums; letter-spacing: .01em; }
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- Header ---------- */
+      header {
+        background: var(--dark);
+        color: #f2f4f2;
+        border-bottom: 4px solid var(--green);
+      }
+      .header-in { padding: 30px 0 26px; }
+      .kicker {
+        font-family: "Archivo", sans-serif;
+        font-size: 12px; font-weight: 700;
+        letter-spacing: .28em;
+        color: var(--green);
+        margin: 0 0 12px;
+      }
+      h1 { font-size: clamp(28px, 5vw, 42px); font-weight: 900; line-height: 1.2; margin: 0 0 10px; letter-spacing: .01em; }
+      .header-sub { margin: 0; color: #b9c2b9; font-size: 14px; max-width: 720px; }
+      .header-meta { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+      .chip {
+        font-size: 12px; color: #d7ddd7;
+        border: 1px solid #3a403a; border-radius: 999px;
+        padding: 4px 12px; white-space: nowrap;
+      }
+      .chip b { color: var(--green); font-weight: 700; }
+
+      /* ---------- KPI strip ---------- */
+      .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 22px 0 6px; }
+      .kpi {
+        background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--green);
+        border-radius: 6px; padding: 16px 18px 14px; box-shadow: var(--shadow);
+      }
+      .kpi .v { font-size: clamp(24px, 3vw, 32px); font-weight: 800; line-height: 1.15; }
+      .kpi .v small { font-size: 14px; font-weight: 700; color: var(--muted); }
+      .kpi .v .up { color: var(--green-ink); font-size: 16px; font-weight: 800; }
+      .kpi .l { margin-top: 6px; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+
+      /* ---------- Sections ---------- */
+      section { margin: 34px 0 0; }
+      .sec-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px; }
+      .sec-no {
+        font-family: "Archivo", sans-serif; font-weight: 800; font-size: 13px;
+        background: var(--green); color: #0c2412;
+        padding: 3px 9px; border-radius: 4px; letter-spacing: .08em;
+      }
+      h2 { font-size: 21px; font-weight: 900; margin: 0; }
+      .sec-note { font-size: 12.5px; color: var(--faint); margin-left: auto; text-align: right; }
+      .card {
+        background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+        box-shadow: var(--shadow); padding: 20px 22px;
+      }
+      .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+      .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+      .def { font-size: 16px; line-height: 1.8; margin: 0 0 16px; }
+      .def b { color: var(--green-ink); }
+      .term h3 { margin: 0 0 6px; font-size: 15px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+      .term h3 .tag { font-family: "Archivo", sans-serif; font-size: 11px; font-weight: 700; color: var(--green-ink); background: var(--green-soft); border-radius: 4px; padding: 2px 7px; letter-spacing: .06em; }
+      .term p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.7; }
+      .term .big { font-size: 22px; font-weight: 800; color: var(--ink); }
+
+      /* ---------- Chain diagram ---------- */
+      .chain { display: grid; grid-template-columns: 1.25fr 34px 1fr 34px 1fr; align-items: stretch; }
+      .stage { display: flex; flex-direction: column; gap: 10px; }
+      .stage-title {
+        font-weight: 900; font-size: 14px; letter-spacing: .12em;
+        display: flex; align-items: center; gap: 8px; margin-bottom: 2px;
+      }
+      .stage-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+      .node {
+        border: 1px solid var(--line); border-radius: 6px; padding: 10px 13px;
+        background: var(--card); flex: 1;
+      }
+      .node h4 { margin: 0 0 3px; font-size: 14px; font-weight: 800; }
+      .node p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+      .node.se { border-color: var(--green); background: var(--green-soft); border-width: 1.5px; }
+      .node.se h4 { color: var(--green-ink); }
+      .se-badge {
+        display: inline-block; font-size: 11px; font-weight: 700; color: #0c2412;
+        background: var(--green); border-radius: 4px; padding: 1px 7px; margin-left: 6px; vertical-align: 2px;
+      }
+      .arrow { display: flex; align-items: center; justify-content: center; color: var(--green); }
+      .arrow svg { width: 26px; height: 26px; }
+      .share { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 10px; align-items: center; margin-top: 6px; font-size: 12.5px; }
+      .share .bar { height: 8px; border-radius: 4px; background: var(--green); min-width: 4px; }
+      .share .bar.g2 { background: #57a773; } .share .bar.g3 { background: #8fb996; } .share .bar.g4 { background: #c3d6c6; }
+      .share .sv { font-weight: 800; }
+
+      /* ---------- Charts ---------- */
+      .chart-title { font-size: 14px; font-weight: 800; margin: 0 0 4px; }
+      .chart-title .src { font-weight: 500; font-size: 12px; color: var(--faint); }
+      .chart-sub { font-size: 12.5px; color: var(--muted); margin: 0 0 12px; }
+      figure { margin: 0; }
+      svg text { font-family: "Noto Sans SC", "PingFang SC", sans-serif; }
+      .hbar-row { display: grid; grid-template-columns: 118px 1fr 74px; gap: 10px; align-items: center; padding: 5px 0; font-size: 13px; }
+      .hbar-row .name { font-weight: 500; }
+      .hbar-track { height: 20px; background: var(--bg); border-radius: 4px; position: relative; overflow: hidden; }
+      .hbar-fill { position: absolute; inset: 0 auto 0 0; border-radius: 4px; }
+      .hbar-fill.range::after {
+        content: ""; position: absolute; top: 0; bottom: 0; right: 0;
+        width: var(--rw, 10%); background: repeating-linear-gradient(45deg, rgba(255,255,255,.45) 0 5px, transparent 5px 10px);
+      }
+      .hbar-row .val { font-weight: 800; text-align: right; }
+      .hbar-row.hl .name { color: var(--green-ink); font-weight: 800; }
+      .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted); margin-top: 10px; }
+      .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+
+      .verdict {
+        margin-top: 14px; background: var(--dark); color: #eef2ee; border-radius: 8px;
+        padding: 22px 24px; border-left: 5px solid var(--green);
+      }
+      .verdict .vrow { display: flex; flex-wrap: wrap; gap: 18px 44px; margin-bottom: 14px; }
+      .verdict .stat .v { font-size: 26px; font-weight: 800; color: #fff; }
+      .verdict .stat .v em { font-style: normal; color: var(--green); font-size: 15px; font-weight: 700; }
+      .verdict .stat .l { font-size: 12.5px; color: #aeb8ae; }
+      .verdict .punch { font-size: clamp(19px, 3vw, 25px); font-weight: 900; margin: 0; line-height: 1.45; }
+      .verdict .punch span { color: var(--green); }
+      .meaning { margin-top: 14px; font-size: 14px; line-height: 1.8; background: var(--green-soft); border-radius: 8px; padding: 16px 20px; }
+      .meaning b { color: var(--green-ink); }
+
+      /* ---------- Competition ---------- */
+      .comp { display: flex; flex-direction: column; }
+      .comp-row {
+        display: grid; grid-template-columns: 150px 1fr; gap: 6px 18px;
+        padding: 13px 16px; border-bottom: 1px solid var(--line); align-items: baseline;
+      }
+      .comp-row:last-child { border-bottom: none; }
+      .comp-row .co { font-weight: 900; font-size: 15.5px; }
+      .comp-row .co small { display: block; font-weight: 500; font-size: 12px; color: var(--muted); margin-top: 2px; }
+      .comp-row p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.65; }
+      .comp-row p b { color: var(--ink); font-weight: 700; }
+      .comp-row.first { background: var(--green-soft); border-radius: 6px; border-bottom-color: transparent; }
+      .comp-row.first .co { color: var(--green-ink); }
+
+      /* ---------- Drivers & risks ---------- */
+      .dr h3 { margin: 0 0 10px; font-size: 15px; font-weight: 900; display: flex; align-items: center; gap: 8px; }
+      .dr ul { list-style: none; margin: 0; padding: 0; }
+      .dr li { padding: 10px 0 10px 22px; position: relative; font-size: 13.5px; line-height: 1.7; color: var(--muted); border-top: 1px dashed var(--line); }
+      .dr li:first-of-type { border-top: none; padding-top: 2px; }
+      .dr li b { color: var(--ink); }
+      .dr li::before { content: ""; position: absolute; left: 2px; top: 17px; width: 8px; height: 8px; border-radius: 2px; background: var(--green); }
+      .dr li:first-of-type::before { top: 9px; }
+      .dr.risk li::before { background: var(--risk); border-radius: 50%; }
+      .dr.risk { background: var(--card); }
+      .src-inline { color: var(--faint); font-size: 12px; }
+
+      /* ---------- Schneider position ---------- */
+      .position { border: 1.5px solid var(--green); border-radius: 8px; background: var(--card); box-shadow: var(--shadow); padding: 22px 24px; }
+      .pos-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; }
+      .pos-item h3 { margin: 0 0 5px; font-size: 13px; font-weight: 900; color: var(--green-ink); letter-spacing: .06em; }
+      .pos-item p { margin: 0; font-size: 14px; line-height: 1.75; }
+      .pos-item .anchors { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+      .anchor { background: var(--green-soft); border-radius: 6px; padding: 8px 12px; font-size: 12.5px; line-height: 1.5; }
+      .anchor b { font-size: 15px; }
+
+      /* ---------- Footer ---------- */
+      footer { margin-top: 44px; background: var(--dark); color: #c6cec6; }
+      .footer-in { padding: 28px 0 34px; }
+      footer h2 { color: #fff; font-size: 15px; margin-bottom: 12px; }
+      footer ol { margin: 0; padding-left: 20px; font-size: 12px; line-height: 1.75; color: #9aa79a; }
+      footer ol li { margin-bottom: 7px; }
+      footer ol b { color: #d5dcd5; font-weight: 700; }
+      .foot-note { margin-top: 18px; padding-top: 14px; border-top: 1px solid #333833; font-size: 12px; color: #7e8a7e; }
+
+      /* ---------- Responsive ---------- */
+      @media (max-width: 900px) {
+        .kpis { grid-template-columns: 1fr 1fr; }
+        .grid-3 { grid-template-columns: 1fr; }
+        .grid-2, .pos-grid { grid-template-columns: 1fr; }
+        .chain { grid-template-columns: 1fr; }
+        .arrow { transform: rotate(90deg); padding: 2px 0; }
+        .comp-row { grid-template-columns: 1fr; gap: 2px; }
+        .sec-note { display: none; }
+        .hbar-row { grid-template-columns: 96px 1fr 64px; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap header-in">
+        <p class="kicker">NOMI · FINANCE DAILY — 产业图谱 · 022</p>
+        <h1>变压器产业图谱</h1>
+        <p class="header-sub">2026 年 12 月，约翰斯·霍普金斯大学电网设备研究经 Utility Dive 报道再次成为热点：高需求情景下，美国 2030 年变压器缺口接近 15%，铜在 2027 年率先成为约束。IEA 此前调查显示，大型电力变压器采购周期最长达 4 年、价格较 2019 年实际上涨约 75%。这一期看清：这台百年设备贵在哪里、卡在哪里、电气制造站在链上哪个位置。</p>
+        <div class="header-meta">
+          <span class="chip">栏目 <b>产业图谱</b></span>
+          <span class="chip">期号 <b>第 022 期</b></span>
+          <span class="chip">日期 <b>2026-12-27</b></span>
+          <span class="chip">视角 <b>成本结构 × 产业链</b></span>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="kpis">
+        <div class="kpi"><div class="v num">最长 4<small> 年</small></div><div class="l">大型电力变压器采购周期，平均交期较 2021 年近乎翻倍（IEA 行业调查，2025-02）</div></div>
+        <div class="kpi"><div class="v num">+75<small>%</small></div><div class="l">电力变压器价格较 2019 年的实际涨幅，电缆价格同期近乎翻倍（IEA）</div></div>
+        <div class="kpi"><div class="v num">646<small> 亿元 · +36%</small></div><div class="l">2025 年中国变压器出口额及同比，单台均价升至 20.5 万元（海关数据，经公开报道转引）</div></div>
+        <div class="kpi"><div class="v num">约 55<small>%</small></div><div class="l">美国在运配电变压器中服役超过 33 年的占比，老化更换与新增负荷叠加（NREL / 美国能源部）</div></div>
+      </div>
+
+      <section>
+        <div class="sec-head"><span class="sec-no">01</span><h2>名词解释</h2><span class="sec-note">先把概念说清，再看链与钱</span></div>
+        <div class="card">
+          <p class="def"><b>变压器</b>：靠电磁感应在电压等级之间传递电能的静止设备，升压送电、降压用电。没有它，电厂与数据中心都接不进电网。按位置分三层：<b>大型电力变压器</b>（输电与大型变电站）、<b>配电变压器</b>（中压降至低压，数量最大）、<b>特种变压器</b>（换流、整流、牵引等）。</p>
+          <div class="grid-3">
+            <div class="term"><h3>铁芯与绕组 <span class="tag">结构</span></h3><p>取向硅钢叠成的铁芯导磁，铜（或铝）绕组导电。铁芯损耗约占输变电损耗的 20%–30%，硅钢牌号直接决定空载损耗（宝钢项目公开资料）。</p></div>
+            <div class="term"><h3>油浸式与干式 <span class="tag">绝缘</span></h3><p>油浸式靠绝缘油散热绝缘，容量大、成本低，多用于电网与户外；干式（环氧浇注）无油、防火，适合建筑、数据中心等户内场景，铜用量占比更高。</p></div>
+            <div class="term"><h3>空载损耗与负载损耗 <span class="tag">能效</span></h3><p>空载损耗通电即产生、全年 8,760 小时计费；负载损耗随负荷平方增长。采购评标常把损耗折现计入总拥有成本，低损耗设计因此能卖溢价。</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="sec-head"><span class="sec-no">02</span><h2>产业链图</h2><span class="sec-note">绿色节点 = 施耐德所在环节</span></div>
+        <div class="card"><div class="chain">
+          <div class="stage"><div class="stage-title">上游 · 材料与部件</div>
+            <div class="node"><h4>铜 / 铝导体</h4><p>绕组核心材料，油浸配变占材料成本 25%–35%、干式达 35%–45%（制造商成本表口径，二手引用）</p></div>
+            <div class="node"><h4>取向硅钢</h4><p>铁芯材料，占成本 20%–30%；高磁感 Hi-B 牌号供给集中，扩产调试周期长</p></div>
+            <div class="node"><h4>绝缘油、绝缘件与套管</h4><p>油箱、散热器与绝缘油合计占油浸式成本 15%–20%；套管、分接开关是高压等级的卡点部件</p></div>
+            <div class="node"><h4>试验与认证</h4><p>型式试验、短路承受与能效认证决定准入门槛，高压产品客户认证以年计</p></div>
+          </div>
+          <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12h15m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="stage"><div class="stage-title">中游 · 整机制造</div>
+            <div class="node"><h4>大型电力变压器</h4><p>定制化、交期以年计；全球头部为日立能源、西门子能源、GE Vernova 与中国厂商</p></div>
+            <div class="node"><h4>配电变压器</h4><p>标准化程度高、厂商众多；能效标准与铜、硅钢价格决定价格节奏</p></div>
+            <div class="node se"><h4>中压干式变压器 ★<span class="se-badge">施耐德位置</span></h4><p>Trihal 环氧浇注干式系列，EcoDesign 目录覆盖至 3,150 kVA、电压至 36 kV，面向建筑、工业与数据中心</p></div>
+            <div class="node se"><h4>开关柜 + 监测 + 服务 ★<span class="se-badge">施耐德位置</span></h4><p>变压器与中低压开关柜、状态监测、EcoStruxure 平台打包交付，卖可用率而非单台设备</p></div>
+          </div>
+          <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12h15m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="stage"><div class="stage-title">下游 · 用电与并网</div>
+            <div class="node"><h4>电网公司</h4><p>输配电扩容与老化更换双轮驱动；国家电网「十五五」固定资产投资预计约 4 万亿元、较「十四五」增约 40%（公开报道转引）</p></div>
+            <div class="node"><h4>新能源并网</h4><p>2024 年全球约 1,650 GW 光伏与风电项目处于开发后期等待并网（IEA），每个项目都要升压与并网变压器</p></div>
+            <div class="node"><h4>数据中心与工业</h4><p>AI 负荷把并网排队与设备交期推到项目关键路径，数据中心专用变压器在模型中 2027 年先出现缺口</p></div>
+            <div class="node"><h4>需求特征</h4><p>买方同时买三样东西：容量、交期确定性、全生命周期损耗——缺货周期里，交期排在价格前面。</p></div>
+          </div>
+        </div></div>
+      </section>
+
+      <section>
+        <div class="sec-head"><span class="sec-no">03</span><h2>成本结构</h2><span class="sec-note">钱的大头在哪里，决定了定价权在哪里</span></div>
+        <div class="grid-2">
+          <div class="card">
+            <p class="chart-title">图 A · 油浸配电变压器成本拆分 <span class="src">制造商成本表区间，二手引用</span></p>
+            <p class="chart-sub">铜与硅钢合计约占材料成本 45%–65%：变压器工厂本质是金属加工生意，人工不是价格的主变量。</p>
+            <div class="hbar-row hl"><span class="name">铜绕组</span><span class="hbar-track"><span class="hbar-fill" style="width:86%;background:#3dcd58"></span></span><span class="val num">25%–35%</span></div>
+            <div class="hbar-row"><span class="name">取向硅钢铁芯</span><span class="hbar-track"><span class="hbar-fill" style="width:71%;background:var(--bar-grey)"></span></span><span class="val num">20%–30%</span></div>
+            <div class="hbar-row"><span class="name">油箱·散热·绝缘油</span><span class="hbar-track"><span class="hbar-fill" style="width:50%;background:var(--bar-grey)"></span></span><span class="val num">15%–20%</span></div>
+            <div class="hbar-row"><span class="name">绝缘·套管·附件</span><span class="hbar-track"><span class="hbar-fill" style="width:36%;background:var(--bar-grey)"></span></span><span class="val num">10%–15%</span></div>
+            <div class="hbar-row"><span class="name">人工·试验·费用·毛利</span><span class="hbar-track"><span class="hbar-fill" style="width:57%;background:var(--bar-grey)"></span></span><span class="val num">15%–25%</span></div>
+            <div class="legend"><span>干式变压器无油箱与绝缘油稀释，铜占比升至 35%–45%，对铜价更敏感</span></div>
+          </div>
+          <div class="card">
+            <p class="chart-title">图 B · 缺货的量化：2030 年美国缺口情景 <span class="src">约翰斯·霍普金斯大学研究，2026-11</span></p>
+            <p class="chart-sub">模型以材料供给为约束：铜 2027 年率先绑紧，钢与镍随后。情景指标而非确定性预测，模型未计价格、库存与回收替代。</p>
+            <div class="hbar-row"><span class="name">基准情景·全部设备</span><span class="hbar-track"><span class="hbar-fill" style="width:44%;background:var(--bar-grey)"></span></span><span class="val num">约 16%</span></div>
+            <div class="hbar-row hl"><span class="name">高增长·变压器</span><span class="hbar-track"><span class="hbar-fill" style="width:42%;background:#3dcd58"></span></span><span class="val num">近 15%</span></div>
+            <div class="hbar-row"><span class="name">高增长·其他设备</span><span class="hbar-track"><span class="hbar-fill" style="width:83%;background:var(--bar-grey)"></span></span><span class="val num">约 30%</span></div>
+            <div class="hbar-row"><span class="name">叠加贸易扰动·变压器</span><span class="hbar-track"><span class="hbar-fill" style="width:69%;background:var(--bar-grey)"></span></span><span class="val num">约 25%</span></div>
+            <div class="hbar-row"><span class="name">叠加贸易扰动·其他设备</span><span class="hbar-track"><span class="hbar-fill" style="width:100%;background:var(--bar-grey)"></span></span><span class="val num">约 36%</span></div>
+          </div>
+        </div>
+        <div class="card" style="margin-top:14px">
+          <p class="chart-title">图 C · 价格与交期：四年翻倍的账 <span class="src">IEA《Building the Future Transmission Grid》，2025-02</span></p>
+          <p class="chart-sub">全球输电投资 2023 年增 10% 至 1,400 亿美元，现行政策下 2030 年代中期需超过 2,000 亿美元/年；需求同涨、产能慢扩，价格与排队一起上行。</p>
+          <div class="grid-2"><div>
+            <div class="hbar-row hl"><span class="name">变压器价格（较 2019）</span><span class="hbar-track"><span class="hbar-fill" style="width:88%;background:#3dcd58"></span></span><span class="val num">约 +75%</span></div>
+            <div class="hbar-row"><span class="name">电缆价格（较 2019）</span><span class="hbar-track"><span class="hbar-fill" style="width:100%;background:var(--bar-grey)"></span></span><span class="val num">近乎翻倍</span></div>
+          </div><div>
+            <div class="hbar-row"><span class="name">大型变压器交期</span><span class="hbar-track"><span class="hbar-fill" style="width:80%;background:var(--bar-grey)"></span></span><span class="val num">最长 4 年</span></div>
+            <div class="hbar-row"><span class="name">直流电缆交期</span><span class="hbar-track"><span class="hbar-fill" style="width:100%;background:var(--bar-grey)"></span></span><span class="val num">超过 5 年</span></div>
+          </div></div>
+        </div>
+        <div class="verdict">
+          <div class="vrow">
+            <div class="stat"><div class="v num">646.4 <em>亿美元</em></div><div class="l">2025 年全球变压器市场规模，预计 2030 年达 884.8 亿美元、CAGR 6.5%（MarketsandMarkets）</div></div>
+            <div class="stat"><div class="v num">铜价 +10% <em>→ 整机 +3%–5%</em></div><div class="l">配电变压器价格对铜的传导弹性，报价有效期因此普遍缩短（制造商口径，二手引用）</div></div>
+            <div class="stat"><div class="v num">20.5 <em>万元/台</em></div><div class="l">2025 年中国变压器出口单台均价，同比升约三分之一，结构向大容量高电压倾斜（海关数据转引）</div></div>
+          </div>
+          <p class="punch">变压器贵在金属、卡在产能、慢在认证；<span>缺货周期里卖的不是设备，是排队位置。</span></p>
+        </div>
+        <p class="meaning"><b>成本结构含义：</b>整机成本 = 铜与硅钢两大金属（45%–65%）+ 绝缘与结构件 + 试验认证 + 交期溢价。铜价决定报价的时效性，硅钢牌号决定能效等级与评标损耗折现，产能与认证决定谁能接单。铝绕组可降材料成本，但电导率约为铜的 61%、体积与损耗上升，只在特定配变场景替代。价值分配上，上游金属拿走价格弹性，头部整机厂拿走稀缺产能溢价，中压配电环节靠系统打包与服务赚钱，电网与数据中心客户为交期确定性付费。</p>
+      </section>
+
+      <section>
+        <div class="sec-head"><span class="sec-no">04</span><h2>竞争格局</h2><span class="sec-note">主要玩家 · 一行定位 + 一个事实</span></div>
+        <div class="card" style="padding:8px 6px"><div class="comp">
+          <div class="comp-row first"><div class="co">日立能源 / 西门子能源 / GE Vernova<small>高压输电三强 · 全球</small></div><p>大型电力变压器与 HVDC 的西方主力，订单排期拉长至多年；扩产以工厂为单位推进，产能释放以年计。</p></div>
+          <div class="comp-row"><div class="co">中国变压器厂商<small>特变电工等 · 中国</small></div><p>2025 年中国变压器出口 <b>646 亿元、同比增近 36%</b>，单台均价升约三分之一；交付速度与产业链配套是承接海外缺口的关键。</p></div>
+          <div class="comp-row"><div class="co">取向硅钢厂商<small>宝钢等 · 材料层</small></div><p>铁芯损耗约占输变电损耗 <b>20%–30%</b>；超低损耗硅钢已应用于 ±1,100 kV 特高压工程，牌号升级直接改写评标账。</p></div>
+          <div class="comp-row"><div class="co">电网与大型负荷客户<small>需求层 · 全球</small></div><p>IEA 统计 2024 年约 <b>1,650 GW</b> 风光项目等待并网；美国在运配变约 <b>55%</b> 超过 33 年，更换需求刚性。</p></div>
+          <div class="comp-row"><div class="co">固态变压器新进入者<small>技术替代 · 早期</small></div><p>以电力电子替代工频变压，瞄准数据中心高压直流架构；成本与可靠性数据尚不足以支撑规模替代判断，本页不作量化。</p></div>
+          <div class="comp-row"><div class="co">施耐德电气<small>中压配电与系统 · 法国</small></div><p>不在特高压大型变压器主战场；Trihal 干式至 <b>36 kV</b>，与开关柜、监测和服务打包。2025 年能源管理业务收入 <b>331.3 亿欧元</b>。</p></div>
+        </div></div>
+      </section>
+
+      <section>
+        <div class="sec-head"><span class="sec-no">05</span><h2>驱动与风险</h2></div>
+        <div class="grid-2">
+          <div class="card dr"><h3><span style="color:var(--green-ink)">▲</span> 三大驱动</h3><ul>
+            <li><b>电网投资大周期。</b>全球输电投资需由 2023 年 1,400 亿美元升至 2030 年代中期 2,000 亿美元/年以上（IEA）；中国国家电网「十五五」投资预计约 4 万亿元。</li>
+            <li><b>老化存量更换。</b>美国配变约 55% 超过 33 年、大型变压器平均役龄约 40 年（NREL / 能源部），更换需求不依赖新增负荷。</li>
+            <li><b>AI 与新能源双拉。</b>数据中心负荷与 1,650 GW 待并网风光项目共用同一条设备供应链，交期成为项目关键路径。</li>
+          </ul></div>
+          <div class="card dr risk"><h3><span style="color:var(--risk)">●</span> 三大风险</h3><ul>
+            <li><b>金属约束先于产能。</b>模型显示铜 2027 年率先绑紧、钢与镍随后；铜价传导使整机报价有效期缩短、毛利承压。</li>
+            <li><b>贸易与准入政策。</b>海外对电网设备来源的审查趋严，叠加贸易扰动时美国变压器缺口情景升至约 25%（约翰斯·霍普金斯研究）。</li>
+            <li><b>扩产后的周期反转。</b>各厂商同步扩产、交期长达数年，需求若放缓将出现产能与订单错配；中低端配变产能相对充裕，价格竞争先在这一层发生。</li>
+          </ul></div>
+        </div>
+      </section>
+
+      <section>
+        <div class="sec-head"><span class="sec-no">06</span><h2>施耐德位置</h2><span class="sec-note">收尾结论</span></div>
+        <div class="position"><div class="pos-grid">
+          <div class="pos-item"><h3>位置</h3><p>中压配电层：干式变压器（Trihal，至 36 kV）+ 中低压开关柜 + 状态监测 + EcoStruxure 平台，服务建筑、工业、数据中心与新能源场站的站内配电。不与特高压大型变压器正面竞争，避开交期最长、定制最重的环节。</p></div>
+          <div class="pos-item"><h3>赚哪部分钱</h3><p>赚系统与可用率的钱：变压器本体是入口，开关柜、保护、监测、软件与服务构成整站方案；缺货周期里，成套交付能力与本地服务网络比单台价格更能锁定订单。</p></div>
+          <div class="pos-item"><h3>传导链条</h3><p>电网与数据中心扩容 → 变压器排队、价格上行 → 铜与硅钢成本传导至中压设备报价 → 客户为交期与成套方案付费；同时铜价波动直接进入干式变压器材料账（铜占 35%–45%），报价节奏与材料对冲成为毛利变量。</p></div>
+          <div class="pos-item"><h3>数字锚点</h3><div class="anchors">
+            <span class="anchor"><b class="num">最长 4 年</b><br />大型变压器采购周期（IEA）</span>
+            <span class="anchor"><b class="num">近 15%</b><br />2030 年美国变压器缺口·高增长情景</span>
+            <span class="anchor"><b class="num">646 亿元</b><br />2025 年中国变压器出口额</span>
+            <span class="anchor"><b class="num">331.3 亿欧元</b><br />施耐德 2025 年能源管理收入</span>
+          </div></div>
+        </div></div>
+      </section>
+    </main>
+    <footer><div class="wrap footer-in">
+      <h2>数据来源</h2>
+      <ol>
+        <li><b>IEA《Building the Future Transmission Grid》</b>（2025-02-25 发布）：大型电力变压器采购周期最长 4 年、电缆 2–3 年、直流电缆超过 5 年，平均交期较 2021 年近乎翻倍；变压器价格较 2019 年实际上涨约 75%、电缆近乎翻倍；全球输电投资 2023 年增 10% 至 1,400 亿美元，现行政策下 2030 年代中期需超过 2,000 亿美元/年；2024 年约 1,650 GW 风光项目等待并网；电网从业人员约 800 万、2030 年前需再增至少 150 万。</li>
+        <li><b>约翰斯·霍普金斯大学研究</b>（Yao &amp; Dvorkin，2026-11-17 发表于《Cell Reports Sustainability》，大学新闻稿与 2026-12 Utility Dive 报道转引）：高需求情景下 2030 年美国变压器缺口接近 15%、其他电网设备约 30%，基准情景其他设备约 16%；叠加贸易扰动变压器约 25%、其他设备约 36%；铜 2027 年率先成为约束，钢与镍随后。作者注明为情景结构指标而非确定性预测，模型未计价格、库存、替代与回收。</li>
+        <li><b>中国海关数据</b>（经公开财经报道转引，二手引用）：2025 年中国变压器出口额 646 亿元、同比增近 36%，单台均价 20.5 万元、同比升约三分之一；国家电网「十五五」固定资产投资预计约 4 万亿元、较「十四五」增约 40%（公开报道转引）。</li>
+        <li><b>NREL / 美国能源部</b>《Distribution Transformer Demand》：美国配电变压器约 6,000 万–8,000 万台，约 55% 在运机组超过 33 年；能源部大型变压器报告称设计寿命约 40 年、在运平均役龄约 40 年。</li>
+        <li><b>MarketsandMarkets</b>《Transformer Market》：全球变压器市场 2025 年 646.4 亿美元，预计 2030 年 884.8 亿美元，CAGR 6.5%。各机构口径差异较大，本页只采用单一来源并注明。</li>
+        <li><b>成本拆分</b>（制造商公开成本表口径，二手引用）：油浸配变铜绕组 25%–35%、取向硅钢 20%–30%、油箱散热绝缘油 15%–20%、绝缘套管附件 10%–15%、人工试验费用毛利 15%–25%；干式铜占比 35%–45%；铜价变动 10% 对应整机价格变动约 3%–5%；铝电导率约为铜的 61%。</li>
+        <li><b>宝钢超低损耗取向硅钢项目</b>（国家科技进步奖公开资料，上海市科委网站转引）：变压器铁芯损耗约占输变电损耗 20%–30%，产品已应用于 ±1,100 kV 昌吉—古泉特高压直流工程。</li>
+        <li><b>Schneider Electric 官方</b>：Trihal EcoDesign 环氧浇注干式变压器目录覆盖至 3,150 kVA、电压至 36 kV，符合 EU 2019/1783 生态设计法规，带状态监测与 EcoStruxure 接入；2025 年集团收入 401.52 亿欧元、能源管理业务 331.3 亿欧元（2025 年全年业绩公告，2026-02-26）。</li>
+        <li>未纳入本页：<b>施耐德变压器单项收入与份额</b>（未公开披露）、<b>固态变压器成本与渗透率</b>（公开数据不足以核实）、<b>各厂商订单积压单点值</b>（口径不一、二手转引冲突），不作估计。</li>
+      </ol>
+      <p class="foot-note">产业图谱 · 第 022 期 · 2026-12-27。数字均为已发布来源的原文口径，预计值为来源机构预计；二手引用已在脚注注明。</p>
+    </div></footer>
+  </body>
+</html>
