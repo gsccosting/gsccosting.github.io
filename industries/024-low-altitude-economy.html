@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>低空经济产业图谱 · 产业图谱 024</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Archivo:wght@600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --green: #3dcd58;
+        --green-deep: #0f7a2c;
+        --green-ink: #0b6b27;
+        --green-soft: #e7f9ec;
+        --bg: #f2f3f1;
+        --card: #ffffff;
+        --ink: #1c1f1c;
+        --muted: #5c665e;
+        --faint: #8a938b;
+        --line: #dde2dc;
+        --dark: #171a17;
+        --dark-2: #22261f;
+        --bar-grey: #9aa39b;
+        --bar-mid: #c9cfc8;
+        --risk: #c2410c;
+        --risk-soft: #fdf1e7;
+        --shadow: 0 1px 2px rgba(20, 30, 20, .05), 0 4px 14px rgba(20, 30, 20, .05);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --green-ink: #4fe073;
+          --green-soft: #14301c;
+          --bg: #101210;
+          --card: #1a1d1a;
+          --ink: #ecefec;
+          --muted: #a7b0a7;
+          --faint: #7d877d;
+          --line: #2c322c;
+          --bar-grey: #6d766d;
+          --bar-mid: #454c45;
+          --risk: #fb923c;
+          --risk-soft: #33200f;
+          --shadow: 0 1px 2px rgba(0,0,0,.4), 0 4px 14px rgba(0,0,0,.3);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+        font-size: 15px;
+        line-height: 1.65;
+      }
+      .num { font-family: "Archivo", "Noto Sans SC", sans-serif; font-variant-numeric: tabular-nums; letter-spacing: .01em; }
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- Header ---------- */
+      header {
+        background: var(--dark);
+        color: #f2f4f2;
+        border-bottom: 4px solid var(--green);
+      }
+      .header-in { padding: 30px 0 26px; }
+      .kicker {
+        font-family: "Archivo", sans-serif;
+        font-size: 12px; font-weight: 700;
+        letter-spacing: .28em;
+        color: var(--green);
+        margin: 0 0 12px;
+      }
+      h1 { font-size: clamp(28px, 5vw, 42px); font-weight: 900; line-height: 1.2; margin: 0 0 10px; letter-spacing: .01em; }
+      .header-sub { margin: 0; color: #b9c2b9; font-size: 14px; max-width: 720px; }
+      .header-meta { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+      .chip {
+        font-size: 12px; color: #d7ddd7;
+        border: 1px solid #3a403a; border-radius: 999px;
+        padding: 4px 12px; white-space: nowrap;
+      }
+      .chip b { color: var(--green); font-weight: 700; }
+
+      /* ---------- KPI strip ---------- */
+      .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 22px 0 6px; }
+      .kpi {
+        background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--green);
+        border-radius: 6px; padding: 16px 18px 14px; box-shadow: var(--shadow);
+      }
+      .kpi .v { font-size: clamp(24px, 3vw, 32px); font-weight: 800; line-height: 1.15; }
+      .kpi .v small { font-size: 14px; font-weight: 700; color: var(--muted); }
+      .kpi .v .up { color: var(--green-ink); font-size: 16px; font-weight: 800; }
+      .kpi .l { margin-top: 6px; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+
+      /* ---------- Sections ---------- */
+      section { margin: 34px 0 0; }
+      .sec-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px; }
+      .sec-no {
+        font-family: "Archivo", sans-serif; font-weight: 800; font-size: 13px;
+        background: var(--green); color: #0c2412;
+        padding: 3px 9px; border-radius: 4px; letter-spacing: .08em;
+      }
+      h2 { font-size: 21px; font-weight: 900; margin: 0; }
+      .sec-note { font-size: 12.5px; color: var(--faint); margin-left: auto; text-align: right; }
+      .card {
+        background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+        box-shadow: var(--shadow); padding: 20px 22px;
+      }
+      .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+      .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+      .def { font-size: 16px; line-height: 1.8; margin: 0 0 16px; }
+      .def b { color: var(--green-ink); }
+      .term h3 { margin: 0 0 6px; font-size: 15px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+      .term h3 .tag { font-family: "Archivo", sans-serif; font-size: 11px; font-weight: 700; color: var(--green-ink); background: var(--green-soft); border-radius: 4px; padding: 2px 7px; letter-spacing: .06em; }
+      .term p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.7; }
+      .term .big { font-size: 22px; font-weight: 800; color: var(--ink); }
+
+      /* ---------- Chain diagram ---------- */
+      .chain { display: grid; grid-template-columns: 1.25fr 34px 1fr 34px 1fr; align-items: stretch; }
+      .stage { display: flex; flex-direction: column; gap: 10px; }
+      .stage-title {
+        font-weight: 900; font-size: 14px; letter-spacing: .12em;
+        display: flex; align-items: center; gap: 8px; margin-bottom: 2px;
+      }
+      .stage-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+      .node {
+        border: 1px solid var(--line); border-radius: 6px; padding: 10px 13px;
+        background: var(--card); flex: 1;
+      }
+      .node h4 { margin: 0 0 3px; font-size: 14px; font-weight: 800; }
+      .node p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+      .node.se { border-color: var(--green); background: var(--green-soft); border-width: 1.5px; }
+      .node.se h4 { color: var(--green-ink); }
+      .se-badge {
+        display: inline-block; font-size: 11px; font-weight: 700; color: #0c2412;
+        background: var(--green); border-radius: 4px; padding: 1px 7px; margin-left: 6px; vertical-align: 2px;
+      }
+      .arrow { display: flex; align-items: center; justify-content: center; color: var(--green); }
+      .arrow svg { width: 26px; height: 26px; }
+      .share { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 10px; align-items: center; margin-top: 6px; font-size: 12.5px; }
+      .share .bar { height: 8px; border-radius: 4px; background: var(--green); min-width: 4px; }
+      .share .bar.g2 { background: #57a773; } .share .bar.g3 { background: #8fb996; } .share .bar.g4 { background: #c3d6c6; }
+      .share .sv { font-weight: 800; }
+
+      /* ---------- Charts ---------- */
+      .chart-title { font-size: 14px; font-weight: 800; margin: 0 0 4px; }
+      .chart-title .src { font-weight: 500; font-size: 12px; color: var(--faint); }
+      .chart-sub { font-size: 12.5px; color: var(--muted); margin: 0 0 12px; }
+      figure { margin: 0; }
+      svg text { font-family: "Noto Sans SC", "PingFang SC", sans-serif; }
+      .hbar-row { display: grid; grid-template-columns: 118px 1fr 74px; gap: 10px; align-items: center; padding: 5px 0; font-size: 13px; }
+      .hbar-row .name { font-weight: 500; }
+      .hbar-track { height: 20px; background: var(--bg); border-radius: 4px; position: relative; overflow: hidden; }
+      .hbar-fill { position: absolute; inset: 0 auto 0 0; border-radius: 4px; }
+      .hbar-fill.range::after {
+        content: ""; position: absolute; top: 0; bottom: 0; right: 0;
+        width: var(--rw, 10%); background: repeating-linear-gradient(45deg, rgba(255,255,255,.45) 0 5px, transparent 5px 10px);
+      }
+      .hbar-row .val { font-weight: 800; text-align: right; }
+      .hbar-row.hl .name { color: var(--green-ink); font-weight: 800; }
+      .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted); margin-top: 10px; }
+      .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+
+      .verdict {
+        margin-top: 14px; background: var(--dark); color: #eef2ee; border-radius: 8px;
+        padding: 22px 24px; border-left: 5px solid var(--green);
+      }
+      .verdict .vrow { display: flex; flex-wrap: wrap; gap: 18px 44px; margin-bottom: 14px; }
+      .verdict .stat .v { font-size: 26px; font-weight: 800; color: #fff; }
+      .verdict .stat .v em { font-style: normal; color: var(--green); font-size: 15px; font-weight: 700; }
+      .verdict .stat .l { font-size: 12.5px; color: #aeb8ae; }
+      .verdict .punch { font-size: clamp(19px, 3vw, 25px); font-weight: 900; margin: 0; line-height: 1.45; }
+      .verdict .punch span { color: var(--green); }
+      .meaning { margin-top: 14px; font-size: 14px; line-height: 1.8; background: var(--green-soft); border-radius: 8px; padding: 16px 20px; }
+      .meaning b { color: var(--green-ink); }
+
+      /* ---------- Competition ---------- */
+      .comp { display: flex; flex-direction: column; }
+      .comp-row {
+        display: grid; grid-template-columns: 150px 1fr; gap: 6px 18px;
+        padding: 13px 16px; border-bottom: 1px solid var(--line); align-items: baseline;
+      }
+      .comp-row:last-child { border-bottom: none; }
+      .comp-row .co { font-weight: 900; font-size: 15.5px; }
+      .comp-row .co small { display: block; font-weight: 500; font-size: 12px; color: var(--muted); margin-top: 2px; }
+      .comp-row p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.65; }
+      .comp-row p b { color: var(--ink); font-weight: 700; }
+      .comp-row.first { background: var(--green-soft); border-radius: 6px; border-bottom-color: transparent; }
+      .comp-row.first .co { color: var(--green-ink); }
+
+      /* ---------- Drivers & risks ---------- */
+      .dr h3 { margin: 0 0 10px; font-size: 15px; font-weight: 900; display: flex; align-items: center; gap: 8px; }
+      .dr ul { list-style: none; margin: 0; padding: 0; }
+      .dr li { padding: 10px 0 10px 22px; position: relative; font-size: 13.5px; line-height: 1.7; color: var(--muted); border-top: 1px dashed var(--line); }
+      .dr li:first-of-type { border-top: none; padding-top: 2px; }
+      .dr li b { color: var(--ink); }
+      .dr li::before { content: ""; position: absolute; left: 2px; top: 17px; width: 8px; height: 8px; border-radius: 2px; background: var(--green); }
+      .dr li:first-of-type::before { top: 9px; }
+      .dr.risk li::before { background: var(--risk); border-radius: 50%; }
+      .dr.risk { background: var(--card); }
+      .src-inline { color: var(--faint); font-size: 12px; }
+
+      /* ---------- Schneider position ---------- */
+      .position { border: 1.5px solid var(--green); border-radius: 8px; background: var(--card); box-shadow: var(--shadow); padding: 22px 24px; }
+      .pos-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; }
+      .pos-item h3 { margin: 0 0 5px; font-size: 13px; font-weight: 900; color: var(--green-ink); letter-spacing: .06em; }
+      .pos-item p { margin: 0; font-size: 14px; line-height: 1.75; }
+      .pos-item .anchors { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+      .anchor { background: var(--green-soft); border-radius: 6px; padding: 8px 12px; font-size: 12.5px; line-height: 1.5; }
+      .anchor b { font-size: 15px; }
+
+      /* ---------- Footer ---------- */
+      footer { margin-top: 44px; background: var(--dark); color: #c6cec6; }
+      .footer-in { padding: 28px 0 34px; }
+      footer h2 { color: #fff; font-size: 15px; margin-bottom: 12px; }
+      footer ol { margin: 0; padding-left: 20px; font-size: 12px; line-height: 1.75; color: #9aa79a; }
+      footer ol li { margin-bottom: 7px; }
+      footer ol b { color: #d5dcd5; font-weight: 700; }
+      .foot-note { margin-top: 18px; padding-top: 14px; border-top: 1px solid #333833; font-size: 12px; color: #7e8a7e; }
+
+      /* ---------- Responsive ---------- */
+      @media (max-width: 900px) {
+        .kpis { grid-template-columns: 1fr 1fr; }
+        .grid-3 { grid-template-columns: 1fr; }
+        .grid-2, .pos-grid { grid-template-columns: 1fr; }
+        .chain { grid-template-columns: 1fr; }
+        .arrow { transform: rotate(90deg); padding: 2px 0; }
+        .comp-row { grid-template-columns: 1fr; gap: 2px; }
+        .sec-note { display: none; }
+        .hbar-row { grid-template-columns: 96px 1fr 64px; }
+      }
+    </style>
+  </head>
+  <body>
+<header><div class="wrap header-in">
+<p class="kicker">NOMI · FINANCE DAILY — 产业图谱 · 024</p>
+<h1>低空经济产业图谱</h1>
+<p class="header-sub">2026 年 11 月，中国气象局发布低空气象基础设施指导意见与标准体系，70 个重点城市加密观测；同年新修订《民用航空法》施行，低空经济首次写入法律。飞行器竞赛之后，瓶颈转向空管、起降场与充电电力——这一期看清：低空的钱，一半在天上，一半在地面。</p>
+<div class="header-meta"><span class="chip">栏目 <b>产业图谱</b></span><span class="chip">期号 <b>第 024 期</b></span><span class="chip">日期 <b>2026-12-29</b></span><span class="chip">视角 <b>成本结构 × 产业链</b></span></div>
+</div></header>
+<main class="wrap">
+<div class="kpis">
+<div class="kpi"><div class="v num">6,702.5<small> 亿元</small></div><div class="l">2024 年中国低空经济市场规模，同比增 32.5%（赛迪顾问）</div></div>
+<div class="kpi"><div class="v num">3.5<small> 万亿元</small></div><div class="l">2035 年中国低空经济市场规模预测（中国民航局，经公开报道转引）</div></div>
+<div class="kpi"><div class="v num">221<small> 架</small></div><div class="l">亿航智能 2025 年 eVTOL 交付量，收入 5.095 亿元、毛利率 62.0%（公司财报）</div></div>
+<div class="kpi"><div class="v num">17<small> 万人次/年</small></div><div class="l">迪拜 VDX 垂直起降场设计年旅客量，施耐德承建电气与数字骨干（se.com）</div></div>
+</div>
+
+<section><div class="sec-head"><span class="sec-no">01</span><h2>名词解释</h2><span class="sec-note">先把概念说清，再看链与钱</span></div>
+<div class="card"><p class="def"><b>低空经济</b>：以低空空域（通常指真高 1,000 米以下，新修订《民用航空法》明确 300 米以下分类分级管理）为活动空间，由<b>航空器制造、低空基础设施、空中交通管理、运营服务</b>构成的产业形态。核心特征是<b>地面系统与飞行器同等重要</b>：没有起降场、通导监与空管平台，飞行器只是展品。</p>
+<div class="grid-3">
+<div class="term"><h3>eVTOL <span class="tag">载体</span></h3><p>电动垂直起降航空器。亿航 EH216-S 航程 30 公里、续航约 25 分钟、标准价 239 万元（2024 年公开售价），定位城市短途观光与接驳。</p></div>
+<div class="term"><h3>适航四证 <span class="tag">门槛</span></h3><p>型号合格证 TC、生产许可证 PC、标准适航证 AC、运营合格证 OC。载人商业运营须四证齐全，取证周期以年计，是整机厂商的硬门槛。</p></div>
+<div class="term"><h3>垂直起降场 <span class="tag">地面</span></h3><p>eVTOL 的「机场 + 充电站 + 调度站」。多机同时快充使单站电力需求达兆瓦级，电力接入周期常比场站建设更长。</p></div>
+</div></div></section>
+
+<section><div class="sec-head"><span class="sec-no">02</span><h2>产业链图</h2><span class="sec-note">绿色节点 = 施耐德所在环节</span></div>
+<div class="card"><div class="chain">
+<div class="stage"><div class="stage-title">上游 · 核心部件</div>
+<div class="node"><h4>动力电池与电驱</h4><p>能量密度决定航程，充放倍率决定周转；电池既是成本项，也是寿命项</p></div>
+<div class="node"><h4>飞控、航电与感知</h4><p>无人驾驶构型下飞控承担航线、避障与应急逻辑，适航审定核心</p></div>
+<div class="node"><h4>机体材料与旋翼</h4><p>碳纤维复材减重即增航程，分布式电推进改变构型取舍</p></div>
+<div class="node"><h4>通导监设备</h4><p>通信、导航、监视构成低空智能网联的感知层</p></div>
+</div>
+<div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12h15m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div class="stage"><div class="stage-title">中游 · 整机与地面系统</div>
+<div class="node"><h4>整机制造（无人机 / eVTOL）</h4><p>大疆占全球消费级无人机七成以上份额；亿航 EH216-S 集齐适航四证（公开报道转引）</p></div>
+<div class="node"><h4>空管与飞行服务平台</h4><p>低空飞行服务调度平台与综合监管平台互联，规模化飞行的秩序层</p></div>
+<div class="node se"><h4>起降场电气与充电 ★<span class="se-badge">施耐德位置</span></h4><p>迪拜 VDX：数字低压配电柜、BMS、EcoStruxure Power Operation、ION9000 电能质量监测、Galaxy UPS（se.com，2026-10）</p></div>
+<div class="node se"><h4>微电网与能量管理 ★<span class="se-badge">施耐德位置</span></h4><p>储能削平多机同充峰值；施耐德指出商业垂直起降场电力需求可达 5–10 MW（Aviation Week 转引）</p></div>
+</div>
+<div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12h15m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div class="stage"><div class="stage-title">下游 · 场景与运营</div>
+<div class="node"><h4>载人观光与空中交通</h4><p>亿航预计 2026 年 3 月在广州、合肥启动 EH216-S 商业运营（公司财报）</p></div>
+<div class="node"><h4>物流、巡检与应急</h4><p>工业级无人机先行变现：2025 年中国无人机出口 494.73 万架、31.21 亿美元（海关总署，经公开报道转引）</p></div>
+<div class="node"><h4>地方政府与城投平台</h4><p>2026 年上半年国内低空相关中标项目 71 个、26.48 亿元，采购从买设备转向买运行网络（泰伯智库，经公开报道转引）</p></div>
+<div class="node"><h4>需求特征</h4><p>买方买的不是飞行器，是可运营的航线网络——利用率决定单座成本。</p></div>
+</div>
+</div></div></section>
+
+<section><div class="sec-head"><span class="sec-no">03</span><h2>成本结构</h2><span class="sec-note">钱的大头在哪里，决定了定价权在哪里</span></div>
+<div class="grid-2">
+<div class="card"><p class="chart-title">图 A · 市场规模：口径先行 <span class="src">赛迪顾问 / 中国民航局</span></p>
+<p class="chart-sub">赛迪实测与民航局预测口径不同、不可直接拼接：赛迪 2024 年 6,702.5 亿元，民航局预测 2025 年达 1.5 万亿元。差距本身说明统计边界未统一。</p>
+<div class="hbar-row"><span class="name">2023 赛迪实测</span><span class="hbar-track"><span class="hbar-fill" style="width:14%;background:var(--bar-grey)"></span></span><span class="val num">5,059.5 亿元</span></div>
+<div class="hbar-row hl"><span class="name">2024 赛迪实测</span><span class="hbar-track"><span class="hbar-fill" style="width:19%;background:#3dcd58"></span></span><span class="val num">6,702.5 亿元</span></div>
+<div class="hbar-row"><span class="name">2025 民航局预测</span><span class="hbar-track"><span class="hbar-fill" style="width:43%;background:var(--bar-grey)"></span></span><span class="val num">1.5 万亿元</span></div>
+<div class="hbar-row"><span class="name">2035 民航局预测</span><span class="hbar-track"><span class="hbar-fill" style="width:100%;background:var(--bar-grey)"></span></span><span class="val num">3.5 万亿元</span></div>
+<div class="legend"><span>另有赛迪应用场景报告测算 2025 年突破万亿元、2026 年有望超 1.2 万亿元（经上海市企业出海平台转引），与上行口径互斥，本页并列标注、不取单点</span></div></div>
+<div class="card"><p class="chart-title">图 B · 整机厂的账：亿航智能 2025 <span class="src">公司财报（2026-03-12）</span></p>
+<p class="chart-sub">毛利率 62% 看似丰厚，经营亏损仍达 2.663 亿元：研发、销售与管理费用合计超过毛利，规模未过盈亏平衡点。</p>
+<div class="hbar-row hl"><span class="name">营业收入</span><span class="hbar-track"><span class="hbar-fill" style="width:100%;background:#3dcd58"></span></span><span class="val num">5.095 亿元</span></div>
+<div class="hbar-row"><span class="name">营业成本</span><span class="hbar-track"><span class="hbar-fill" style="width:38%;background:var(--bar-grey)"></span></span><span class="val num">1.936 亿元</span></div>
+<div class="hbar-row"><span class="name">毛利润</span><span class="hbar-track"><span class="hbar-fill" style="width:62%;background:var(--bar-grey)"></span></span><span class="val num">3.159 亿元</span></div>
+<div class="hbar-row"><span class="name">经营亏损</span><span class="hbar-track"><span class="hbar-fill" style="width:52%;background:var(--bar-grey)"></span></span><span class="val num">2.663 亿元</span></div>
+<div class="hbar-row"><span class="name">交付量</span><span class="hbar-track"><span class="hbar-fill" style="width:22%;background:var(--bar-grey)"></span></span><span class="val num">221 架</span></div>
+<div class="legend"><span>云浮工厂年产能扩至 1,000 架：交付 221 架对产能 1,000 架，利用率是单位成本的第一变量</span></div></div>
+</div>
+<div class="card" style="margin-top:14px"><p class="chart-title">图 C · 地面电力：起降场的隐藏成本 <span class="src">se.com / Aviation Week 转引施耐德</span></p>
+<p class="chart-sub">迪拜 VDX 于 2026 年 4 月技术竣工、7 月获 eVTOL 运营认证，设计年旅客量 17 万人次；施耐德方案预计全场节能最高 25%。快充 15–30 分钟是利用率前提，单机充电功率约 500 kW–1 MW。</p>
+<div class="grid-2"><div>
+<div class="hbar-row hl"><span class="name">单站电力需求</span><span class="hbar-track"><span class="hbar-fill" style="width:100%;background:#3dcd58"></span></span><span class="val num">5–10 MW</span></div>
+<div class="hbar-row"><span class="name">单机快充功率</span><span class="hbar-track"><span class="hbar-fill" style="width:50%;background:var(--bar-grey)"></span></span><span class="val num">500 kW–1 MW</span></div>
+</div><div>
+<div class="hbar-row"><span class="name">目标充电时长</span><span class="hbar-track"><span class="hbar-fill" style="width:60%;background:var(--bar-grey)"></span></span><span class="val num">15–30 分钟</span></div>
+<div class="hbar-row"><span class="name">电网接入周期</span><span class="hbar-track"><span class="hbar-fill" style="width:100%;background:var(--bar-grey)"></span></span><span class="val num">1–4 年以上</span></div>
+</div></div></div>
+<div class="verdict"><div class="vrow">
+<div class="stat"><div class="v num">62.0<em>%</em></div><div class="l">亿航 2025 年毛利率，经营仍亏损 2.663 亿元（公司财报）</div></div>
+<div class="stat"><div class="v num">239 <em>万元</em></div><div class="l">EH216-S 标准价（2024 年公开售价），航程 30 公里</div></div>
+<div class="stat"><div class="v num">5–10 <em>MW</em></div><div class="l">商业垂直起降场电力需求量级（施耐德，经 Aviation Week 转引）</div></div>
+</div><p class="punch">飞行器决定能不能飞，地面电力与空管决定<span>能不能天天飞、赚钱飞。</span></p></div>
+<p class="meaning"><b>成本结构含义：</b>整机成本 = 电池电驱 + 飞控航电 + 复材机体 + 适航摊销，利用率与产能利用率双低时单位成本居高不下；运营成本 = 折旧 + 充电电力与需量电费 + 空管与保险 + 起降场租金，利用率（日架次）是单座成本的分母。价值分配上，适航资质与飞控拿走整机溢价，起降场电力接入与充电系统拿走地面瓶颈溢价，运营网络（航线、调度、客源）拿走最终定价权——先建网者先定价。</p>
+</section>
+
+<section><div class="sec-head"><span class="sec-no">04</span><h2>竞争格局</h2><span class="sec-note">主要玩家 · 一行定位 + 一个事实</span></div>
+<div class="card" style="padding:8px 6px"><div class="comp">
+<div class="comp-row first"><div class="co">亿航智能<small>无人驾驶 eVTOL · 中国</small></div><p>EH216-S 集齐适航<b>四证</b>；2025 年交付 <b>221 架</b>、收入 <b>5.095 亿元</b>、毛利率 <b>62.0%</b>，Q4 实现首个 GAAP 盈利季度（公司财报）。</p></div>
+<div class="comp-row"><div class="co">大疆创新<small>消费级无人机 · 中国</small></div><p>全球消费级无人机份额<b>七成以上</b>（经公开报道转引）；低空制造的规模与供应链底座。</p></div>
+<div class="comp-row"><div class="co">峰飞 / 沃兰特 / 小鹏汇天<small>载人 eVTOL 追赶者 · 中国</small></div><p>多款机型处于型号合格证审定阶段，目标取证年份集中在 <b>2027–2029 年</b>（经公开报道转引）；货运先行、载人跟进。</p></div>
+<div class="comp-row"><div class="co">Joby Aviation<small>空中出租车 · 美国</small></div><p>迪拜 VDX 为其机型配置高功率充电，场站设计年旅客量 <b>17 万人次</b>（se.com）；海外路线以有人驾驶适航推进。</p></div>
+<div class="comp-row"><div class="co">Skyports 等场站运营商<small>垂直起降场 · 全球</small></div><p>VDX 为全球首座专用商业垂直起降场，2026 年 7 月获运营认证（se.com）；场站网络先行者。</p></div>
+<div class="comp-row"><div class="co">施耐德电气<small>场站电气与数字骨干 · 法国</small></div><p>承建 VDX 电气与数字骨干，预计全场节能最高 <b>25%</b>（se.com）；不做飞行器，赚配电、充电管理与微电网的钱。2025 年能源管理收入 <b>331.3 亿欧元</b>。</p></div>
+</div></div></section>
+
+<section><div class="sec-head"><span class="sec-no">05</span><h2>驱动与风险</h2></div>
+<div class="grid-2">
+<div class="card dr"><h3><span style="color:var(--green-ink)">▲</span> 三大驱动</h3><ul>
+<li><b>制度供给加速。</b>低空经济写入《民用航空法》（2026 年 7 月施行）、低空气象标准体系发布（2026 年 11 月）、责任保险强制投保拟 2027 年初步建立。</li>
+<li><b>采购转向运行网络。</b>2026 年上半年低空相关中标 71 个项目、26.48 亿元，千万级综合项目占 59%（泰伯智库，经公开报道转引）。</li>
+<li><b>出口放量。</b>2025 年无人机出口 494.73 万架、31.21 亿美元，同比增 32.9% / 44.3%（海关总署，经公开报道转引）。</li>
+</ul></div>
+<div class="card dr risk"><h3><span style="color:var(--risk)">●</span> 三大风险</h3><ul>
+<li><b>利用率不足。</b>整机毛利率 62% 仍经营亏损，产能 1,000 架对交付 221 架；航线与客源爬坡慢于制造扩张。</li>
+<li><b>电力接入瓶颈。</b>单站 5–10 MW 需求对 1–4 年以上电网接入周期，大型变压器交期约 18–24 个月（施耐德，经 Aviation Week 转引）。</li>
+<li><b>安全与空域管控收紧。</b>「黑飞」入刑入罚、重点城市全域管控与鼓励发展并存，运营边界随事件动态调整。</li>
+</ul></div>
+</div></section>
+
+<section><div class="sec-head"><span class="sec-no">06</span><h2>施耐德位置</h2><span class="sec-note">收尾结论</span></div>
+<div class="position"><div class="pos-grid">
+<div class="pos-item"><h3>位置</h3><p>地面侧：垂直起降场电气与数字骨干——数字低压配电、BMS、EcoStruxure Power Operation、电能质量监测与 UPS，迪拜 VDX 为旗舰样板；架构可复制至后续站网。</p></div>
+<div class="pos-item"><h3>赚哪部分钱</h3><p>赚瓶颈的钱：多机同充的峰值管理、储能削峰、充电调度与场站能效（VDX 预计节能最高 25%）；场站越密，标准化电气架构的复制价值越高。</p></div>
+<div class="pos-item"><h3>传导链条</h3><p>空域开放与适航推进 → 航线网络扩张 → 起降场密集布点 → 兆瓦级充电负荷集中接入 → 配电、储能微电网与能量管理软件需求上升；同时充电标准碎片化会抬高场站改造成本，机型无关的充电架构更具长期价值。</p></div>
+<div class="pos-item"><h3>数字锚点</h3><div class="anchors">
+<span class="anchor"><b class="num">6,702.5 亿元</b><br />2024 年市场规模（赛迪顾问）</span>
+<span class="anchor"><b class="num">221 架 / 62.0%</b><br />亿航 2025 交付与毛利率</span>
+<span class="anchor"><b class="num">17 万人次/年</b><br />迪拜 VDX 设计年旅客量</span>
+<span class="anchor"><b class="num">331.3 亿欧元</b><br />施耐德 2025 年能源管理收入</span>
+</div></div>
+</div></div></section>
+</main>
+<footer><div class="wrap footer-in"><h2>数据来源</h2><ol>
+<li><b>赛迪顾问</b>（经市场监管总局网站转引）：2023 年中国低空经济市场规模 5,059.5 亿元，2024 年同比增 32.5% 至 6,702.5 亿元；<b>中国民航局预测</b>（同源转引）：2025 年市场规模 1.5 万亿元，2035 年有望突破 3.5 万亿元。两口径不可直接拼接，本页并列标注。</li>
+<li><b>赛迪研究院《中国低空经济应用场景研究报告 2025》</b>（经上海市企业出海综合服务平台 2026-12-23 转引，二手引用）：2025 年行业规模突破万亿元，2026 年有望超过 1.2 万亿元。</li>
+<li><b>亿航智能财报</b>（2026-03-12 发布，2025 财年未经审计）：交付 221 架（EH216 系列 215 架、VT35 6 架），收入 5.095 亿元，营业成本 1.936 亿元，毛利 3.159 亿元、毛利率 62.0%，经营亏损 2.663 亿元；云浮工厂年产能 1,000 架；EH216-S 商业运营预计 2026 年 3 月在广州、合肥启动。</li>
+<li><b>EH216-S 公开参数</b>（经公开报道转引）：航程 30 公里、续航约 25 分钟、标准价 239 万元（2024 年售价）。</li>
+<li><b>Schneider Electric 官方（se.com，2026-10-19）</b>：承建 Skyports 迪拜 VDX 电气与数字骨干，全球首座专用商业垂直起降场，2026 年 4 月技术竣工、7 月获 eVTOL 运营认证，设计年旅客量 17 万人次，预计全场节能最高 25%。</li>
+<li><b>Aviation Week</b>（转引施耐德高管 Jérôme Tourdiat，二手引用）：商业垂直起降场电力需求可达 5–10 MW，单机快充约 500 kW–1 MW，目标充电 15–30 分钟，电网接入 1–4 年以上，大型变压器交期约 18–24 个月。</li>
+<li><b>政策与行业数据</b>（经公开报道转引）：新修订《民用航空法》2026 年 7 月 1 日施行，300 米以下分类分级管理；中国气象局 2026 年 11 月 26 日发布低空气象指导意见，70 个重点城市加密观测；泰伯智库统计 2026 年上半年低空相关中标项目 71 个、26.48 亿元；海关总署统计 2025 年无人机出口 494.73 万架、31.21 亿美元。</li>
+<li><b>Schneider Electric 官方</b>：2025 年能源管理业务收入 331.3 亿欧元（2025 年全年业绩公告）。</li>
+<li>未纳入本页：<b>eVTOL 单机成本拆分</b>（电池/电驱/航电占比无权威公开口径）、<b>起降场单站造价</b>（公开数据不足以核实）、<b>施耐德低空单项收入</b>（未公开披露），不作估计。</li>
+</ol><p class="foot-note">产业图谱 · 第 024 期 · 2026-12-29。数字均为已发布来源的原文口径，预测值已注明；二手引用已在脚注标注。</p>
+</div></footer>
+</body>
+</html>
