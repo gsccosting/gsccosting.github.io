@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>抽水蓄能产业图谱 · 产业图谱 026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Archivo:wght@600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --green: #3dcd58;
+        --green-deep: #0f7a2c;
+        --green-ink: #0b6b27;
+        --green-soft: #e7f9ec;
+        --bg: #f2f3f1;
+        --card: #ffffff;
+        --ink: #1c1f1c;
+        --muted: #5c665e;
+        --faint: #8a938b;
+        --line: #dde2dc;
+        --dark: #171a17;
+        --dark-2: #22261f;
+        --bar-grey: #9aa39b;
+        --bar-mid: #c9cfc8;
+        --risk: #c2410c;
+        --risk-soft: #fdf1e7;
+        --shadow: 0 1px 2px rgba(20, 30, 20, .05), 0 4px 14px rgba(20, 30, 20, .05);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --green-ink: #4fe073;
+          --green-soft: #14301c;
+          --bg: #101210;
+          --card: #1a1d1a;
+          --ink: #ecefec;
+          --muted: #a7b0a7;
+          --faint: #7d877d;
+          --line: #2c322c;
+          --bar-grey: #6d766d;
+          --bar-mid: #454c45;
+          --risk: #fb923c;
+          --risk-soft: #33200f;
+          --shadow: 0 1px 2px rgba(0,0,0,.4), 0 4px 14px rgba(0,0,0,.3);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+        font-size: 15px;
+        line-height: 1.65;
+      }
+      .num { font-family: "Archivo", "Noto Sans SC", sans-serif; font-variant-numeric: tabular-nums; letter-spacing: .01em; }
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- Header ---------- */
+      header {
+        background: var(--dark);
+        color: #f2f4f2;
+        border-bottom: 4px solid var(--green);
+      }
+      .header-in { padding: 30px 0 26px; }
+      .kicker {
+        font-family: "Archivo", sans-serif;
+        font-size: 12px; font-weight: 700;
+        letter-spacing: .28em;
+        color: var(--green);
+        margin: 0 0 12px;
+      }
+      h1 { font-size: clamp(28px, 5vw, 42px); font-weight: 900; line-height: 1.2; margin: 0 0 10px; letter-spacing: .01em; }
+      .header-sub { margin: 0; color: #b9c2b9; font-size: 14px; max-width: 720px; }
+      .header-meta { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+      .chip {
+        font-size: 12px; color: #d7ddd7;
+        border: 1px solid #3a403a; border-radius: 999px;
+        padding: 4px 12px; white-space: nowrap;
+      }
+      .chip b { color: var(--green); font-weight: 700; }
+
+      /* ---------- KPI strip ---------- */
+      .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 22px 0 6px; }
+      .kpi {
+        background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--green);
+        border-radius: 6px; padding: 16px 18px 14px; box-shadow: var(--shadow);
+      }
+      .kpi .v { font-size: clamp(24px, 3vw, 32px); font-weight: 800; line-height: 1.15; }
+      .kpi .v small { font-size: 14px; font-weight: 700; color: var(--muted); }
+      .kpi .v .up { color: var(--green-ink); font-size: 16px; font-weight: 800; }
+      .kpi .l { margin-top: 6px; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+
+      /* ---------- Sections ---------- */
+      section { margin: 34px 0 0; }
+      .sec-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px; }
+      .sec-no {
+        font-family: "Archivo", sans-serif; font-weight: 800; font-size: 13px;
+        background: var(--green); color: #0c2412;
+        padding: 3px 9px; border-radius: 4px; letter-spacing: .08em;
+      }
+      h2 { font-size: 21px; font-weight: 900; margin: 0; }
+      .sec-note { font-size: 12.5px; color: var(--faint); margin-left: auto; text-align: right; }
+      .card {
+        background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+        box-shadow: var(--shadow); padding: 20px 22px;
+      }
+      .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+      .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+      .def { font-size: 16px; line-height: 1.8; margin: 0 0 16px; }
+      .def b { color: var(--green-ink); }
+      .term h3 { margin: 0 0 6px; font-size: 15px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+      .term h3 .tag { font-family: "Archivo", sans-serif; font-size: 11px; font-weight: 700; color: var(--green-ink); background: var(--green-soft); border-radius: 4px; padding: 2px 7px; letter-spacing: .06em; }
+      .term p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.7; }
+      .term .big { font-size: 22px; font-weight: 800; color: var(--ink); }
+
+      /* ---------- Chain diagram ---------- */
+      .chain { display: grid; grid-template-columns: 1.25fr 34px 1fr 34px 1fr; align-items: stretch; }
+      .stage { display: flex; flex-direction: column; gap: 10px; }
+      .stage-title {
+        font-weight: 900; font-size: 14px; letter-spacing: .12em;
+        display: flex; align-items: center; gap: 8px; margin-bottom: 2px;
+      }
+      .stage-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+      .node {
+        border: 1px solid var(--line); border-radius: 6px; padding: 10px 13px;
+        background: var(--card); flex: 1;
+      }
+      .node h4 { margin: 0 0 3px; font-size: 14px; font-weight: 800; }
+      .node p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+      .node.se { border-color: var(--green); background: var(--green-soft); border-width: 1.5px; }
+      .node.se h4 { color: var(--green-ink); }
+      .se-badge {
+        display: inline-block; font-size: 11px; font-weight: 700; color: #0c2412;
+        background: var(--green); border-radius: 4px; padding: 1px 7px; margin-left: 6px; vertical-align: 2px;
+      }
+      .arrow { display: flex; align-items: center; justify-content: center; color: var(--green); }
+      .arrow svg { width: 26px; height: 26px; }
+      .share { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 10px; align-items: center; margin-top: 6px; font-size: 12.5px; }
+      .share .bar { height: 8px; border-radius: 4px; background: var(--green); min-width: 4px; }
+      .share .bar.g2 { background: #57a773; } .share .bar.g3 { background: #8fb996; } .share .bar.g4 { background: #c3d6c6; }
+      .share .sv { font-weight: 800; }
+
+      /* ---------- Charts ---------- */
+      .chart-title { font-size: 14px; font-weight: 800; margin: 0 0 4px; }
+      .chart-title .src { font-weight: 500; font-size: 12px; color: var(--faint); }
+      .chart-sub { font-size: 12.5px; color: var(--muted); margin: 0 0 12px; }
+      figure { margin: 0; }
+      svg text { font-family: "Noto Sans SC", "PingFang SC", sans-serif; }
+      .hbar-row { display: grid; grid-template-columns: 118px 1fr 74px; gap: 10px; align-items: center; padding: 5px 0; font-size: 13px; }
+      .hbar-row .name { font-weight: 500; }
+      .hbar-track { height: 20px; background: var(--bg); border-radius: 4px; position: relative; overflow: hidden; }
+      .hbar-fill { position: absolute; inset: 0 auto 0 0; border-radius: 4px; }
+      .hbar-fill.range::after {
+        content: ""; position: absolute; top: 0; bottom: 0; right: 0;
+        width: var(--rw, 10%); background: repeating-linear-gradient(45deg, rgba(255,255,255,.45) 0 5px, transparent 5px 10px);
+      }
+      .hbar-row .val { font-weight: 800; text-align: right; }
+      .hbar-row.hl .name { color: var(--green-ink); font-weight: 800; }
+      .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted); margin-top: 10px; }
+      .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+
+      .verdict {
+        margin-top: 14px; background: var(--dark); color: #eef2ee; border-radius: 8px;
+        padding: 22px 24px; border-left: 5px solid var(--green);
+      }
+      .verdict .vrow { display: flex; flex-wrap: wrap; gap: 18px 44px; margin-bottom: 14px; }
+      .verdict .stat .v { font-size: 26px; font-weight: 800; color: #fff; }
+      .verdict .stat .v em { font-style: normal; color: var(--green); font-size: 15px; font-weight: 700; }
+      .verdict .stat .l { font-size: 12.5px; color: #aeb8ae; }
+      .verdict .punch { font-size: clamp(19px, 3vw, 25px); font-weight: 900; margin: 0; line-height: 1.45; }
+      .verdict .punch span { color: var(--green); }
+      .meaning { margin-top: 14px; font-size: 14px; line-height: 1.8; background: var(--green-soft); border-radius: 8px; padding: 16px 20px; }
+      .meaning b { color: var(--green-ink); }
+
+      /* ---------- Competition ---------- */
+      .comp { display: flex; flex-direction: column; }
+      .comp-row {
+        display: grid; grid-template-columns: 150px 1fr; gap: 6px 18px;
+        padding: 13px 16px; border-bottom: 1px solid var(--line); align-items: baseline;
+      }
+      .comp-row:last-child { border-bottom: none; }
+      .comp-row .co { font-weight: 900; font-size: 15.5px; }
+      .comp-row .co small { display: block; font-weight: 500; font-size: 12px; color: var(--muted); margin-top: 2px; }
+      .comp-row p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.65; }
+      .comp-row p b { color: var(--ink); font-weight: 700; }
+      .comp-row.first { background: var(--green-soft); border-radius: 6px; border-bottom-color: transparent; }
+      .comp-row.first .co { color: var(--green-ink); }
+
+      /* ---------- Drivers & risks ---------- */
+      .dr h3 { margin: 0 0 10px; font-size: 15px; font-weight: 900; display: flex; align-items: center; gap: 8px; }
+      .dr ul { list-style: none; margin: 0; padding: 0; }
+      .dr li { padding: 10px 0 10px 22px; position: relative; font-size: 13.5px; line-height: 1.7; color: var(--muted); border-top: 1px dashed var(--line); }
+      .dr li:first-of-type { border-top: none; padding-top: 2px; }
+      .dr li b { color: var(--ink); }
+      .dr li::before { content: ""; position: absolute; left: 2px; top: 17px; width: 8px; height: 8px; border-radius: 2px; background: var(--green); }
+      .dr li:first-of-type::before { top: 9px; }
+      .dr.risk li::before { background: var(--risk); border-radius: 50%; }
+      .dr.risk { background: var(--card); }
+      .src-inline { color: var(--faint); font-size: 12px; }
+
+      /* ---------- Schneider position ---------- */
+      .position { border: 1.5px solid var(--green); border-radius: 8px; background: var(--card); box-shadow: var(--shadow); padding: 22px 24px; }
+      .pos-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; }
+      .pos-item h3 { margin: 0 0 5px; font-size: 13px; font-weight: 900; color: var(--green-ink); letter-spacing: .06em; }
+      .pos-item p { margin: 0; font-size: 14px; line-height: 1.75; }
+      .pos-item .anchors { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+      .anchor { background: var(--green-soft); border-radius: 6px; padding: 8px 12px; font-size: 12.5px; line-height: 1.5; }
+      .anchor b { font-size: 15px; }
+
+      /* ---------- Footer ---------- */
+      footer { margin-top: 44px; background: var(--dark); color: #c6cec6; }
+      .footer-in { padding: 28px 0 34px; }
+      footer h2 { color: #fff; font-size: 15px; margin-bottom: 12px; }
+      footer ol { margin: 0; padding-left: 20px; font-size: 12px; line-height: 1.75; color: #9aa79a; }
+      footer ol li { margin-bottom: 7px; }
+      footer ol b { color: #d5dcd5; font-weight: 700; }
+      .foot-note { margin-top: 18px; padding-top: 14px; border-top: 1px solid #333833; font-size: 12px; color: #7e8a7e; }
+
+      /* ---------- Responsive ---------- */
+      @media (max-width: 900px) {
+        .kpis { grid-template-columns: 1fr 1fr; }
+        .grid-3 { grid-template-columns: 1fr; }
+        .grid-2, .pos-grid { grid-template-columns: 1fr; }
+        .chain { grid-template-columns: 1fr; }
+        .arrow { transform: rotate(90deg); padding: 2px 0; }
+        .comp-row { grid-template-columns: 1fr; gap: 2px; }
+        .sec-note { display: none; }
+        .hbar-row { grid-template-columns: 96px 1fr 64px; }
+      }
+    </style>
+  </head>
+  <body>
+<header><div class="wrap header-in">
+<p class="kicker">NOMI · FINANCE DAILY — 产业图谱 · 026</p>
+<h1>抽水蓄能产业图谱</h1>
+<p class="header-sub">2026 年 12 月 30 日，国家能源局印发《关于进一步推动抽水蓄能高质量发展的指导意见》（国能发新能〔2026〕114 号），定调抽水蓄能为新型电力系统基础设施：2030 年装机 1.6 亿千瓦左右，一批 8 小时以上、跨日乃至周调节项目启动。风光装机占比已近半，系统缺的不是电量，是把电量搬过几天的能力——这一期看清：这座「水电池」的钱花在哪、靠什么回本。</p>
+<div class="header-meta"><span class="chip">栏目 <b>产业图谱</b></span><span class="chip">期号 <b>第 026 期</b></span><span class="chip">日期 <b>2026-12-31</b></span><span class="chip">视角 <b>成本结构 × 产业链</b></span></div>
+</div></header>
+<main class="wrap">
+<div class="kpis">
+<div class="kpi"><div class="v num">7,200<small> 万千瓦+</small></div><div class="l">全国在运抽水蓄能装机已超过 7,200 万千瓦，规模居世界第一（国家能源局 2026-12-30 解读）</div></div>
+<div class="kpi"><div class="v num">1.6<small> 亿千瓦</small></div><div class="l">2030 年全国抽水蓄能装机目标；「十五五」新增投产约 1 亿千瓦（国家能源局指导意见及解读）</div></div>
+<div class="kpi"><div class="v num">约 6,800<small> 元/kW</small></div><div class="l">单站单位投资量级：潍坊站 81.18 亿元/120 万千瓦、芝瑞站 83.08 亿元/120 万千瓦折算（公开报道，见脚注）</div></div>
+<div class="kpi"><div class="v num">约 75<small>%</small></div><div class="l">抽发综合效率量级：两站设计年发电量/年抽水电量均约 75%（公开报道折算）——每抽 4 度电，发回 3 度</div></div>
+</div>
+
+<section><div class="sec-head"><span class="sec-no">01</span><h2>名词解释</h2><span class="sec-note">先把概念说清，再看链与钱</span></div>
+<div class="card"><p class="def"><b>抽水蓄能</b>：上下两座水库加可逆式水泵水轮机组。电多时抽水上山存成势能，电紧时放水发电。除调峰外还提供调频、调相、系统备用与黑启动，设施设计寿命长达百年量级（国家能源局解读）。本质是<b>用土建换时长</b>：功率由机组定，电量由水库定，两者可独立扩容。</p>
+<div class="grid-3">
+<div class="term"><h3>两部制电价 <span class="tag">回本机制</span></h3><p>电量电价竞争形成、回收抽发运行成本；容量电价政府核定、回收其余成本并获合理收益（发改价格〔2021〕633 号）。赚的不是峰谷价差，是可用容量。</p></div>
+<div class="term"><h3>容量电价 <span class="tag">价格锚</span></h3><p>2023 年核定的 48 座电站容量电价 289.73–823.34 元/kW（发改价格〔2023〕533 号，经券商研报转引附件表）。站址与造价差异直接写进价格。</p></div>
+<div class="term"><h3>长时导向 <span class="tag">新政策</span></h3><p>指导意见要求理念由「重千瓦」转向「千瓦和千瓦时并重」，布局 8 小时以上、跨日或周以上调节能力的电站（国家能源局）。</p></div>
+</div></div></section>
+
+<section><div class="sec-head"><span class="sec-no">02</span><h2>产业链图</h2><span class="sec-note">绿色节点 = 施耐德所在环节</span></div>
+<div class="card"><div class="chain">
+<div class="stage"><div class="stage-title">上游 · 站址与材料</div>
+<div class="node"><h4>站址资源</h4><p>落差、库容、地质决定造价与时长，优质站址不可复制，先到先得</p></div>
+<div class="node"><h4>水泥、钢材与铜</h4><p>土建与机电的成本底座；样本研究中土建约占静态投资 39.68%</p></div>
+<div class="node"><h4>规划设计</h4><p>水电水利规划设计总院等机构主导选点规划与可研审查</p></div>
+</div>
+<div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12h15m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div class="stage"><div class="stage-title">中游 · 建设与装备</div>
+<div class="node"><h4>土建施工</h4><p>上下水库、输水隧洞、地下厂房——中国电建、中国能建等央企施工主力</p></div>
+<div class="node"><h4>水泵水轮机组</h4><p>可逆式机组与发电电动机，哈电、东电等国内厂商已实现自主可控（国家能源局）</p></div>
+<div class="node se"><h4>厂用电与中低压配电 ★<span class="se-badge">施耐德位置</span></h4><p>厂房辅机、泵站与升压站配套的中低压开关、电机控制与保护——电站的「神经末梢」</p></div>
+<div class="node se"><h4>自动化与数字化运维 ★<span class="se-badge">施耐德位置</span></h4><p>机组监控、状态监测与能效管理软件；新一代抽蓄要求更宽调节、更快响应，控制层价值上升</p></div>
+</div>
+<div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12h15m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div class="stage"><div class="stage-title">下游 · 运营与系统</div>
+<div class="node"><h4>国网新源 / 南网储能</h4><p>两网体系运营主体；南网储能 2025 年底抽蓄在运 1,268 万千瓦（公司公告）</p></div>
+<div class="node"><h4>三峡等发电集团</h4><p>三峡集团已建、在建抽蓄超 2,500 万千瓦（国家能源局 2026-12-31 解读）</p></div>
+<div class="node"><h4>电力系统与用户</h4><p>容量电费经系统运行费用疏导，最终由全体用户分摊调节成本</p></div>
+<div class="node"><h4>需求特征</h4><p>买方是电网调度：卖的不是电量，是确定性——可用率与响应速度定价。</p></div>
+</div>
+</div></div></section>
+
+<section><div class="sec-head"><span class="sec-no">03</span><h2>成本结构</h2><span class="sec-note">钱的大头在哪里，决定了定价权在哪里</span></div>
+<div class="grid-2">
+<div class="card"><p class="chart-title">图 A · 装机台阶：7,200 万 → 1.6 亿千瓦 <span class="src">国家能源局</span></p>
+<p class="chart-sub">在建及核准（筹建）项目规模超过 2 亿千瓦，已大于 2030 年目标——瓶颈不在核准，在开工节奏、站址质量与电价承受力。</p>
+<div class="hbar-row"><span class="name">在运装机（2026）</span><span class="hbar-track"><span class="hbar-fill" style="width:45%;background:var(--bar-grey)"></span></span><span class="val num">7,200 万千瓦+</span></div>
+<div class="hbar-row hl"><span class="name">2030 年目标</span><span class="hbar-track"><span class="hbar-fill" style="width:100%;background:#3dcd58"></span></span><span class="val num">1.6 亿千瓦左右</span></div>
+<div class="hbar-row"><span class="name">在建及核准筹建</span><span class="hbar-track"><span class="hbar-fill" style="width:100%;background:var(--bar-grey)"></span></span><span class="val num">2 亿千瓦+</span></div>
+<div class="legend"><span>「十五五」规划纲要提出新增投产装机约 1 亿千瓦；国网力争新投产、新开工均超 3,000 万千瓦</span></div></div>
+<div class="card"><p class="chart-title">图 B · 静态投资构成（样本研究） <span class="src">10 座电站可研数据，二手引用</span></p>
+<p class="chart-sub">土建是第一大项且站间差异最大；机电设备及安装占比约两成多、同容量下高度收敛——造价贵不贵，先看山，再看机。</p>
+<div class="hbar-row hl"><span class="name">土建工程</span><span class="hbar-track"><span class="hbar-fill" style="width:100%;background:#3dcd58"></span></span><span class="val num">39.68%</span></div>
+<div class="hbar-row"><span class="name">机电设备及安装</span><span class="hbar-track"><span class="hbar-fill" style="width:57%;background:var(--bar-grey)"></span></span><span class="val num">22.45%</span></div>
+<div class="hbar-row"><span class="name">其余（金属结构/临时/独立费用/预备费等）</span><span class="hbar-track"><span class="hbar-fill" style="width:95%;background:var(--bar-mid)"></span></span><span class="val num">约 37.87%</span></div>
+<div class="legend"><span>样本为西北地区为主的 10 座电站可研阶段数据，非全国平均；其余为 100% 减两项的余数</span></div></div>
+</div>
+<div class="card" style="margin-top:14px"><p class="chart-title">图 C · 单站账：120 万千瓦电站约 81–83 亿元 <span class="src">公开报道折算</span></p>
+<p class="chart-sub">潍坊站总投资 81.18 亿元、芝瑞站 83.08 亿元，均为 4×30 万千瓦；设计年发电量分别 13.14 亿、20.08 亿千瓦时，年抽水电量 17.52 亿、26.8 亿千瓦时，抽发比均约 75%。同装机、不同利用小时，单位千瓦造价接近，度电价值差在调度次数。</p>
+<div class="grid-2"><div>
+<div class="hbar-row"><span class="name">潍坊站单位投资</span><span class="hbar-track"><span class="hbar-fill" style="width:98%;background:var(--bar-grey)"></span></span><span class="val num">6,765 元/kW</span></div>
+<div class="hbar-row hl"><span class="name">芝瑞站单位投资</span><span class="hbar-track"><span class="hbar-fill" style="width:100%;background:#3dcd58"></span></span><span class="val num">6,923 元/kW</span></div>
+</div><div>
+<div class="hbar-row"><span class="name">容量电价下限（48 座）</span><span class="hbar-track"><span class="hbar-fill" style="width:35%;background:var(--bar-grey)"></span></span><span class="val num">289.73 元/kW</span></div>
+<div class="hbar-row"><span class="name">容量电价上限（48 座）</span><span class="hbar-track"><span class="hbar-fill" style="width:100%;background:var(--bar-grey)"></span></span><span class="val num">823.34 元/kW</span></div>
+</div></div></div>
+<div class="verdict"><div class="vrow">
+<div class="stat"><div class="v num">1.6 <em>亿千瓦</em></div><div class="l">2030 年装机目标，较在运规模翻倍有余</div></div>
+<div class="stat"><div class="v num">39.68<em>%</em></div><div class="l">样本电站土建占静态投资，机电约 22.45%</div></div>
+<div class="stat"><div class="v num">约 75<em>%</em></div><div class="l">抽发综合效率量级，损耗换来的是跨日调节能力</div></div>
+</div><p class="punch">电池买的是电芯，抽蓄买的是<span>一座能用百年的山。</span></p></div>
+<p class="meaning"><b>成本结构含义：</b>造价 = 土建（站址决定、不可复制）+ 机电（标准化、国产化、价格收敛）+ 送出与建设期利息；运行成本以折旧与财务费用为主，无燃料、无衰减。回本不靠峰谷价差，靠容量电价对可用容量的付费——所以选址与造价控制决定容量电价高低，可用率决定实际收入。价值分配上，土建施工拿走最大份额但毛利薄，机组厂商拿走设备溢价，运营商拿走长周期稳定现金流；时长越长（8 小时以上），单位千瓦时成本越低，长时导向本质是把水库做大、把每度调节电做便宜。</p>
+</section>
+
+<section><div class="sec-head"><span class="sec-no">04</span><h2>竞争格局</h2><span class="sec-note">主要玩家 · 一行定位 + 一个事实</span></div>
+<div class="card" style="padding:8px 6px"><div class="comp">
+<div class="comp-row first"><div class="co">国网新源<small>运营龙头 · 国家电网体系</small></div><p>国网「十五五」力争抽蓄新投产、新开工均超 <b>3,000 万千瓦</b>，2030 年在运在建超 1.2 亿千瓦（国家能源局解读）。</p></div>
+<div class="comp-row"><div class="co">南网储能<small>南方五省区运营主体 · 上市公司</small></div><p>2025 年底抽蓄在运 <b>1,268 万千瓦</b>，2025 年抽蓄收入 45.33 亿元、毛利率 43.78%（公司公告，经券商研报转引）。</p></div>
+<div class="comp-row"><div class="co">三峡集团等发电集团<small>多元投资主体</small></div><p>三峡已建、在建抽蓄超 <b>2,500 万千瓦</b>；2023 年核价 48 座中发电企业投资容量占 11.3%（发改委解读）。</p></div>
+<div class="comp-row"><div class="co">哈电 / 东电等机组厂商<small>核心装备 · 国产化</small></div><p>规划设计、装备制造、工程建设、调控运维全产业链自主可控（国家能源局）；机组价格同容量下高度收敛。</p></div>
+<div class="comp-row"><div class="co">施耐德电气<small>厂用电与自动化配套 · 法国</small></div><p>不在土建与主机里拼规模，赚中低压配电、电机控制、保护与数字化运维的配套钱。2025 年能源管理收入 <b>331.3 亿欧元</b>。</p></div>
+</div></div></section>
+
+<section><div class="sec-head"><span class="sec-no">05</span><h2>驱动与风险</h2></div>
+<div class="grid-2">
+<div class="card dr"><h3><span style="color:var(--green-ink)">▲</span> 三大驱动</h3><ul>
+<li><b>政策定调基础设施。</b>指导意见明确抽蓄为新型电力系统基础设施，2030 年 1.6 亿千瓦、8 小时以上长时项目启动实施（国家能源局）。</li>
+<li><b>调节需求刚性化。</b>2026 年风光装机超 21 亿千瓦、占比近 50%，煤电发电量占比首次降至 50% 以下（国家能源局，经公开报道转引）。</li>
+<li><b>回本机制已落地。</b>两部制电价下容量电价回收成本加合理收益，48 座电站价格已核定并执行（发改价格〔2023〕533 号）。</li>
+</ul></div>
+<div class="card dr risk"><h3><span style="color:var(--risk)">●</span> 三大风险</h3><ul>
+<li><b>核准大于需求。</b>在建及核准筹建超 2 亿千瓦，高于 2030 年 1.6 亿千瓦目标，劣质站址项目面临缓建与造价失控。</li>
+<li><b>电价承受力约束。</b>容量电费最终由用户分摊，指导意见明确开发规模须兼顾区域电价承受能力，核价从严趋势延续。</li>
+<li><b>建设周期与地质风险。</b>地下工程不可预见因素多，工期拉长直接推高建设期利息与单位千瓦造价。</li>
+</ul></div>
+</div></section>
+
+<section><div class="sec-head"><span class="sec-no">06</span><h2>施耐德位置</h2><span class="sec-note">收尾结论</span></div>
+<div class="position"><div class="pos-grid">
+<div class="pos-item"><h3>位置</h3><p>电站配套层：厂用电中低压配电、辅机电机控制与保护、机组监控与状态监测。土建与主机是央企主场，电气配套与数字化是外资品牌仍能切入的环节。</p></div>
+<div class="pos-item"><h3>赚哪部分钱</h3><p>赚可用率的钱：新一代抽蓄要求更宽调节、更快响应、更高效率，控制与监测系统的可靠性直接关联容量电费结算，配套溢价来自全生命周期服务而非单机价格。</p></div>
+<div class="pos-item"><h3>传导链条</h3><p>风光占比近半 → 跨日调节需求上升 → 指导意见定调长时导向 → 8 小时以上电站与「抽水蓄能+」业态放量 → 厂用电、自动化与数字化运维订单随开工节奏释放；同时调节成本经系统运行费用传导至工商业电价，工厂用电成本结构中多一项刚性分摊。</p></div>
+<div class="pos-item"><h3>数字锚点</h3><div class="anchors">
+<span class="anchor"><b class="num">7,200 万千瓦+</b><br />全国在运抽蓄装机</span>
+<span class="anchor"><b class="num">1.6 亿千瓦</b><br />2030 年装机目标</span>
+<span class="anchor"><b class="num">约 6,800 元/kW</b><br />单站单位投资量级</span>
+<span class="anchor"><b class="num">331.3 亿欧元</b><br />施耐德 2025 年能源管理收入</span>
+</div></div>
+</div></div></section>
+</main>
+<footer><div class="wrap footer-in"><h2>数据来源</h2><ol>
+<li><b>国家能源局</b>《关于进一步推动抽水蓄能高质量发展的指导意见》（国能发新能〔2026〕114 号，2026-12-17 印发、12-30 发布）及答记者问：到 2030 年全国抽水蓄能装机 1.6 亿千瓦左右，一批储能时长 8 小时以上、跨日或周以上调节项目启动实施；「十五五」规划纲要提出新增投产装机约 1 亿千瓦。</li>
+<li><b>国家能源局</b>指导意见解读（2026-12-30 国网抽蓄事业部、2026-12-31 三峡集团）：全国在运抽蓄装机超过 7,200 万千瓦，在建及核准（筹建）超过 2 亿千瓦；设施设计寿命长达百年；国网「十五五」力争新投产、新开工均超 3,000 万千瓦；三峡集团已建、在建超 2,500 万千瓦；「十四五」全国新增核准超 2 亿千瓦。</li>
+<li><b>国家发展改革委</b>《关于进一步完善抽水蓄能价格形成机制的意见》（发改价格〔2021〕633 号）：两部制电价，电量电价竞争形成回收抽发运行成本，容量电价政府核定回收其余成本并获得合理收益。《关于抽水蓄能电站容量电价及有关事项的通知》（发改价格〔2023〕533 号）：核定 48 座电站容量电价，2023-06-01 起执行；价格区间 289.73–823.34 元/kW 经券商研报转引附件表（二手引用）；48 座中国家电网、南方电网、发电企业投资容量占比 73.4%/15.3%/11.3%（发改委文件解读）。</li>
+<li><b>单站造价与电量</b>（公开报道）：潍坊抽水蓄能电站总投资 81.18 亿元、装机 120 万千瓦、设计年发电量 13.14 亿千瓦时、年抽水量 17.52 亿千瓦时（齐鲁网/潍坊传媒 2026-12）；芝瑞抽水蓄能电站总投资 83.08 亿元、装机 120 万千瓦、年发电量 20.08 亿千瓦时、年抽水电量 26.8 亿千瓦时（新华网 2026-12-10）。单位投资与抽发比为上述数字折算。</li>
+<li><b>投资构成样本研究</b>（二手引用）：Zhang 等 2026 年发表的西北地区抽水蓄能投资研究，基于 10 座电站可研阶段数据，土建工程占静态投资 39.68%、机电设备及安装工程占 22.45%；样本非全国平均，本页已注明。</li>
+<li><b>南网储能</b> 2025 年部分经营数据公告（2026-03-31）：2025 年底抽水蓄能在运 1,268 万千瓦，2025 年抽蓄主营业务收入 45.33 亿元；毛利率 43.78% 经券商研报转引年报（二手引用）。</li>
+<li><b>国家能源局</b> 2027 年全国能源工作会议（2026-12-18，经公开报道转引）：2026 年风光装机超 21 亿千瓦、占比近 50%，煤电发电量占比历史性降至 50% 以下。</li>
+<li><b>Schneider Electric</b> 2025 年业绩（2026-02-26 发布）：2025 年能源管理业务收入 331.3 亿欧元。</li>
+<li>未纳入本页：<b>全国平均单位千瓦造价</b>（无权威统一口径，仅以两座公开电站折算示意）、<b>施耐德抽蓄单项收入与份额</b>（未公开披露）、<b>容量电价未来核价水平</b>（政策未定），不作估计。</li>
+</ol><p class="foot-note">产业图谱 · 第 026 期 · 2026-12-31。数字均为已发布来源的原文口径，预测与目标值已注明；二手引用已在脚注标注。</p>
+</div></footer>
+</body>
+</html>
