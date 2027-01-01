@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>碳管理产业图谱 · 产业图谱 027</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Archivo:wght@600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --green: #3dcd58;
+        --green-deep: #0f7a2c;
+        --green-ink: #0b6b27;
+        --green-soft: #e7f9ec;
+        --bg: #f2f3f1;
+        --card: #ffffff;
+        --ink: #1c1f1c;
+        --muted: #5c665e;
+        --faint: #8a938b;
+        --line: #dde2dc;
+        --dark: #171a17;
+        --dark-2: #22261f;
+        --bar-grey: #9aa39b;
+        --bar-mid: #c9cfc8;
+        --risk: #c2410c;
+        --risk-soft: #fdf1e7;
+        --shadow: 0 1px 2px rgba(20, 30, 20, .05), 0 4px 14px rgba(20, 30, 20, .05);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --green-ink: #4fe073;
+          --green-soft: #14301c;
+          --bg: #101210;
+          --card: #1a1d1a;
+          --ink: #ecefec;
+          --muted: #a7b0a7;
+          --faint: #7d877d;
+          --line: #2c322c;
+          --bar-grey: #6d766d;
+          --bar-mid: #454c45;
+          --risk: #fb923c;
+          --risk-soft: #33200f;
+          --shadow: 0 1px 2px rgba(0,0,0,.4), 0 4px 14px rgba(0,0,0,.3);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+        font-size: 15px;
+        line-height: 1.65;
+      }
+      .num { font-family: "Archivo", "Noto Sans SC", sans-serif; font-variant-numeric: tabular-nums; letter-spacing: .01em; }
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- Header ---------- */
+      header {
+        background: var(--dark);
+        color: #f2f4f2;
+        border-bottom: 4px solid var(--green);
+      }
+      .header-in { padding: 30px 0 26px; }
+      .kicker {
+        font-family: "Archivo", sans-serif;
+        font-size: 12px; font-weight: 700;
+        letter-spacing: .28em;
+        color: var(--green);
+        margin: 0 0 12px;
+      }
+      h1 { font-size: clamp(28px, 5vw, 42px); font-weight: 900; line-height: 1.2; margin: 0 0 10px; letter-spacing: .01em; }
+      .header-sub { margin: 0; color: #b9c2b9; font-size: 14px; max-width: 720px; }
+      .header-meta { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+      .chip {
+        font-size: 12px; color: #d7ddd7;
+        border: 1px solid #3a403a; border-radius: 999px;
+        padding: 4px 12px; white-space: nowrap;
+      }
+      .chip b { color: var(--green); font-weight: 700; }
+
+      /* ---------- KPI strip ---------- */
+      .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 22px 0 6px; }
+      .kpi {
+        background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--green);
+        border-radius: 6px; padding: 16px 18px 14px; box-shadow: var(--shadow);
+      }
+      .kpi .v { font-size: clamp(24px, 3vw, 32px); font-weight: 800; line-height: 1.15; }
+      .kpi .v small { font-size: 14px; font-weight: 700; color: var(--muted); }
+      .kpi .v .up { color: var(--green-ink); font-size: 16px; font-weight: 800; }
+      .kpi .l { margin-top: 6px; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+
+      /* ---------- Sections ---------- */
+      section { margin: 34px 0 0; }
+      .sec-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px; }
+      .sec-no {
+        font-family: "Archivo", sans-serif; font-weight: 800; font-size: 13px;
+        background: var(--green); color: #0c2412;
+        padding: 3px 9px; border-radius: 4px; letter-spacing: .08em;
+      }
+      h2 { font-size: 21px; font-weight: 900; margin: 0; }
+      .sec-note { font-size: 12.5px; color: var(--faint); margin-left: auto; text-align: right; }
+      .card {
+        background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+        box-shadow: var(--shadow); padding: 20px 22px;
+      }
+      .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+      .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+      .def { font-size: 16px; line-height: 1.8; margin: 0 0 16px; }
+      .def b { color: var(--green-ink); }
+      .term h3 { margin: 0 0 6px; font-size: 15px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+      .term h3 .tag { font-family: "Archivo", sans-serif; font-size: 11px; font-weight: 700; color: var(--green-ink); background: var(--green-soft); border-radius: 4px; padding: 2px 7px; letter-spacing: .06em; }
+      .term p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.7; }
+      .term .big { font-size: 22px; font-weight: 800; color: var(--ink); }
+
+      /* ---------- Chain diagram ---------- */
+      .chain { display: grid; grid-template-columns: 1.25fr 34px 1fr 34px 1fr; align-items: stretch; }
+      .stage { display: flex; flex-direction: column; gap: 10px; }
+      .stage-title {
+        font-weight: 900; font-size: 14px; letter-spacing: .12em;
+        display: flex; align-items: center; gap: 8px; margin-bottom: 2px;
+      }
+      .stage-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+      .node {
+        border: 1px solid var(--line); border-radius: 6px; padding: 10px 13px;
+        background: var(--card); flex: 1;
+      }
+      .node h4 { margin: 0 0 3px; font-size: 14px; font-weight: 800; }
+      .node p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+      .node.se { border-color: var(--green); background: var(--green-soft); border-width: 1.5px; }
+      .node.se h4 { color: var(--green-ink); }
+      .se-badge {
+        display: inline-block; font-size: 11px; font-weight: 700; color: #0c2412;
+        background: var(--green); border-radius: 4px; padding: 1px 7px; margin-left: 6px; vertical-align: 2px;
+      }
+      .arrow { display: flex; align-items: center; justify-content: center; color: var(--green); }
+      .arrow svg { width: 26px; height: 26px; }
+      .share { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 10px; align-items: center; margin-top: 6px; font-size: 12.5px; }
+      .share .bar { height: 8px; border-radius: 4px; background: var(--green); min-width: 4px; }
+      .share .bar.g2 { background: #57a773; } .share .bar.g3 { background: #8fb996; } .share .bar.g4 { background: #c3d6c6; }
+      .share .sv { font-weight: 800; }
+
+      /* ---------- Charts ---------- */
+      .chart-title { font-size: 14px; font-weight: 800; margin: 0 0 4px; }
+      .chart-title .src { font-weight: 500; font-size: 12px; color: var(--faint); }
+      .chart-sub { font-size: 12.5px; color: var(--muted); margin: 0 0 12px; }
+      figure { margin: 0; }
+      svg text { font-family: "Noto Sans SC", "PingFang SC", sans-serif; }
+      .hbar-row { display: grid; grid-template-columns: 118px 1fr 74px; gap: 10px; align-items: center; padding: 5px 0; font-size: 13px; }
+      .hbar-row .name { font-weight: 500; }
+      .hbar-track { height: 20px; background: var(--bg); border-radius: 4px; position: relative; overflow: hidden; }
+      .hbar-fill { position: absolute; inset: 0 auto 0 0; border-radius: 4px; }
+      .hbar-fill.range::after {
+        content: ""; position: absolute; top: 0; bottom: 0; right: 0;
+        width: var(--rw, 10%); background: repeating-linear-gradient(45deg, rgba(255,255,255,.45) 0 5px, transparent 5px 10px);
+      }
+      .hbar-row .val { font-weight: 800; text-align: right; }
+      .hbar-row.hl .name { color: var(--green-ink); font-weight: 800; }
+      .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted); margin-top: 10px; }
+      .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+
+      .verdict {
+        margin-top: 14px; background: var(--dark); color: #eef2ee; border-radius: 8px;
+        padding: 22px 24px; border-left: 5px solid var(--green);
+      }
+      .verdict .vrow { display: flex; flex-wrap: wrap; gap: 18px 44px; margin-bottom: 14px; }
+      .verdict .stat .v { font-size: 26px; font-weight: 800; color: #fff; }
+      .verdict .stat .v em { font-style: normal; color: var(--green); font-size: 15px; font-weight: 700; }
+      .verdict .stat .l { font-size: 12.5px; color: #aeb8ae; }
+      .verdict .punch { font-size: clamp(19px, 3vw, 25px); font-weight: 900; margin: 0; line-height: 1.45; }
+      .verdict .punch span { color: var(--green); }
+      .meaning { margin-top: 14px; font-size: 14px; line-height: 1.8; background: var(--green-soft); border-radius: 8px; padding: 16px 20px; }
+      .meaning b { color: var(--green-ink); }
+
+      /* ---------- Competition ---------- */
+      .comp { display: flex; flex-direction: column; }
+      .comp-row {
+        display: grid; grid-template-columns: 150px 1fr; gap: 6px 18px;
+        padding: 13px 16px; border-bottom: 1px solid var(--line); align-items: baseline;
+      }
+      .comp-row:last-child { border-bottom: none; }
+      .comp-row .co { font-weight: 900; font-size: 15.5px; }
+      .comp-row .co small { display: block; font-weight: 500; font-size: 12px; color: var(--muted); margin-top: 2px; }
+      .comp-row p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.65; }
+      .comp-row p b { color: var(--ink); font-weight: 700; }
+      .comp-row.first { background: var(--green-soft); border-radius: 6px; border-bottom-color: transparent; }
+      .comp-row.first .co { color: var(--green-ink); }
+
+      /* ---------- Drivers & risks ---------- */
+      .dr h3 { margin: 0 0 10px; font-size: 15px; font-weight: 900; display: flex; align-items: center; gap: 8px; }
+      .dr ul { list-style: none; margin: 0; padding: 0; }
+      .dr li { padding: 10px 0 10px 22px; position: relative; font-size: 13.5px; line-height: 1.7; color: var(--muted); border-top: 1px dashed var(--line); }
+      .dr li:first-of-type { border-top: none; padding-top: 2px; }
+      .dr li b { color: var(--ink); }
+      .dr li::before { content: ""; position: absolute; left: 2px; top: 17px; width: 8px; height: 8px; border-radius: 2px; background: var(--green); }
+      .dr li:first-of-type::before { top: 9px; }
+      .dr.risk li::before { background: var(--risk); border-radius: 50%; }
+      .dr.risk { background: var(--card); }
+      .src-inline { color: var(--faint); font-size: 12px; }
+
+      /* ---------- Schneider position ---------- */
+      .position { border: 1.5px solid var(--green); border-radius: 8px; background: var(--card); box-shadow: var(--shadow); padding: 22px 24px; }
+      .pos-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; }
+      .pos-item h3 { margin: 0 0 5px; font-size: 13px; font-weight: 900; color: var(--green-ink); letter-spacing: .06em; }
+      .pos-item p { margin: 0; font-size: 14px; line-height: 1.75; }
+      .pos-item .anchors { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+      .anchor { background: var(--green-soft); border-radius: 6px; padding: 8px 12px; font-size: 12.5px; line-height: 1.5; }
+      .anchor b { font-size: 15px; }
+
+      /* ---------- Footer ---------- */
+      footer { margin-top: 44px; background: var(--dark); color: #c6cec6; }
+      .footer-in { padding: 28px 0 34px; }
+      footer h2 { color: #fff; font-size: 15px; margin-bottom: 12px; }
+      footer ol { margin: 0; padding-left: 20px; font-size: 12px; line-height: 1.75; color: #9aa79a; }
+      footer ol li { margin-bottom: 7px; }
+      footer ol b { color: #d5dcd5; font-weight: 700; }
+      .foot-note { margin-top: 18px; padding-top: 14px; border-top: 1px solid #333833; font-size: 12px; color: #7e8a7e; }
+
+      /* ---------- Responsive ---------- */
+      @media (max-width: 900px) {
+        .kpis { grid-template-columns: 1fr 1fr; }
+        .grid-3 { grid-template-columns: 1fr; }
+        .grid-2, .pos-grid { grid-template-columns: 1fr; }
+        .chain { grid-template-columns: 1fr; }
+        .arrow { transform: rotate(90deg); padding: 2px 0; }
+        .comp-row { grid-template-columns: 1fr; gap: 2px; }
+        .sec-note { display: none; }
+        .hbar-row { grid-template-columns: 96px 1fr 64px; }
+      }
+    </style>
+  </head>
+<body>
+<header><div class="wrap header-in">
+<p class="kicker">NOMI · FINANCE DAILY — 产业图谱 · 027</p>
+<h1>碳管理产业图谱</h1>
+<p class="header-sub">2027 年，全国碳排放权交易市场将基本覆盖工业领域主要排放行业（中办、国办意见）；2026 年 12 月 16 日发改办能源〔2026〕841 号又把国家枢纽新建算力设施绿电比例考核锁定 80%。碳从报告里的披露项，变成损益表里的履约成本——这一期看清：算碳、核碳、买碳、降碳四笔钱，分别流向谁。</p>
+<div class="header-meta"><span class="chip">栏目 <b>产业图谱</b></span><span class="chip">期号 <b>第 027 期</b></span><span class="chip">日期 <b>2027-01-01</b></span><span class="chip">视角 <b>成本结构 × 产业链</b></span></div>
+</div></header>
+<main class="wrap">
+<div class="kpis">
+<div class="kpi"><div class="v num">3,680<small> 家</small></div><div class="l">2026 年全国碳市场重点排放单位（发电、钢铁、水泥、铝冶炼四行业），覆盖约 83 亿吨二氧化碳、占全国 65% 以上（生态环境部《全国碳市场发展报告（2026）》）</div></div>
+<div class="kpi"><div class="v num">97.90<small> 元/吨</small></div><div class="l">2026 年 8 月底全国碳市场综合价，较 2025 年底 74.63 元/吨上涨 31.18%（生态环境部报告）</div></div>
+<div class="kpi"><div class="v num">82.32<small> 欧元/吨</small></div><div class="l">欧盟 CBAM 2026 年三季度证书价（一季度 75.36 欧元/吨），2027-02-01 开售、2027-09-30 首次清缴（欧盟委员会价格，经公开报道转引）</div></div>
+<div class="kpi"><div class="v num">85.6<small> 亿美元</small></div><div class="l">2025 年全球碳足迹管理市场规模估算，咨询占 37.7%、企业级核算平台占 27.0%（Douglas Insights 估算，二手引用）</div></div>
+</div>
+
+<section><div class="sec-head"><span class="sec-no">01</span><h2>名词解释</h2><span class="sec-note">先把概念说清，再看链与钱</span></div>
+<div class="card"><p class="def"><b>碳管理</b>：企业对温室气体排放的计量、核算、报告、核查、交易与减排的完整闭环。前端是<b>算得准</b>（MRV：监测、报告、核查），中段是<b>买得对</b>（配额、CCER、绿证、绿电的组合），后端是<b>降得下</b>（能效、电气化、工艺改造）。只算不降，等于为核查机构打工；只降不算，减排量无法变现。</p>
+<div class="grid-3">
+<div class="term"><h3>碳配额 CEA <span class="tag">履约资产</span></h3><p>重点排放单位按分配方案获得的排放额度，缺口须在市场买入清缴。2025 年全国成交 2.35 亿吨、146.30 亿元，创开市以来新高（生态环境部）。</p></div>
+<div class="term"><h3>CCER <span class="tag">自愿减排</span></h3><p>核证自愿减排量可抵销配额清缴。截至 2026 年 8 月底登记项目 41 个、核证减排量 2,423.35 万吨，累计成交 2,170.68 万吨、17.37 亿元（生态环境部）。</p></div>
+<div class="term"><h3>CBAM <span class="tag">出口门槛</span></h3><p>欧盟碳边境调节机制 2026-01-01 进入正式期：义务在欧盟进口商，数据在出口企业。给不出经核查的实际值，只能用带加价的缺省值，成本回到报价里。</p></div>
+</div></div></section>
+
+<section><div class="sec-head"><span class="sec-no">02</span><h2>产业链图</h2><span class="sec-note">绿色节点 = 施耐德所在环节</span></div>
+<div class="card"><div class="chain">
+<div class="stage"><div class="stage-title">上游 · 数据与计量</div>
+<div class="node"><h4>计量仪表与传感器</h4><p>电、气、蒸汽、燃料的末端计量决定核算精度，表计覆盖率是数据质量的第一道门</p></div>
+<div class="node"><h4>排放因子与标准</h4><p>核算指南、因子库与行业基准决定配额分配口径，口径即利益</p></div>
+<div class="node se"><h4>能源计量与配电数字化 ★<span class="se-badge">施耐德位置</span></h4><p>智能电表、配电监控与能源管理软件把用电数据变成可核查的碳数据</p></div>
+</div>
+<div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12h15m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div class="stage"><div class="stage-title">中游 · 核算、核查与交易</div>
+<div class="node"><h4>碳核算软件平台</h4><p>组织碳、产品碳足迹、供应链范围三核算，全球市场约占碳足迹管理支出的三成多（Douglas Insights 估算）</p></div>
+<div class="node"><h4>第三方核查机构</h4><p>法定 MRV 终审不可替代，核查与鉴证约占全球支出 15.7%（同上估算）</p></div>
+<div class="node"><h4>交易所与登记机构</h4><p>上海环交所负责交易、中碳登负责登记结算；绿证与绿电交易另成一套账</p></div>
+<div class="node se"><h4>咨询与降碳实施 ★<span class="se-badge">施耐德位置</span></h4><p>SE Advisory Services（2025-10 发布）把咨询、软件与项目实施打包：转型规划、电气化、能效改造一条龙</p></div>
+</div>
+<div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12h15m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div class="stage"><div class="stage-title">下游 · 履约与减排</div>
+<div class="node"><h4>重点排放单位</h4><p>3,680 家控排企业承担清缴义务，2024 年度清缴完成率约 99.99%（生态环境部）</p></div>
+<div class="node"><h4>出口制造企业</h4><p>CBAM 覆盖钢铁、铝、水泥等六类产品，2028 年拟扩至 417 项钢铝下游制品（临时协议，经公开报道转引）</p></div>
+<div class="node"><h4>算力与高耗能企业</h4><p>国家枢纽新建算力设施绿电比例 80% 强制考核，未完成三个月内以绿证补足（发改办能源〔2026〕841 号，经公开报道转引）</p></div>
+<div class="node"><h4>需求特征</h4><p>买方买的不是报告，是合规确定性与单位减排成本最低的路径。</p></div>
+</div>
+</div></div></section>
+
+<section><div class="sec-head"><span class="sec-no">03</span><h2>成本结构</h2><span class="sec-note">钱的大头在哪里，决定了定价权在哪里</span></div>
+<div class="grid-2">
+<div class="card"><p class="chart-title">图 A · 全球碳足迹管理支出构成（2025） <span class="src">Douglas Insights 估算，二手引用</span></p>
+<p class="chart-sub">咨询是第一大项，软件平台合计约四成半，核查约一成半——人力与责任定价高于代码。</p>
+<div class="hbar-row hl"><span class="name">计量与降碳咨询</span><span class="hbar-track"><span class="hbar-fill" style="width:100%;background:#3dcd58"></span></span><span class="val num">37.7%</span></div>
+<div class="hbar-row"><span class="name">企业级碳核算平台</span><span class="hbar-track"><span class="hbar-fill" style="width:72%;background:var(--bar-grey)"></span></span><span class="val num">27.0%</span></div>
+<div class="hbar-row"><span class="name">核查与鉴证</span><span class="hbar-track"><span class="hbar-fill" style="width:42%;background:var(--bar-grey)"></span></span><span class="val num">15.7%</span></div>
+<div class="hbar-row"><span class="name">中小企业核算软件</span><span class="hbar-track"><span class="hbar-fill" style="width:26%;background:var(--bar-mid)"></span></span><span class="val num">9.8%</span></div>
+<div class="hbar-row"><span class="name">产品碳足迹与供应链软件</span><span class="hbar-track"><span class="hbar-fill" style="width:26%;background:var(--bar-mid)"></span></span><span class="val num">9.8%</span></div>
+<div class="legend"><span>市场规模 85.6 亿美元为机构估算口径，非官方统计；分项占比之和 100%</span></div></div>
+<div class="card"><p class="chart-title">图 B · 碳价台阶：国内配额与 CBAM 证书 <span class="src">生态环境部 / 欧盟委员会</span></p>
+<p class="chart-sub">国内碳价一年涨三成，CBAM 证书价折合人民币数倍于国内配额价——出口企业的碳账比内销企业贵一个量级。</p>
+<div class="hbar-row"><span class="name">国内配额 2025 年底</span><span class="hbar-track"><span class="hbar-fill" style="width:76%;background:var(--bar-grey)"></span></span><span class="val num">74.63 元/吨</span></div>
+<div class="hbar-row hl"><span class="name">国内配额 2026-08 底</span><span class="hbar-track"><span class="hbar-fill" style="width:100%;background:#3dcd58"></span></span><span class="val num">97.90 元/吨</span></div>
+<div class="hbar-row"><span class="name">CBAM 证书 2026Q1</span><span class="hbar-track"><span class="hbar-fill" style="width:92%;background:var(--bar-mid)"></span></span><span class="val num">75.36 欧元/吨</span></div>
+<div class="hbar-row"><span class="name">CBAM 证书 2026Q3</span><span class="hbar-track"><span class="hbar-fill" style="width:100%;background:var(--bar-mid)"></span></span><span class="val num">82.32 欧元/吨</span></div>
+<div class="legend"><span>两组价格币种不同，条长仅在同币种内可比；CBAM 实际应缴比例受免费配额调整影响，2026 年保留比例 97.5%</span></div></div>
+</div>
+<div class="card" style="margin-top:14px"><p class="chart-title">图 C · 一家控排企业的年度碳账（示意折算） <span class="src">按 2026 年 8 月底综合价折算</span></p>
+<p class="chart-sub">配额缺口 1 万吨，按 97.90 元/吨买入清缴即约 97.9 万元；缺口 10 万吨即约 979 万元。核算与核查是固定成本，配额缺口是变动成本——降碳改造的回本线，就是把缺口压到零所需的年化投资与碳价的交点。</p>
+<div class="grid-2"><div>
+<div class="hbar-row"><span class="name">缺口 1 万吨清缴成本</span><span class="hbar-track"><span class="hbar-fill" style="width:10%;background:var(--bar-grey)"></span></span><span class="val num">约 98 万元</span></div>
+<div class="hbar-row hl"><span class="name">缺口 10 万吨清缴成本</span><span class="hbar-track"><span class="hbar-fill" style="width:100%;background:#3dcd58"></span></span><span class="val num">约 979 万元</span></div>
+</div><div>
+<div class="hbar-row"><span class="name">2025 年全国配额成交额</span><span class="hbar-track"><span class="hbar-fill" style="width:100%;background:var(--bar-grey)"></span></span><span class="val num">146.30 亿元</span></div>
+<div class="hbar-row"><span class="name">2026 年 1–10 月成交额</span><span class="hbar-track"><span class="hbar-fill" style="width:100%;background:var(--bar-grey)"></span></span><span class="val num">158.84 亿元</span></div>
+</div></div></div>
+<div class="verdict"><div class="vrow">
+<div class="stat"><div class="v num">3,680 <em>家</em></div><div class="l">2026 年重点排放单位，覆盖全国排放 65% 以上</div></div>
+<div class="stat"><div class="v num">97.90 <em>元/吨</em></div><div class="l">2026 年 8 月底国内碳价，较 2025 年底涨 31.18%</div></div>
+<div class="stat"><div class="v num">37.7<em>%</em></div><div class="l">咨询占全球碳足迹管理支出，软件合计约四成半</div></div>
+</div><p class="punch">碳价把排放写进损益表，碳管理卖的是<span>把这行成本做小的能力。</span></p></div>
+<p class="meaning"><b>成本结构含义：</b>企业碳账分三层——固定层是计量、核算、核查与系统（人力与责任定价，咨询占支出近四成）；变动层是配额、CCER、绿证的买入成本（随碳价与缺口线性放大）；资本层是能效与电气化改造（一次性投入换多年缺口收窄）。价值分配上，核查机构赚法定责任的钱，软件平台赚数据沉淀的订阅钱，咨询与实施方赚降碳结果的钱，交易所与登记机构赚制度通道的钱。碳价越高、覆盖越广，固定层投入越容易被变动层节约覆盖，碳管理从合规支出转为成本优化工具。</p>
+</section>
+
+<section><div class="sec-head"><span class="sec-no">04</span><h2>竞争格局</h2><span class="sec-note">主要玩家 · 一行定位 + 一个事实</span></div>
+<div class="card" style="padding:8px 6px"><div class="comp">
+<div class="comp-row first"><div class="co">施耐德电气<small>咨询 + 软件 + 实施 · 法国</small></div><p>2025-10 发布 SE Advisory Services 全球咨询品牌，覆盖脱碳、电气化与碳抵销；2025 年集团收入 <b>401.52 亿欧元</b>，能源管理为最大业务（公司年报）。</p></div>
+<div class="comp-row"><div class="co">西门子 / ABB<small>工业数字化与电气化对手</small></div><p>以工业软件与电气设备切入能碳管理，与施耐德在工厂能源数字化正面竞争，差异在工艺深度与配电覆盖。</p></div>
+<div class="comp-row"><div class="co">碳核算软件厂商<small>平台型玩家</small></div><p>企业级核算平台约占全球碳足迹管理支出 <b>27.0%</b>，产品碳足迹与供应链软件增速最快（Douglas Insights 估算，二手引用）。</p></div>
+<div class="comp-row"><div class="co">核查与鉴证机构<small>法定责任环节</small></div><p>核查鉴证约占全球支出 <b>15.7%</b>；国内清缴完成率约 99.99% 的背后是强制核查体系（生态环境部）。</p></div>
+<div class="comp-row"><div class="co">交易所与登记机构<small>制度通道</small></div><p>全国碳市场累计成交量截至 2026 年 10 月 30 日达 <b>10.43 亿吨</b>、累计成交额 735.46 亿元（公开报道转引交易所数据）。</p></div>
+</div></div></section>
+
+<section><div class="sec-head"><span class="sec-no">05</span><h2>驱动与风险</h2></div>
+<div class="grid-2">
+<div class="card dr"><h3><span style="color:var(--green-ink)">▲</span> 三大驱动</h3><ul>
+<li><b>覆盖扩围时间表明确。</b>2027 年基本覆盖工业主要排放行业，石化、化工、造纸、民航前期准备已启动，扩围后管控约全国 80% 二氧化碳排放（生态环境部）。</li>
+<li><b>碳价信号增强。</b>综合价由 2025 年底 74.63 元/吨升至 2026 年 8 月底 97.90 元/吨，成交额增速显著高于成交量（生态环境部）。</li>
+<li><b>绿电考核硬约束。</b>算力设施绿电 80%、钢铁水泥多晶硅纳入消纳考核，未完成三个月内以绿证补足（发改办能源〔2026〕841 号，经公开报道转引）。</li>
+</ul></div>
+<div class="card dr risk"><h3><span style="color:var(--risk)">●</span> 三大风险</h3><ul>
+<li><b>配额分配口径未定。</b>有偿分配从小比例起步、总量控制优先于排放稳定行业，新纳入行业的基准与盈缺幅度直接决定履约成本。</li>
+<li><b>数据质量与重复计算。</b>绿电、绿证与减排量边界不清时存在重复计算风险，核查从严下数据造假的合规成本上升。</li>
+<li><b>出口碳成本传导。</b>CBAM 免费配额保留比例逐年下降、2034 年归零，缺省值加价 2028 年起达 30%，无实际值数据的出口产品报价承压。</li>
+</ul></div>
+</div></section>
+
+<section><div class="sec-head"><span class="sec-no">06</span><h2>施耐德位置</h2><span class="sec-note">收尾结论</span></div>
+<div class="position"><div class="pos-grid">
+<div class="pos-item"><h3>位置</h3><p>三层叠加：计量层（智能电表与配电数字化）、软件层（能源与碳管理平台）、实施层（SE Advisory Services 咨询加能效与电气化改造）。不在核查与交易通道里，赚数据与结果的钱。</p></div>
+<div class="pos-item"><h3>赚哪部分钱</h3><p>赚固定层与资本层的钱：把用电数据变成可核查碳数据，再把核算结论变成改造项目。2025 年集团收入 401.52 亿欧元，客户累计避免碳排放 8.62 亿吨（公司年报，2018 年以来口径）。</p></div>
+<div class="pos-item"><h3>传导链条</h3><p>碳市场扩围与绿电考核 → 企业碳账从披露变履约 → 计量、核算与核查需求刚性化 → 降碳改造回本线随碳价上移而缩短 → 配电数字化、能效改造与咨询订单释放；同时铜、钢、铝等上游材料碳成本沿供应链传导至电气设备报价。</p></div>
+<div class="pos-item"><h3>数字锚点</h3><div class="anchors">
+<span class="anchor"><b class="num">3,680 家</b><br />2026 年重点排放单位</span>
+<span class="anchor"><b class="num">97.90 元/吨</b><br />2026 年 8 月底国内碳价</span>
+<span class="anchor"><b class="num">82.32 欧元/吨</b><br />CBAM 2026Q3 证书价</span>
+<span class="anchor"><b class="num">401.52 亿欧元</b><br />施耐德 2025 年集团收入</span>
+</div></div>
+</div></div></section>
+</main>
+<footer><div class="wrap footer-in"><h2>数据来源</h2><ol>
+<li><b>中共中央办公厅、国务院办公厅</b>《关于推进绿色低碳转型加强全国碳市场建设的意见》（2025 年 8 月公布）：到 2027 年全国碳排放权交易市场基本覆盖工业领域主要排放行业，到 2030 年基本建成以配额总量控制为基础、免费和有偿分配相结合的市场体系。</li>
+<li><b>生态环境部</b>《全国碳市场发展报告（2026）》（2026-09-15 中国碳市场大会发布）：2026 年四行业重点排放单位 3,680 家，覆盖二氧化碳约 83 亿吨、占全国 65% 以上；2025 年配额成交 2.35 亿吨、146.30 亿元；2026 年 1–8 月成交量与成交额同比增长 46.53% 与 67.64%；综合价 2025 年底 74.63 元/吨、2026 年 8 月底 97.90 元/吨；2024 年度清缴完成率约 99.99%；CCER 登记项目 41 个、核证减排量 2,423.35 万吨、累计成交 2,170.68 万吨与 17.37 亿元。</li>
+<li><b>全国碳市场扩围进展</b>（中国化工信息周刊 2026-12-30 综述，转引国新办发布会与生态环境部信息，二手引用）：2026-08-13 国新办明确扩围至石化、化工等行业后管控约全国 80% 二氧化碳排放；2026-10-21 明确 2027 年扩围至石化、化工等工业行业；2026 年 1 月 1 日至 10 月 30 日配额成交量 17,911.25 万吨、成交额 158.84 亿元，加权平均价 88.68 元/吨，累计成交量 10.43 亿吨、累计成交额 735.46 亿元；生态环境法典 2026-08-15 施行。</li>
+<li><b>国家发展改革委办公厅、国家能源局综合司</b>《关于可再生能源电力消纳责任权重及有关事项的通知》（发改办能源〔2026〕841 号，2026-12-16 印发，经公开报道转引，二手引用）：首次将钢铁、水泥、多晶硅、国家枢纽新建算力设施纳入绿电消费比例考核，算力设施统一 80%，未完成指标三个月内以绿证补足。</li>
+<li><b>欧盟委员会</b> CBAM 证书价格与时间表（经 Thomson Reuters 及公开报道转引，二手引用）：CBAM 2026-01-01 进入正式期，证书 2027-02-01 开售，2026 年进口首次申报与清缴截止 2027-09-30；证书价 2026Q1 75.36 欧元/吨、Q2 75.28 欧元/吨、Q3 82.32 欧元/吨；免费配额保留比例 2026 年 97.5%、2034 年归零；缺省值加价 2026 年 10%、2027 年 20%、2028 年起 30%；2028 年拟扩围 417 项钢铝下游产品为临时政治协议，尚未正式立法。</li>
+<li><b>Douglas Insights</b>《Carbon Footprint Management Market》（2026 年 12 月更新，机构估算，二手引用）：2025 年全球碳足迹管理市场 85.6 亿美元，咨询占 37.7%、企业级核算平台占 27.0%、核查鉴证占 15.7%、中小企业软件与产品碳足迹软件各占 9.8%。</li>
+<li><b>Schneider Electric</b>：SE Advisory Services 全球咨询品牌 2025-10-22 发布（se.com 新闻稿），覆盖可持续业务与工业转型、风险管理、资源与资产绩效、智能软件四大领域；2025 年集团收入 401.52 亿欧元，客户累计避免碳排放 8.62 亿吨（2018 年以来，2025 年年报 2026-02-26 发布）。</li>
+<li>未纳入本页：<b>中国碳管理软件市场规模</b>（仅有机构估算且口径互不一致，不作引用）、<b>施耐德碳管理单项收入与份额</b>（未公开披露）、<b>有偿配额比例与新纳入行业基准</b>（政策未定），不作估计。</li>
+</ol><p class="foot-note">产业图谱 · 第 027 期 · 2027-01-01。数字均为已发布来源的原文口径，目标与估算值已注明；二手引用已在脚注标注。</p>
+</div></footer>
+</body>
+</html>
